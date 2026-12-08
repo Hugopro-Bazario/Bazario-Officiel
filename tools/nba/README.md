@@ -60,6 +60,12 @@ Polices manquantes : les télécharger depuis github.com/google/fonts (Anton, Mo
   - `create_post` : `channelId`, `schedulingType "automatic"`, `mode "customScheduled"`, `dueAt` (ex. `2026-12-12T21:00:00+01:00`), `text` = légende, `assets [{"video": {"url": URL raw, "metadata": {"thumbnailOffset": ms}}}]`, `metadata {"tiktok": {"title": …, "isAiGenerated": false}}`.
   - Buffer ne met pas l'étiquette TikTok « contenu de marque » : la vidéo garde « Publicité » à l'écran et `#ad` dans la légende (obligatoire).
 - Si ni Metricool ni Buffer ne peuvent publier → **mode manuel** : ne rien programmer, donner à Hugo le lien de téléchargement, la légende et l'heure.
+- Soumission : **Hugo** soumet chaque lien sur Content Rewards dans les 30 min (rappels sur son téléphone à 12h35, 18h35, 21h05). Personne d'autre ne se connecte à son compte.
+
+## Fin de campagne
+- Page de la campagne (ClipHaus, NBA x Prime Video, 1 $ / 1 000 vues, 150 $ max) : *pas encore notée — la noter ici dès qu'on la trouve*. Les campagnes NBA de ViralClips ne sont **pas** la sienne.
+- La campagne est **finie** si sa page dit « Paused », « Completed » ou « Submissions closed », ou montre 0 $ restant, **ou** si le match le plus récent fourni a plus de 5 jours alors que la NBA a joué depuis.
+- Campagne finie → **plus aucun clip** avec ses vidéos. Proposer à Hugo la meilleure campagne encore ouverte (NBA/basket d'abord, vues de France acceptées, meilleur prix pour 1 000 vues, budget suffisant). C'est lui qui la rejoint ; ensuite on adapte les outils (source des vidéos, règles, tags).
 
 ## Légende type
 ```
