@@ -163,7 +163,10 @@ fonts = [
 ]
 css = ""
 for fam, w, p in fonts:
-    b64 = base64.b64encode((tools / p).read_bytes()).decode()
+    f = tools / "fonts" / pathlib.Path(p).name      # polices rangées dans le dépôt (tools/fonts)
+    if not f.exists():
+        f = tools / p                                 # sinon : npm ci dans tools/
+    b64 = base64.b64encode(f.read_bytes()).decode()
     css += f"@font-face{{font-family:'{fam}';font-weight:{w};font-style:normal;src:url(data:font/woff2;base64,{b64}) format('woff2');}}\n"
 js = (tools / "recap.js").read_text(encoding="utf-8")
 html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
