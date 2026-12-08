@@ -48,8 +48,8 @@ Ranger aussi `data.json` dans `tools/originaux/AAAA-MM-JJ.json`. Commit + push s
 `assets [{"video": {"url": URL raw, "metadata": {"thumbnailOffset": 2500}}}]`, `metadata {"tiktok": {"title": "La nuit NBA en 1 minute ⏱️", "isAiGenerated": false}}`.
 Légende type :
 ```
-La nuit NBA en 1 minute ⏱️🏀
-<les 2 faits les plus forts de la nuit>
+Résumé NBA de la nuit en 1 minute ⏱️🏀
+<les 2 faits les plus forts de la nuit, noms complets>
 <ce soir ou une question> 👇
 #NBA #basket #basketball <#NBACup si besoin>
 ```
@@ -68,21 +68,21 @@ Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mi
 - Fabrication et contrôles : comme plus haut (`render.py preview` → regarder, `render.py full`, `audio_recap.py`, ffmpeg). Durée 12 à 45 s, 1080x1920, son, signature visible.
 - Fichier : `videos/originaux/<format>-AAAA-MM-JJ.mp4`.
 
-Légendes types (vérifier chaque chiffre) :
+Légendes types (vérifier chaque chiffre ; règles de référencement dans STRATEGIE.md : 1re ligne = mot-clé cherché, noms complets, 3 à 5 hashtags) :
 ```
-Les Français cette nuit 🇫🇷🏀
+Les Français en NBA cette nuit 🇫🇷🏀
 <le meilleur Français et sa ligne de stats>, <un 2e Français si besoin>.
 Lequel t'a le plus impressionné ? 👇
 #NBA #basket #<Joueur> #basketball
 ```
 ```
-Le joueur de la nuit 🔥🏀
-<Joueur> : <ligne de stats>. <Équipe> bat <Équipe> <score>.
+Meilleur joueur NBA de la nuit 🔥 <Nom complet du joueur>
+<ligne de stats>. <Équipe> bat <Équipe> <score>.
 Qui fait mieux cette saison ? 👇
 #NBA #<Joueur> #<Équipe> #basket #basketball
 ```
 ```
-Ce soir en NBA ⏰🏀
+NBA ce soir ⏰🏀 les matchs à suivre (heure française)
 <les matchs, heure de Paris> (<événement si besoin>).
 <question sur le match le plus attendu> 👇
 #NBA #<NBACup si besoin> #<Joueur> #basket

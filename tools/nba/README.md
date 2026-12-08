@@ -1,12 +1,12 @@
-# Clips NBA France — mode d'emploi (ARRÊTÉ)
+# Clips NBA (vraies images) — mode d'emploi
 
-> **Arrêté le 08/12/2026 à midi** : Hugo ne veut ni « Publicité » ni Prime Video sur son compte, et ces vidéos de match ne peuvent pas être utilisées sans. Plus aucun clip avec les vidéos de la campagne. Tout le compte passe en vidéos originales : voir **ORIGINAUX.md**. Ce fichier reste pour l'historique.
+> **Repris le 08/12/2026 à 14h45** à la demande de Hugo : **3 clips par jour en plus** des 4 vidéos originales (7 vidéos par jour). « Publicité » **en petit** à l'écran (lisible, c'est la loi), **rien de Prime Video à l'écran**, et la légende garde les tags de la campagne (condition pour avoir le droit aux images). Les vidéos originales sont dans **ORIGINAUX.md**.
 
 Fabrication et publication des TikTok NBA de Hugo, avec les vidéos de la campagne Content Rewards « NBA France » (Prime Video).
 Lire aussi **STRATEGIE.md** (ce qui marche, mis à jour chaque lundi) et **journal.json** (clips déjà faits).
 
 ## Objectif
-- **3 TikTok par jour** : **12h30, 18h30, 21h00** (heure de Paris).
+- **3 clips par jour** : **10h30, 16h00, 22h30** (heure de Paris). Les autres heures (8h30, 12h30, 18h30, 21h00) sont aux vidéos originales.
 - Compte TikTok de Hugo, **100 % NBA en français**, publié via **Metricool** (marque `8656557`, fuseau `Europe/Paris`).
 - **Pas de soumission** à la campagne (décision de Hugo, 08/12/2026) : les clips servent à gagner des **abonnés**. Les règles de la campagne restent obligatoires, car les vidéos viennent d'elle.
 - But : vues + abonnés (objectif 100 000).
@@ -18,7 +18,7 @@ Lire aussi **STRATEGIE.md** (ce qui marche, mis à jour chaque lundi) et **journ
 - Légende : **@primevideosportfr** + **#NBA #PrimeVideo #PrimeVideoSport #ad** + appel à l'action FR : « Retrouvez la NBA sur Prime Video. »
 - Accroche : la **meilleure action avant 3 s**, coupes rapides, texte FR à l'écran.
 - **Interdit** : bots ou vues achetées ; doublons ou spam ; autres sources ; changer score, ordre ou contexte ; paris ; insultes ou haine ; bagarres ou blessures mises en avant ; image, voix ou commentaire générés par IA ; musique ajoutée (garder le son d'origine) ; tags manquants.
-- Mention **« Publicité »** visible toute la vidéo (loi 2023-451) : déjà dans le calque `ovl.py`.
+- Mention **« Publicité »** visible toute la vidéo (loi 2023-451) : déjà dans le calque `ovl.py`, **en petit** (22 px, en haut à gauche) mais lisible. Ne pas la rendre plus petite ni l'enlever.
 - **Pas de ligne Prime Video à l'écran** (choix de Hugo, 08/12/2026) : `ovl.json` **sans `cta`**. L'appel à l'action « Retrouvez la NBA sur Prime Video. » reste **dans la légende** (obligatoire).
 - TikTok : contenu de marque → `commercialContentThirdParty: true`, `isAigc: false`.
 
@@ -70,11 +70,14 @@ Polices manquantes : les télécharger depuis github.com/google/fonts (Anton, Mo
 - La campagne est **finie** si sa page dit « Paused », « Completed » ou « Submissions closed », ou montre 0 $ restant, **ou** si le match le plus récent fourni a plus de 5 jours alors que la NBA a joué depuis.
 - Campagne finie → **plus aucun clip** avec ses vidéos (sinon : vidéos de Prime Video sans droit → retrait et risque de bannissement du compte). Le dire à Hugo dans le rapport ; la vidéo du matin continue. Le bilan du lundi propose la suite (par ex. des vidéos originales à la place des clips).
 
-## Légende type
+## Légende type (référencement : voir STRATEGIE.md)
 ```
-<accroche + emoji>
+<1re ligne = le mot-clé que les gens cherchent : nom complet du joueur + l'action + emoji>
 <contexte vrai : équipes, compétition, score final>
 <question pour les commentaires> 👇
 Retrouvez la NBA sur Prime Video.
 @primevideosportfr #NBA #PrimeVideo #PrimeVideoSport #ad #<Joueur> #<Équipe>
 ```
+- 100 à 200 caractères avant les tags. Nom **complet** du joueur (« Victor Wembanyama »), pas seulement le surnom.
+- Titre TikTok (`tiktokData.title` / `metadata.tiktok.title`) : le même mot-clé (« Victor Wembanyama contre LeBron 🤯 »).
+- Le titre à l'écran (`title1` + `title2`) contient le nom du joueur.
