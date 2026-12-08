@@ -4,8 +4,9 @@ Mise à jour chaque lundi par le bilan (stats Metricool). Les sessions de fabric
 
 ## Cap
 - Compte **100 % NBA en français**. Promesse : « les meilleures actions NBA, en français ».
-- **3 clips par jour** : 12h30, 18h30, 21h00. Toujours des matchs récents.
-- Objectif : 100 000 abonnés. Gains : campagne NBA France (1 $ / 1 000 vues).
+- **3 clips par jour** : 12h30, 18h30, 21h00. Toujours des matchs récents. Gains : campagne NBA France (1 $ / 1 000 vues, si Hugo soumet le lien).
+- **1 vidéo originale par jour à 8h30** : « La nuit NBA en 1 minute » (voir ORIGINAUX.md), plus de 60 s, sans images de match, publiée avec Buffer. But : le Programme de récompenses TikTok (10 000 abonnés et 100 000 vues sur 30 jours, compte personnel). Faite à 100 % par IA : TikTok peut refuser de la payer.
+- Objectif : 100 000 abonnés.
 
 ## Choix des actions (ordre de priorité)
 1. **Wembanyama** (Spurs) : contres, dunks, tirs, gestes et regards en gros plan.
