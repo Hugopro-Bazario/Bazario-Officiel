@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Assemble la page « La nuit NBA en 1 minute ».
-Usage : python3 build_recap.py data.json sortie.html
+"""Assemble la page d'une vidéo NBA originale (animation canvas, voir recap.js).
+Usage : python3 build_recap.py data.json sortie.html [format]
+  format = nuit (défaut : « La nuit NBA en 1 minute », plus de 60 s)
+         | joueur (le joueur de la nuit, ~25 s) | francais (les Français cette nuit, ~16 s) | cesoir (les matchs de ce soir, ~16 s)
 Écrit aussi sortie.timeline.json (scènes, pour la musique).
+Signature « @cosmozoom.tv » sur toutes les images (clé "signature" pour la changer).
+Réglages facultatifs par format : "shorts": {"cesoir": {"hook": {...}, "title1": "...", "title2": "...", "header": "...", "outro": "...", "date_label": "..."}}
 
 data.json :
 {
@@ -35,6 +39,9 @@ TARGET, MIN_TOTAL, MAX_GAMES = 68.0, 62.0, 8
 tools = pathlib.Path(__file__).resolve().parent
 data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 out = pathlib.Path(sys.argv[2])
+FMT = sys.argv[3] if len(sys.argv) > 3 else "nuit"
+assert FMT in ("nuit", "joueur", "francais", "cesoir"), "format inconnu"
+data.setdefault("signature", "@cosmozoom.tv")
 
 for g in data["games"]:
     for side in ("away", "home"):
@@ -53,35 +60,78 @@ for g in tn.get("games", []):
             g[side] = TEAMS[g[side]][0]
 data["games"] = data["games"][:MAX_GAMES]
 
-# Durées des scènes : plus d'une minute au total, toujours.
-parts = ["intro"] + (["top"] if data.get("top") else []) + (["french"] if data.get("french") else []) \
-    + (["tonight"] if tn.get("games") else []) + ["outro"]
-dur = {k: FIXED[k] for k in parts}
-n = len(data["games"])
-g_dur = max(5.5, min(10.0, round(((TARGET - sum(dur.values())) / max(n, 1)) * 2) / 2))
-total = sum(dur.values()) + n * g_dur
-for k in ("top", "french", "tonight", "outro", "intro"):
-    if total >= MIN_TOTAL:
-        break
-    if k in dur:
-        add = min(3.0, MIN_TOTAL - total + 0.5)
-        dur[k] += add
-        total += add
-
 timeline, t = [], 0.0
 def add(name, d, typ, idx=-1):
     global t
     timeline.append([name, round(t, 3), round(t + d, 3), typ, idx])
     t += d
-add("s00_intro", dur["intro"], "intro")
-for i in range(n):
-    add(f"s{i + 1:02d}_match", g_dur, "game", i)
-for k in ("top", "french", "tonight"):
-    if k in dur:
-        add(f"s{len(timeline):02d}_{k}", dur[k], k)
-add(f"s{len(timeline):02d}_outro", dur["outro"], "outro")
+
+if FMT == "nuit":
+    # Durées des scènes : plus d'une minute au total, toujours.
+    parts = ["intro"] + (["top"] if data.get("top") else []) + (["french"] if data.get("french") else []) \
+        + (["tonight"] if tn.get("games") else []) + ["outro"]
+    dur = {k: FIXED[k] for k in parts}
+    n = len(data["games"])
+    g_dur = max(5.5, min(10.0, round(((TARGET - sum(dur.values())) / max(n, 1)) * 2) / 2))
+    total = sum(dur.values()) + n * g_dur
+    for k in ("top", "french", "tonight", "outro", "intro"):
+        if total >= MIN_TOTAL:
+            break
+        if k in dur:
+            add_s = min(3.0, MIN_TOTAL - total + 0.5)
+            dur[k] += add_s
+            total += add_s
+    add("s00_intro", dur["intro"], "intro")
+    for i in range(n):
+        add(f"s{i + 1:02d}_match", g_dur, "game", i)
+    for k in ("top", "french", "tonight"):
+        if k in dur:
+            add(f"s{len(timeline):02d}_{k}", dur[k], k)
+    add(f"s{len(timeline):02d}_outro", dur["outro"], "outro")
+    assert timeline[-1][2] > 60.0, "la vidéo doit durer plus d'une minute"
+else:
+    import re
+    SHORT = {
+        "joueur": {"title1": "LE JOUEUR", "title2": "DE LA NUIT 🔥", "header": "🔥 LE JOUEUR DE LA NUIT"},
+        "francais": {"title1": "LES FRANÇAIS", "title2": "CETTE NUIT 🇫🇷", "header": "🇫🇷 LES FRANÇAIS EN NBA"},
+        "cesoir": {"title1": "CE SOIR", "title2": "EN NBA ⏰", "header": "⏰ CE SOIR EN NBA", "date_label": "Ce soir"},
+    }
+    conf = dict(SHORT[FMT])
+    conf.update((data.get("shorts") or {}).get(FMT) or {})
+    for k in ("title1", "title2", "header", "date_label"):
+        if k in conf:
+            data[k] = conf[k]
+    data["outro"] = conf.get("outro", "La NBA en français, tous les jours 🏀")
+    pts = lambda line: int((re.search(r"(\d+)\s*pts", line) or re.search(r"(\d+)", line) or [0, 0])[1])
+    if FMT == "joueur":
+        star = (data.get("top") or [{}])[0].get("name")
+        g = next((g for g in data["games"] if g["star"]["name"] == star), data["games"][0])
+        data["games"] = [g]
+        data["hook"] = conf.get("hook") or data["hook"]
+        add("s00_intro", 3.5, "intro")
+        add("s01_match", 9.5, "game", 0)
+        if data.get("top"):
+            add("s02_top", 8.0, "top")
+    elif FMT == "francais":
+        fr = sorted(data.get("french") or [], key=lambda p: -pts(p["line"]))
+        assert fr, "aucun joueur français cette nuit"
+        data["french"] = fr[:5]
+        best = fr[0]
+        data["hook"] = conf.get("hook") or {"big": f"{pts(best['line'])} PTS", "small": f"{best['name']} 🇫🇷"}
+        data["games"] = []
+        add("s00_intro", 3.5, "intro")
+        add("s01_french", min(9.0, 5.5 + 0.7 * len(data["french"])), "french")
+    else:  # cesoir
+        assert tn.get("games"), "aucun match ce soir"
+        n = len(tn["games"])
+        first = tn["games"][0]
+        data["hook"] = conf.get("hook") or {"big": f"{n} MATCH{'S' if n > 1 else ''}", "small": tn.get("title") or f"{first['away']} 🆚 {first['home']}"}
+        data["games"] = []
+        add("s00_intro", 3.5, "intro")
+        add("s01_tonight", min(10.0, 6.5 + 0.8 * n), "tonight")
+    add(f"s{len(timeline):02d}_outro", 4.0, "outro")
+    assert 12.0 <= timeline[-1][2] <= 45.0, "format court : entre 12 et 45 s"
 data["timeline"] = timeline
-assert timeline[-1][2] > 60.0, "la vidéo doit durer plus d'une minute"
 
 fonts = [
     ("Anton", 400, "node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2"),

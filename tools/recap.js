@@ -41,7 +41,7 @@ function header(t) {
   // barre de progression (retient le spectateur jusqu'au bout)
   rr(60, 196, W - 120, 10, 5, 'rgba(255,255,255,0.15)');
   rr(60, 196, (W - 120) * clamp(t / DUR, 0, 1), 10, 5, YEL);
-  txt('🏀 LA NUIT NBA', 60, 262, font(700, 34, 'S'), WHITE);
+  txt(D.header || '🏀 LA NUIT NBA', 60, 262, font(700, 34, 'S'), WHITE, 'left', 600);
   txt(D.date_label, W - 60, 262, font(500, 34, 'S'), GREY, 'right');
 }
 
@@ -52,8 +52,8 @@ function drawIntro(lt, d) {
   const a = sceneAlpha(lt, d);
   const s1 = back(lt / .5), s2 = back((lt - .25) / .5);
   ctx.save(); ctx.globalAlpha = a;
-  ctx.save(); ctx.translate(W / 2, 560); ctx.scale(s1, s1); txt('LA NUIT NBA', 0, 0, font(400, 160, 'A'), WHITE, 'center', 960); ctx.restore();
-  ctx.save(); ctx.translate(W / 2, 700); ctx.scale(s2, s2); txt('EN 1 MINUTE ⏱️', 0, 0, font(400, 112, 'A'), YEL, 'center', 960); ctx.restore();
+  ctx.save(); ctx.translate(W / 2, 560); ctx.scale(s1, s1); txt(D.title1 || 'LA NUIT NBA', 0, 0, font(400, 160, 'A'), WHITE, 'center', 960); ctx.restore();
+  ctx.save(); ctx.translate(W / 2, 700); ctx.scale(s2, s2); txt(D.title2 || 'EN 1 MINUTE ⏱️', 0, 0, font(400, 112, 'A'), YEL, 'center', 960); ctx.restore();
   const k = eo((lt - .7) / .5);
   rr(60, 820 + (1 - k) * 80, W - 120, 430, 36, 'rgba(255,255,255,0.07)', k);
   txt(D.hook.big, W / 2, 1060 + (1 - k) * 80, font(400, 210, 'A'), YEL, 'center', 900, k);
@@ -76,7 +76,7 @@ function teamRow(tm, y, lt, delay, win) {
 function drawGame(lt, d, i) {
   const g = D.games[i], a = sceneAlpha(lt, d);
   ctx.save(); ctx.globalAlpha = a; ctx.translate(slide(lt), 0);
-  txt(`MATCH ${i + 1}/${D.games.length}`, 60, 380, font(700, 40, 'S'), YEL);
+  txt(D.games.length > 1 ? `MATCH ${i + 1}/${D.games.length}` : 'LE MATCH', 60, 380, font(700, 40, 'S'), YEL);
   if (g.tag) txt(g.tag, 940, 380, font(600, 38, 'S'), WHITE, 'right', 520);
   const awayWin = g.away.score > g.home.score;
   teamRow(g.away, 430, lt, .15, awayWin);
@@ -140,7 +140,23 @@ function drawOutro(lt, d) {
   ctx.save(); ctx.globalAlpha = a;
   ctx.save(); ctx.translate(W / 2, 760); ctx.scale(s, s); txt('ABONNE-TOI 🔔', 0, 0, font(400, 150, 'A'), YEL, 'center', 960); ctx.restore();
   txt(D.outro, W / 2, 880, font(600, 50, 'S'), WHITE, 'center', 940, eo((lt - .4) / .4));
+  if (D.signature) {
+    const k = eo((lt - .6) / .4);
+    rr(W / 2 - 330, 960 + (1 - k) * 40, 660, 130, 65, 'rgba(255,214,10,0.14)', k);
+    txt(D.signature, W / 2, 1050 + (1 - k) * 40, font(400, 84, 'A'), WHITE, 'center', 600, k);
+  }
   ctx.restore();
+}
+
+// Signature de Hugo sur toutes les images (sauf la fin, où elle est en grand)
+function signature(t, type) {
+  if (!D.signature || type === 'outro') return;
+  const a = clamp(t / .4, 0, 1) * .92;
+  ctx.save(); ctx.globalAlpha = a; ctx.font = font(700, 38, 'S');
+  const label = '🏀 ' + D.signature, w = ctx.measureText(label).width + 64;
+  rr(W / 2 - w / 2, 1418, w, 72, 36, 'rgba(0,0,0,0.38)');
+  ctx.restore();
+  txt(label, W / 2, 1467, font(700, 38, 'S'), WHITE, 'center', 0, a);
 }
 
 window.renderAt = function (t) {
@@ -155,6 +171,7 @@ window.renderAt = function (t) {
   else if (type === 'tonight') drawTonight(lt, d);
   else if (type === 'outro') drawOutro(lt, d);
   header(t);
+  signature(t, type);
 };
 window.frameJPEG = function (t) { window.renderAt(t); return cv.toDataURL('image/jpeg', 0.92).slice(23); };
 window.META = { W, H, DUR, FPS, scenes: TL.map(s => [s[0], s[1], s[2]]) };
