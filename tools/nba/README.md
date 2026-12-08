@@ -79,5 +79,6 @@ Retrouvez la NBA sur Prime Video.
 @primevideosportfr #NBA #PrimeVideo #PrimeVideoSport #ad #<Joueur> #<Équipe>
 ```
 - 100 à 200 caractères avant les tags. Nom **complet** du joueur (« Victor Wembanyama »), pas seulement le surnom.
+- Une **émotion** par clip (STRATEGIE.md, « Émotions ») : fierté, admiration, suspense, débat ; tutoiement et une question qui demande l'avis.
 - Titre TikTok (`tiktokData.title` / `metadata.tiktok.title`) : le même mot-clé (« Victor Wembanyama contre LeBron 🤯 »).
 - Le titre à l'écran (`title1` + `title2`) contient le nom du joueur.

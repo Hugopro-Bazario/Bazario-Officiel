@@ -27,9 +27,9 @@ Joueurs français à chercher (noms sans accents dans les données) : Wembanyama
 
 ## Remplir `data.json` (voir l'en-tête de `tools/build_recap.py`)
 - `date_label` : « Nuit du 7 au 8 déc. ».
-- `hook` : la stat la plus folle (ex. `"big": "54 PTS"`, `"small": "Scottie Barnes a mis le feu 🤯"`).
+- `hook` : la stat la plus folle (ex. `"big": "54 PTS"`, `"small": "Scottie Barnes a mis le feu 🤯"`). La petite phrase porte **une émotion** (voir STRATEGIE.md, section « Émotions ») : fierté, admiration, suspense, débat.
 - `games` : au plus 8, dans l'ordre du plus spectaculaire au moins spectaculaire. `note` : écart de 3 points ou moins → « Victoire d'1 point 😱 » (ou « de N points ») ; écart de 25 ou plus → « Les X gagnent de N points ». `tag` : « NBA Cup » si c'est un match de la NBA Cup.
-- `outro` : « La nuit NBA chaque matin à 8h30 ».
+- `outro` : « On se retrouve demain à 8h30 ☕🏀 » (le rituel du matin).
 
 ## Fabrication (dossier `tools/`, polices dans `tools/node_modules`)
 ```bash
@@ -68,7 +68,7 @@ Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mi
 - Fabrication et contrôles : comme plus haut (`render.py preview` → regarder, `render.py full`, `audio_recap.py`, ffmpeg). Durée 12 à 45 s, 1080x1920, son, signature visible.
 - Fichier : `videos/originaux/<format>-AAAA-MM-JJ.mp4`.
 
-Légendes types (vérifier chaque chiffre ; règles de référencement dans STRATEGIE.md : 1re ligne = mot-clé cherché, noms complets, 3 à 5 hashtags) :
+Légendes types (vérifier chaque chiffre ; référencement et émotions dans STRATEGIE.md : 1re ligne = mot-clé cherché, puis l'émotion du jour, tutoiement, une question qui demande l'avis ; 3 à 5 hashtags) :
 ```
 Les Français en NBA cette nuit 🇫🇷🏀
 <le meilleur Français et sa ligne de stats>, <un 2e Français si besoin>.

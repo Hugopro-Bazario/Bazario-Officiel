@@ -101,7 +101,7 @@ else:
     for k in ("title1", "title2", "header", "date_label"):
         if k in conf:
             data[k] = conf[k]
-    data["outro"] = conf.get("outro", "La NBA en français, tous les jours 🏀")
+    data["outro"] = conf.get("outro", "La team NBA FR, tous les jours 🇫🇷🏀")
     pts = lambda line: int((re.search(r"(\d+)\s*pts", line) or re.search(r"(\d+)", line) or [0, 0])[1])
     if FMT == "joueur":
         star = (data.get("top") or [{}])[0].get("name")

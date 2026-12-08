@@ -25,6 +25,21 @@ Mise à jour chaque lundi par le bilan (stats Metricool). Les sessions de fabric
 - Événement : « DEMI-FINALES », « FINALE NBA CUP »
 - Toujours une question en légende pour les commentaires (« Qui fait mieux cette saison ? 👇 »).
 
+## Émotions (pour que les gens s'attachent, regardent jusqu'au bout et s'abonnent)
+Chaque vidéo doit faire **ressentir** quelque chose, pas juste donner un score.
+- **Une mini-histoire** dans chaque vidéo : la situation → la tension → le dénouement (« Menés de 15 à la mi-temps… et puis 😱 »).
+- **Les émotions qui marchent** (en choisir une par vidéo, la plus forte du jour) :
+  - **Fierté** : les Français, Wemby 🇫🇷 (« Notre Wemby », « fierté française »).
+  - **Admiration** : l'exploit fou, le record, « il a 41 ans et… ».
+  - **Suspense** : match serré, dernière seconde, prolongation.
+  - **Débat** : « Qui est le meilleur ? », Wemby contre Flagg, LeBron contre Jordan… (pousse à commenter).
+  - **Humain** : retour de blessure, rookie qui explose, vétéran, joueur décisif pour son équipe.
+  - **Complicité** : les fans français qui veillent la nuit pour la NBA (« Toi aussi tu as mis ton réveil ? »).
+- **Parler au spectateur** : tutoiement, « nous, les fans de NBA en France », une question qui demande **son avis** à chaque vidéo.
+- **Des rituels** pour créer l'habitude : même rendez-vous chaque jour, même phrase de fin (« On se retrouve demain à 8h30 ☕🏀 »), la « team NBA FR 🇫🇷 ».
+- **Suivre des personnages comme une série** : la saison de Wemby et des Français, jour après jour.
+- **Toujours vrai** : l'émotion vient des vrais faits. Jamais de fausse info ni de titre mensonger, pas de moquerie sur un joueur ni sur une blessure.
+
 ## Référencement (pour être trouvé dans la recherche TikTok)
 TikTok lit la légende, le titre, les hashtags **et le texte à l'écran** pour classer les vidéos.
 - **1re ligne de la légende = ce que les gens tapent** : « Résumé NBA de la nuit », « NBA ce soir », « Victor Wembanyama », « meilleur joueur NBA », « les Français en NBA ». Pas de phrase vague avant.
@@ -40,3 +55,4 @@ TikTok lit la légende, le titre, les hashtags **et le texte à l'écran** pour 
 - 08/12/2026 (13h) : passage en 100 % vidéos originales, style et signature @cosmozoom.tv. Ce soir : « Le joueur de la nuit » (18h30) et « Ce soir en NBA » (21h00) via Buffer. Les 2 clips Prime Video de ce soir sont en brouillon sur Metricool.
 - 08/12/2026 (14h45) : 3 clips de vraies images reviennent en plus (10h30, 16h00, 22h30), « Publicité » en petit. Aujourd'hui : LeBron à 16h00, Wemby à 22h30 (Metricool). Ajout des règles de référencement.
 - 08/12/2026 (15h45) : vidéos v2 plus dynamiques (fond animé, transitions, chiffres qui claquent, secousses) et nouvelle musique « hype » 140 BPM calée sur les scènes ; clips avec zoom à chaque coupe, flash et étiquettes qui glissent.
+- 08/12/2026 (16h20) : ajout de la section « Émotions » (mini-histoire, fierté, suspense, débat, rituels) à la demande de Hugo.
