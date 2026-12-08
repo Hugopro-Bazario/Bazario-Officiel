@@ -1,14 +1,20 @@
-# Vidéo originale « La nuit NBA en 1 minute » (chaque jour à 8h30)
+# Vidéos originales NBA de Hugo (@cosmozoom.tv)
+
+Depuis le 08/12/2026 midi, **tout** le compte est en vidéos originales : 1 vidéo de plus d'une minute à 8h30 + 3 vidéos courtes à 12h30, 18h30 et 21h00.
+Style de Hugo sur toutes : fond bleu nuit, jaune, titres Anton, signature « 🏀 @cosmozoom.tv » en bas (et en grand à la fin), ajoutée automatiquement par `recap.js`.
+Jamais d'étiquette IA : ce ne sont pas des images IA (texte, chiffres et formes dessinés par notre code).
+
+## « La nuit NBA en 1 minute » (chaque jour à 8h30)
 
 Vidéo **originale de plus d'une minute**, 100 % fabriquée par code, pour viser le Programme de récompenses TikTok
 (quand le compte aura 10 000 abonnés et 100 000 vues sur 30 jours, avec un compte personnel).
-Ce n'est **pas** un clip de la campagne NBA France : jamais d'images de match, jamais `#ad`, jamais de mention Prime Video.
+Jamais d'images de match, jamais « Publicité » ni `#ad`, jamais de mention Prime Video (vaut pour toutes les vidéos).
 
 ## Règles
 - Aucune image de match, aucun logo (NBA, équipes), aucune photo de joueur : seulement du texte, des chiffres et des formes dessinées par `recap.js`.
 - Seulement des faits sûrs (scores, stats) tirés des données du jour ; dans le doute, ne pas l'écrire. Pas de paris, pas de cotes : `fav` vient de la probabilité de victoire des données, écrite « Favori : Équipe NN % ».
 - Durée **toujours plus de 60 s** (`build_recap.py` refuse sinon). Musique originale (`audio_recap.py`), pas de voix.
-- Publication avec **Buffer** (pas Metricool : on garde Metricool pour les clips de la campagne).
+- Publication avec **Buffer** (pas de limite par mois, 10 posts en attente au plus) ; Metricool seulement si Buffer refuse (20 publications par mois civil).
 
 ## Données
 1. `mcp__widgets__fetch_sports_data` (league `nba`, data_type `scores`) : garder les matchs `closed` dont `local_start` est entre hier 18h00 et aujourd'hui 9h00 (heure de Paris). Un match encore en cours n'est pas mis.
@@ -47,3 +53,38 @@ La nuit NBA en 1 minute ⏱️🏀
 <ce soir ou une question> 👇
 #NBA #basket #basketball <#NBACup si besoin>
 ```
+
+## Formats courts (3 par jour) — `build_recap.py data.json page.html <format>`
+Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mis à jour pour « ce soir ».
+
+| Heure | Format | Contenu | Si impossible |
+|---|---|---|---|
+| 12h30 | `francais` | Les Français de la nuit (5 au plus, le meilleur en accroche), ~15 s | aucun Français n'a joué → `joueur` avec le 2e meilleur joueur |
+| 18h30 | `joueur` | Le joueur de la nuit : son match + le top 3 des marqueurs, ~25 s | — |
+| 21h00 | `cesoir` | Les matchs de ce soir et de cette nuit, heure de Paris, favoris, ~16 s | aucun match → pas de vidéo, le dire |
+
+- `joueur` prend le 1er de `top` (pour un autre joueur : le mettre en premier dans `top`, son match doit être dans `games` avec sa `star`).
+- Accroche : clé facultative `"shorts": {"cesoir": {"hook": {"big": "DEMI-FINALES", "small": "Wemby et les Spurs à 3h30 🔥"}}}` (aussi `title1`, `title2`, `header`, `outro`, `date_label`). Mettre en avant Wembanyama et les Français quand ils jouent.
+- Fabrication et contrôles : comme plus haut (`render.py preview` → regarder, `render.py full`, `audio_recap.py`, ffmpeg). Durée 12 à 45 s, 1080x1920, son, signature visible.
+- Fichier : `videos/originaux/<format>-AAAA-MM-JJ.mp4`.
+
+Légendes types (vérifier chaque chiffre) :
+```
+Les Français cette nuit 🇫🇷🏀
+<le meilleur Français et sa ligne de stats>, <un 2e Français si besoin>.
+Lequel t'a le plus impressionné ? 👇
+#NBA #basket #<Joueur> #basketball
+```
+```
+Le joueur de la nuit 🔥🏀
+<Joueur> : <ligne de stats>. <Équipe> bat <Équipe> <score>.
+Qui fait mieux cette saison ? 👇
+#NBA #<Joueur> #<Équipe> #basket #basketball
+```
+```
+Ce soir en NBA ⏰🏀
+<les matchs, heure de Paris> (<événement si besoin>).
+<question sur le match le plus attendu> 👇
+#NBA #<NBACup si besoin> #<Joueur> #basket
+```
+Buffer `metadata.tiktok` : `title` = « Les Français cette nuit 🇫🇷 », « Le joueur de la nuit 🔥 » ou « Ce soir en NBA ⏰ », `isAiGenerated false`, `thumbnailOffset 2500`.

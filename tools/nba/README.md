@@ -1,4 +1,6 @@
-# Clips NBA France — mode d'emploi
+# Clips NBA France — mode d'emploi (ARRÊTÉ)
+
+> **Arrêté le 08/12/2026 à midi** : Hugo ne veut ni « Publicité » ni Prime Video sur son compte, et ces vidéos de match ne peuvent pas être utilisées sans. Plus aucun clip avec les vidéos de la campagne. Tout le compte passe en vidéos originales : voir **ORIGINAUX.md**. Ce fichier reste pour l'historique.
 
 Fabrication et publication des TikTok NBA de Hugo, avec les vidéos de la campagne Content Rewards « NBA France » (Prime Video).
 Lire aussi **STRATEGIE.md** (ce qui marche, mis à jour chaque lundi) et **journal.json** (clips déjà faits).

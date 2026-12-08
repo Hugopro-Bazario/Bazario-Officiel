@@ -2,31 +2,30 @@
 
 Mise à jour chaque lundi par le bilan (stats Metricool). Les sessions de fabrication lisent ce fichier avant de choisir les actions.
 
-## Cap
-- Compte **100 % NBA en français**. Promesse : « les meilleures actions NBA, en français ».
-- **3 clips par jour** : 12h30, 18h30, 21h00. Toujours des matchs récents. But : **abonnés** (Hugo ne soumet pas à la campagne).
-- Vraies images = celles de la campagne Prime Video, seule source autorisée → « Publicité » à l'écran et tags dans la légende obligatoires, mais **pas de ligne Prime Video à l'écran**.
-- **1 vidéo originale par jour à 8h30** : « La nuit NBA en 1 minute » (voir ORIGINAUX.md), plus de 60 s, sans images de match, publiée avec Buffer. But : le Programme de récompenses TikTok (10 000 abonnés et 100 000 vues sur 30 jours, compte personnel). Faite à 100 % par IA : TikTok peut refuser de la payer.
-- Objectif : 100 000 abonnés. Étape 1 : les clips font grandir le compte vite. Étape 2 : à 10 000 abonnés, la vidéo de 1 min du matin peut être payée par TikTok.
+## Cap (depuis le 08/12/2026 midi)
+- Compte **100 % NBA en français** et **100 % vidéos originales** (voir ORIGINAUX.md) : plus aucune image de match (elles sont à Prime Video), plus de « Publicité », plus de Prime Video, pas de Content Rewards.
+- **Le style de Hugo** sur toutes les vidéos : bleu nuit, jaune, titres Anton, signature « 🏀 @cosmozoom.tv ». On doit voir que c'est **son** compte. Jamais d'étiquette IA (ce ne sont pas des images IA).
+- **Chaque jour** : 8h30 « La nuit NBA en 1 minute » (plus de 60 s, celle que TikTok peut payer à 10 000 abonnés) ; 12h30 « Les Français cette nuit » ; 18h30 « Le joueur de la nuit » ; 21h00 « Ce soir en NBA ».
+- Objectif : **100 000 abonnés**. Étape 1 : 10 000 abonnés et 100 000 vues sur 30 jours → Programme de récompenses TikTok (seulement les vidéos originales de plus d'une minute).
+- Les clips de la campagne Prime Video (4, les 7 et 8/12) sont arrêtés.
 
-## Choix des actions (ordre de priorité)
+## Qui mettre en avant (ordre de priorité)
 1. **Wembanyama** (Spurs) : contres, dunks, tirs, gestes et regards en gros plan.
 2. Autres Français : Risacher, Sarr, Coulibaly, Gobert, Fofana, Salaün…
 3. Superstars : LeBron, Curry, Dončić, Gilgeous-Alexander, Jokić, Antetokounmpo, Cooper Flagg.
 4. Fins de match serrées, buzzer-beaters, gros contres, alley-oops.
 
 ## Montage
-- 12 à 25 s. Meilleure action avant 3 s. 2 ou 3 morceaux dans l'ordre du match.
-- Les ralentis et gros plans de la diffusion font le spectacle.
-- Garder le commentaire français d'origine (énergie du commentateur).
+- Accroche en grand dès la 1re seconde (le chiffre le plus fou, ou Wemby / un Français).
+- Courtes = 15 à 25 s : une seule idée par vidéo. La vidéo de 8h30 : plus de 60 s.
 
 ## Accroches à tester (confirmer avec les stats)
-- Curiosité : « Le regard de Wemby 😳 »
-- Cri du commentateur : « Mais c'est quoi ce contre ?! 🤯 »
-- Contraste : « LeBron a 41 ans… et il fait ça 🤯 »
-- Surprise : « Wemby en meneur de jeu 🤯 »
-- Toujours une question en légende pour les commentaires (« Le plus grand de tous les temps ? 👇 »).
+- Chiffre fou : « 54 PTS » + « Scottie Barnes a mis le feu 🤯 »
+- Wemby / Français : « Wemby et les Spurs à 3h30 🔥 », « 19 PTS · Diabaté 🇫🇷 »
+- Événement : « DEMI-FINALES », « FINALE NBA CUP »
+- Toujours une question en légende pour les commentaires (« Qui fait mieux cette saison ? 👇 »).
 
 ## Bilans
 - 08/12/2026 : lancement, 4 clips (Wemby x3, LeBron x1). Pas encore de stats.
 - 08/12/2026 (midi) : Hugo ne soumet pas les clips (pas de rappels). Plus de ligne Prime Video à l'écran ; clips 3 et 4 refaits.
+- 08/12/2026 (13h) : passage en 100 % vidéos originales, style et signature @cosmozoom.tv. Ce soir : « Le joueur de la nuit » (18h30) et « Ce soir en NBA » (21h00) via Buffer. Les 2 clips Prime Video de ce soir sont en brouillon sur Metricool.
