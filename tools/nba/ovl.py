@@ -1,6 +1,7 @@
 """Render transparent 1080x1920 overlay PNGs for a vertical NBA clip.
 Usage: python3 ovl.py spec.json outdir
-spec: {"badge": str, "title1": str, "title2": str, "labels": [str, ...], "cta": str}
+spec: {"badge": str, "title1": str, "title2": str, "labels": [str, ...]}
+      "cta" (optional, empty by default since 08/12/2026: Prime Video stays in the caption only)
 Writes outdir/base.png and outdir/lab0.png, lab1.png ...
 """
 import json, os, sys, html
@@ -38,7 +39,7 @@ def page_html(body):
 base = (f"<div class='pub'>Publicité</div>"
         f"<div class='badge'><span>{E(spec['badge'])}</span></div>"
         f"<div class='title'>{E(spec['title1'])}<br><span class='y'>{E(spec['title2'])}</span></div>"
-        f"<div class='cta'>{E(spec['cta'])}</div>")
+        + (f"<div class='cta'>{E(spec['cta'])}</div>" if spec.get("cta") else ""))
 
 with sync_playwright() as p:
     b = p.chromium.launch()

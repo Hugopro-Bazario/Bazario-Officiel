@@ -1,6 +1,108 @@
 [
- {"n": 1, "date": "2026-12-08", "heure": "11:02", "match": "Dallas Mavericks vs. San Antonio Spurs (NBA Cup, quart de finale, 122-129)", "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/aa044d19-8caa-428a-a601-c1ec6c91a9d2.mp4", "segments": [[278.25, 285.0], [444.75, 449.0], [595.25, 600.5]], "titre": "Le regard de Wemby 😳", "fichier": "videos/nba/nba-01-wemby-regard-mavs.mp4", "metricool_id": 459070840, "tiktok": "https://www.tiktok.com/@cosmozoom.tv/video/7716872192591498518", "mode": "metricool"},
- {"n": 2, "date": "2026-12-08", "heure": "12:30", "match": "San Antonio Spurs vs. Los Angeles Lakers (NBA Cup, 99-96)", "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/fa687120-378c-44fa-93c8-640e611e843c.mp4", "segments": [[453.5, 461.0], [498.5, 505.75], [594.0, 600.5]], "titre": "Mais c'est quoi ce contre ?! 🤯", "fichier": "videos/nba/nba-02-wemby-contre-lakers.mp4", "metricool_id": 459087650, "tiktok": null, "mode": "metricool"},
- {"n": 3, "date": "2026-12-08", "heure": "18:30", "match": "Atlanta Hawks vs. Philadelphia 76ers (NBA Cup, quart de finale)", "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/0dfc7563-5a35-475f-978e-169b821b76a8.mp4", "segments": [[126.25, 131.75], [199.0, 204.0], [390.5, 400.0]], "titre": "LeBron a 41 ans… et il fait ça 🤯", "fichier": "videos/nba/nba-03-lebron-41-ans-hawks.mp4", "metricool_id": 459091061, "tiktok": null, "mode": "metricool"},
- {"n": 4, "date": "2026-12-08", "heure": "21:00", "match": "San Antonio Spurs vs. Golden State Warriors (NBA Cup, 123-85)", "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/9518ab15-b14a-466f-9bba-947e55adf2b5.mp4", "segments": [[311.0, 317.5], [320.0, 325.5], [593.5, 598.5]], "titre": "Wemby en meneur de jeu 🤯", "fichier": "videos/nba/nba-04-wemby-meneur-warriors.mp4", "metricool_id": 459098573, "tiktok": null, "mode": "metricool"}
+ {
+  "n": 1,
+  "date": "2026-12-08",
+  "heure": "11:02",
+  "match": "Dallas Mavericks vs. San Antonio Spurs (NBA Cup, quart de finale, 122-129)",
+  "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/aa044d19-8caa-428a-a601-c1ec6c91a9d2.mp4",
+  "segments": [
+   [
+    278.25,
+    285.0
+   ],
+   [
+    444.75,
+    449.0
+   ],
+   [
+    595.25,
+    600.5
+   ]
+  ],
+  "titre": "Le regard de Wemby 😳",
+  "fichier": "videos/nba/nba-01-wemby-regard-mavs.mp4",
+  "metricool_id": 459070840,
+  "tiktok": "https://www.tiktok.com/@cosmozoom.tv/video/7716872192591498518",
+  "mode": "metricool"
+ },
+ {
+  "n": 2,
+  "date": "2026-12-08",
+  "heure": "12:30",
+  "match": "San Antonio Spurs vs. Los Angeles Lakers (NBA Cup, 99-96)",
+  "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/fa687120-378c-44fa-93c8-640e611e843c.mp4",
+  "segments": [
+   [
+    453.5,
+    461.0
+   ],
+   [
+    498.5,
+    505.75
+   ],
+   [
+    594.0,
+    600.5
+   ]
+  ],
+  "titre": "Mais c'est quoi ce contre ?! 🤯",
+  "fichier": "videos/nba/nba-02-wemby-contre-lakers.mp4",
+  "metricool_id": 459087650,
+  "tiktok": null,
+  "mode": "metricool"
+ },
+ {
+  "n": 3,
+  "date": "2026-12-08",
+  "heure": "18:30",
+  "match": "Atlanta Hawks vs. Philadelphia 76ers (NBA Cup, quart de finale)",
+  "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/0dfc7563-5a35-475f-978e-169b821b76a8.mp4",
+  "segments": [
+   [
+    126.25,
+    131.75
+   ],
+   [
+    199.0,
+    204.0
+   ],
+   [
+    390.5,
+    400.0
+   ]
+  ],
+  "titre": "LeBron a 41 ans… et il fait ça 🤯",
+  "fichier": "videos/nba/nba-03-lebron-41-ans-hawks-v2.mp4",
+  "metricool_id": 459091061,
+  "tiktok": null,
+  "mode": "metricool",
+  "note": "v2 du 08/12/2026 : ligne « Retrouvez la NBA sur Prime Video » retirée de l'écran (reste dans la légende)."
+ },
+ {
+  "n": 4,
+  "date": "2026-12-08",
+  "heure": "21:00",
+  "match": "San Antonio Spurs vs. Golden State Warriors (NBA Cup, 123-85)",
+  "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/9518ab15-b14a-466f-9bba-947e55adf2b5.mp4",
+  "segments": [
+   [
+    311.0,
+    317.5
+   ],
+   [
+    320.0,
+    325.5
+   ],
+   [
+    593.5,
+    598.5
+   ]
+  ],
+  "titre": "Wemby en meneur de jeu 🤯",
+  "fichier": "videos/nba/nba-04-wemby-meneur-warriors-v2.mp4",
+  "metricool_id": 459098573,
+  "tiktok": null,
+  "mode": "metricool",
+  "note": "v2 du 08/12/2026 : ligne « Retrouvez la NBA sur Prime Video » retirée de l'écran (reste dans la légende)."
+ }
 ]
