@@ -18,8 +18,8 @@ CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 body{font-family:'Montserrat','Noto Color Emoji',sans-serif;color:#fff}
-.pub{position:absolute;left:44px;top:196px;font:700 30px 'Montserrat','Noto Color Emoji';
- background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.55);border-radius:12px;padding:6px 16px;letter-spacing:.5px}
+.pub{position:absolute;left:44px;top:204px;font:700 22px 'Montserrat','Noto Color Emoji';
+ background:rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.5);border-radius:9px;padding:4px 11px;letter-spacing:.4px}
 .badge{position:absolute;left:0;right:0;top:300px;text-align:center}
 .badge span{display:inline-block;font:800 34px 'Montserrat','Noto Color Emoji';letter-spacing:1px;
  background:#FFD60A;color:#111;border-radius:10px;padding:8px 20px;text-transform:uppercase}
