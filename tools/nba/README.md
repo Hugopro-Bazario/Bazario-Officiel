@@ -20,7 +20,7 @@ Lire aussi **STRATEGIE.md** (ce qui marche, mis à jour chaque lundi) et **journ
 - **Interdit** : bots ou vues achetées ; doublons ou spam ; autres sources ; changer score, ordre ou contexte ; paris ; insultes ou haine ; bagarres ou blessures mises en avant ; image, voix ou commentaire générés par IA ; musique ajoutée (garder le son d'origine) ; tags manquants.
 - Mention **« Publicité »** visible toute la vidéo (loi 2023-451) : déjà dans le calque `ovl.py`, **en petit** (22 px, en haut à gauche) mais lisible. Ne pas la rendre plus petite ni l'enlever.
 - **Pas de ligne Prime Video à l'écran** (choix de Hugo, 08/12/2026) : `ovl.json` **sans `cta`**. L'appel à l'action « Retrouvez la NBA sur Prime Video. » reste **dans la légende** (obligatoire).
-- TikTok : contenu de marque → `commercialContentThirdParty: true`, `isAigc: false`.
+- TikTok : contenu de marque → `commercialContentThirdParty: true` (label « Collaboration commerciale »), `isAigc: false`. **Gardé** (choix de Hugo, 08/12/2026 17h, après vérif) : pour TikTok, une pub = argent **ou tout autre avantage** (ici les images gratuites) ; sans label, la vidéo peut sortir du Pour Toi ; avec label, aucune perte de vues. Ne pas l'enlever.
 
 ## Outils (ce dossier)
 | Fichier | Rôle |
