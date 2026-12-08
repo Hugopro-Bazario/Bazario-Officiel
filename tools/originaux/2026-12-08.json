@@ -1,0 +1,20 @@
+{
+ "date_label": "Nuit du 7 au 8 déc.",
+ "hook": {"big": "54 PTS", "small": "Scottie Barnes a mis le feu 🤯"},
+ "games": [
+  {"away": {"abbr": "CHA", "score": 111}, "home": {"abbr": "TOR", "score": 117},
+   "star": {"name": "Scottie Barnes", "line": "54 pts · 7 rbds · 7 pds", "extra": "23 tirs réussis sur 38"}},
+  {"away": {"abbr": "GSW", "score": 120}, "home": {"abbr": "NOP", "score": 119},
+   "star": {"name": "Stephen Curry", "line": "47 pts · 9 paniers à 3 pts", "extra": "9 sur 12 de loin"}, "note": "Victoire d'1 point 😱"},
+  {"away": {"abbr": "MIA", "score": 110}, "home": {"abbr": "IND", "score": 138},
+   "star": {"name": "Tyrese Haliburton", "line": "33 pts · 6 paniers à 3 pts", "extra": "11 tirs réussis sur 15"}},
+  {"away": {"abbr": "BKN", "score": 118}, "home": {"abbr": "CHI", "score": 91},
+   "star": {"name": "Julius Randle", "line": "24 pts · 8 rbds · 4 pds"}, "note": "Les Nets gagnent de 27 points"}
+ ],
+ "top": [{"name": "Scottie Barnes", "abbr": "TOR", "pts": 54}, {"name": "Stephen Curry", "abbr": "GSW", "pts": 47}, {"name": "Tyrese Haliburton", "abbr": "IND", "pts": 33}],
+ "french": [{"name": "Moussa Diabaté", "abbr": "CHA", "line": "19 pts · 11 rbds"}, {"name": "Noa Essengue", "abbr": "CHI", "line": "6 pts · 3 rbds"}, {"name": "Tidjane Salaün", "abbr": "CHA", "line": "2 pts · 2 rbds"}],
+ "tonight": {"title": "Demi-finales de la NBA Cup", "games": [
+   {"time": "1h00", "away": "BOS", "home": "ATL", "fav": "Favori : Celtics 66 %"},
+   {"time": "3h30", "away": "SAS", "home": "MEM", "fav": "Favori : Spurs 76 %"}]},
+ "outro": "La nuit NBA chaque matin à 8h30"
+}
