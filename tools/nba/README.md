@@ -1,0 +1,65 @@
+# Clips NBA France — mode d'emploi
+
+Fabrication et publication des TikTok NBA de Hugo (campagne Content Rewards « NBA France »).
+Lire aussi **STRATEGIE.md** (ce qui marche, mis à jour chaque lundi) et **journal.json** (clips déjà faits).
+
+## Objectif
+- **3 TikTok par jour** : **12h30, 18h30, 21h00** (heure de Paris).
+- Compte TikTok de Hugo, **100 % NBA en français**, publié via **Metricool** (marque `8656557`, fuseau `Europe/Paris`).
+- Payé par la campagne **NBA France** (ClipHaus) : 1 $ / 1 000 vues TikTok, min 3 $, max 150 $ par clip.
+- But : vues + abonnés (objectif 100 000).
+
+## Règles de la campagne (obligatoires)
+- Contenu **en français** pour les fans français. Par post : ≥ 50 % de vues France, ≥ 3 000 vues, ≥ 0,2 % d'engagement.
+- **Clips montés et originaux** uniquement (pas de repost brut). Publier vite après les matchs.
+- **Seulement les vidéos fournies** par la campagne (page Notion → liens clipro.tv, voir `assets.py`). Aucune autre source.
+- Légende : **@primevideosportfr** + **#NBA #PrimeVideo #PrimeVideoSport #ad** + appel à l'action FR : « Retrouvez la NBA sur Prime Video. »
+- Accroche : la **meilleure action avant 3 s**, coupes rapides, texte FR à l'écran.
+- **Interdit** : bots ou vues achetées ; doublons ou spam ; autres sources ; changer score, ordre ou contexte ; paris ; insultes ou haine ; bagarres ou blessures mises en avant ; image, voix ou commentaire générés par IA ; musique ajoutée (garder le son d'origine) ; tags manquants.
+- Mention **« Publicité »** visible toute la vidéo (loi 2023-451) : déjà dans le calque `ovl.py`.
+- TikTok : contenu de marque → `commercialContentThirdParty: true`, `isAigc: false`.
+
+## Outils (ce dossier)
+| Fichier | Rôle |
+|---|---|
+| `assets.py out.json` | Liste les vidéos de la campagne (plus récentes en premier), avec taille et durée. |
+| `asr.py nom…` | Transcrit le commentaire FR de `aud/<nom>.wav` → `aud/<nom>.json` (faster-whisper small). |
+| `ovl.py spec.json dossier` | Calques PNG : « Publicité », badge, titre 2 lignes, 1 étiquette par segment, CTA. |
+| `build.py spec.json sortie.mp4 [t1,t2…]` | Clip 1080x1920 30 i/s : vidéo 16:9 au centre, fond flou, calques, son -14 LUFS. Avec des temps : aperçu en images. |
+| `journal.json` | Tous les clips faits. Ne jamais refaire la même action. |
+| `STRATEGIE.md` | Ce qui marche. À lire avant de choisir. |
+
+## Installation (session neuve)
+```bash
+pip install --break-system-packages faster-whisper playwright scipy numpy
+[ -d /opt/pw-browsers ] && export PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers || python3 -m playwright install chromium
+fc-list | grep -i -E "anton|montserrat|color emoji"   # polices nécessaires aux calques
+```
+Polices manquantes : les télécharger depuis github.com/google/fonts (Anton, Montserrat) et fonts-noto-color-emoji, puis `fc-cache -f`.
+
+## Méthode pour 1 clip
+1. `python3 assets.py assets.json` → garder les versions **1920x1080**, les plus récentes, pas encore dans `journal.json`.
+2. Télécharger : `curl -sL -o src/<nom>.mp4 <url>` ; son : `ffmpeg -i src/<nom>.mp4 -ac 1 -ar 16000 aud/<nom>.wav` ; texte : `python3 asr.py <nom>`.
+3. Chercher dans le texte les moments forts : joueurs (voir STRATEGIE.md), cris du commentateur (« oh ! », « c'est quoi ce… », « monstrueux »), contres, dunks, alley-oops, buzzer-beaters, tirs décisifs, score final.
+4. Planches d'images pour caler les coupes (2 à 4 images/s avec l'heure écrite) :
+   `ffmpeg -ss A -t 10 -i src/<nom>.mp4 -vf "fps=4,scale=320:-1,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{pts\:flt\:A}':x=4:y=4:fontsize=20:fontcolor=yellow,tile=8x5" -frames:v 1 planche.jpg`
+   Vérifier **qui** fait l'action (maillot, numéro) et **le score** sur l'image. Les ralentis et gros plans de la diffusion sont les meilleurs moments.
+5. Segments : 2 ou 3 morceaux **dans l'ordre du match** (action → ralenti/réaction de la diffusion → score final), **12 à 25 s** au total, meilleure action visible avant 3 s.
+6. `ovl.json` : `badge` « NBA Cup · Équipe 🆚 Équipe » (ou « NBA · … »), `title1` + `title2` (ligne 2 en jaune, emoji à la fin), `labels` (1 par segment, ≤ 35 caractères), `cta` « 📺 Retrouvez la NBA sur Prime Video ».
+   `spec.json` : `{"src": "src/<nom>.mp4", "segs": [[a, b], …], "ovl": "dossier"}`.
+7. `python3 ovl.py …` puis aperçu `python3 build.py spec.json prev.png 1.5,5,9,14` → **regarder les images** → rendu final → vérifier 1080x1920, durée, son ≈ -14 LUFS (`ffmpeg -af ebur128`).
+8. Copier dans `videos/nba/nba-NN-<slug>.mp4` (NN = numéro suivant du journal), commit + push **sur la branche `tiktok-media` uniquement**.
+   URL publique : `https://raw.githubusercontent.com/Hugopro-Bazario/bazario-officiel/tiktok-media/videos/nba/<fichier>`
+
+## Publication
+- Metricool `createScheduledPost` : `blogId 8656557`, `providers [{"network":"tiktok"}]`, `media [URL raw]`, `text` = légende, `publicationDate {dateTime, timezone "Europe/Paris"}`, `videoCoverMilliseconds` (image forte), `tiktokData {title, privacyOption "PUBLIC_TO_EVERYONE", commercialContentThirdParty true, commercialContentOwnBrand false, autoAddMusic false, isAigc false}`.
+- **Quota gratuit Metricool : 20 posts publiés par mois civil.** Compter les posts non brouillons du mois (`getScheduledPosts` du 1er au dernier jour du mois, en comptant aussi ceux déjà programmés). S'il ne reste plus de place → **mode manuel** : ne rien programmer, donner à Hugo le lien de téléchargement, la légende et l'heure.
+
+## Légende type
+```
+<accroche + emoji>
+<contexte vrai : équipes, compétition, score final>
+<question pour les commentaires> 👇
+Retrouvez la NBA sur Prime Video.
+@primevideosportfr #NBA #PrimeVideo #PrimeVideoSport #ad #<Joueur> #<Équipe>
+```
