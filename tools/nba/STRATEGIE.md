@@ -18,6 +18,25 @@ Mise à jour chaque lundi par le bilan (stats Metricool). Les sessions de fabric
 ## Montage
 - Accroche en grand dès la 1re seconde (le chiffre le plus fou, ou Wemby / un Français).
 - Courtes = 15 à 25 s : une seule idée par vidéo. La vidéo de 8h30 : plus de 60 s.
+- **Clips en plein écran** (depuis le 08/12/2026, demande de Hugo) : l'image remplit tout l'écran et le cadre suit l'action ; titre d'accroche les 3 premières secondes, puis une étiquette par moment.
+
+## Rétention (ce que TikTok pousse : les gens regardent jusqu'au bout)
+- **0 à 1 s** : la plus belle image + un texte qui ouvre une question (« Regarde bien Wemby à la fin 👀 »). Jamais d'intro lente ni de logo.
+- **Du nouveau toutes les 2 à 3 s** : coupe, zoom, étiquette, chiffre.
+- **Fin = la réaction** (visage du joueur, banc qui explose) : c'est l'émotion qu'on retient et qui fait revoir la vidéo.
+- Clips de **12 à 20 s** : plus c'est court et fort, plus les gens vont au bout.
+
+## Envies à toucher (en plus des émotions plus bas)
+- **Appartenance** : « la team NBA FR », « nous qui veillons la nuit » → envie de faire partie du groupe = s'abonner.
+- **Être au courant** : « Ce que tu as raté cette nuit », « Le geste dont tout le monde parle ».
+- **Choisir son camp** : « Team Wemby ou team Flagg ? » (question à 2 choix = beaucoup de commentaires).
+- **Partager** : « Envoie ça à ton pote fan des Lakers » (1 fois sur 3, pas plus).
+- **Garder** : « Ce soir en NBA » → « Enregistre pour ne rien rater ⏰ ».
+
+## Tester et garder ce qui marche
+- On compare **une seule chose à la fois** (l'accroche, OU le joueur, OU l'heure).
+- On juge d'abord : **abonnés gagnés** et **partages** par vidéo, puis la durée regardée, puis les vues.
+- Une accroche ou un angle qui gagne → on le refait plus souvent. Un format en bas du classement 7 jours de suite → on change son accroche ou son angle (le bilan le note ici).
 
 ## Accroches à tester (confirmer avec les stats)
 - Chiffre fou : « 54 PTS » + « Scottie Barnes a mis le feu 🤯 »
@@ -56,3 +75,4 @@ TikTok lit la légende, le titre, les hashtags **et le texte à l'écran** pour 
 - 08/12/2026 (14h45) : 3 clips de vraies images reviennent en plus (10h30, 16h00, 22h30), « Publicité » en petit. Aujourd'hui : LeBron à 16h00, Wemby à 22h30 (Metricool). Ajout des règles de référencement.
 - 08/12/2026 (15h45) : vidéos v2 plus dynamiques (fond animé, transitions, chiffres qui claquent, secousses) et nouvelle musique « hype » 140 BPM calée sur les scènes ; clips avec zoom à chaque coupe, flash et étiquettes qui glissent.
 - 08/12/2026 (16h20) : ajout de la section « Émotions » (mini-histoire, fierté, suspense, débat, rituels) à la demande de Hugo.
+- 08/12/2026 (17h45) : clips en **plein écran** (cadre qui suit l'action) ; le clip Wemby de 22h30 refait ainsi. Ajout « Rétention », « Envies à toucher » et « Tester et garder ce qui marche » (Hugo veut une stratégie poussée qui touche les gens et s'adapte).
