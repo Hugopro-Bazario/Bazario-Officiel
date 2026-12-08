@@ -65,6 +65,7 @@ Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mi
 
 - `joueur` prend le 1er de `top` (pour un autre joueur : le mettre en premier dans `top`, son match doit être dans `games` avec sa `star`).
 - Accroche : clé facultative `"shorts": {"cesoir": {"hook": {"big": "DEMI-FINALES", "small": "Wemby et les Spurs à 3h30 🔥"}}}` (aussi `title1`, `title2`, `header`, `outro`, `date_label`). Mettre en avant Wembanyama et les Français quand ils jouent.
+- Vidéo de 8h30 : juste après l'accroche, **le joueur de la nuit en grand** (1er de `top`, son match doit être dans `games`). Clé facultative `"emotion"` (au premier niveau de data.json) : un fait vrai qui fait réagir, affiché sous ses chiffres.
 - `joueur` : mettre aussi `"shorts": {"joueur": {"emotion": "…"}}`, **un fait vrai qui fait réagir**, calculé avec les vrais chiffres (ex. « 46 % des points des Raptors à lui seul 🤯 » pour 54 points sur 117). Affiché en jaune sous ses chiffres.
 - Depuis le 08/12/2026 (18h) : l'accroche (le gros chiffre) arrive **dès la 1re seconde**, chaque scène avance doucement (rien n'est figé), et la fin « Abonne-toi » est **courte** (2,5 s ; 3 s pour la vidéo de 8h30, qui reste au-dessus de 60 s).
 - Fabrication et contrôles : comme plus haut (`render.py preview` → regarder, `render.py full`, `audio_recap.py`, ffmpeg). Durée 12 à 45 s, 1080x1920, son, signature visible.

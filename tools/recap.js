@@ -239,8 +239,8 @@ function drawGame(lt, d, i, t) {
 }
 
 // le joueur en grand : son nom, ses chiffres qui montent un par un, puis l'émotion
-function drawStar(lt, d, t) {
-  const g = D.games[0], s = g.star, a = sceneAlpha(lt, d);
+function drawStar(lt, d, t, gi = 0) {
+  const g = D.games[gi] || D.games[0], s = g.star, a = sceneAlpha(lt, d);
   ctx.save(); ctx.globalAlpha = a;
   const tp = (D.top || []).find(p => p.name === s.name);
   slam(s.name.toUpperCase(), W / 2, 470, font(400, 118, 'A'), WHITE, lt, 0, 960, 0);
@@ -362,7 +362,7 @@ window.renderAt = function (t) {
   ctx.save(); ctx.translate(W / 2 + sx, 820 + sy); ctx.scale(z, z); ctx.translate(-W / 2, -820);
   if (type === 'intro') drawIntro(lt, d, t);
   else if (type === 'game') drawGame(lt, d, sc[4], t);
-  else if (type === 'star') drawStar(lt, d, t);
+  else if (type === 'star') drawStar(lt, d, t, sc[4] >= 0 ? sc[4] : 0);
   else if (type === 'top') drawTop(lt, d, t);
   else if (type === 'french') drawFrench(lt, d, t);
   else if (type === 'tonight') drawTonight(lt, d, t);

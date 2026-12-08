@@ -33,8 +33,8 @@ TEAMS = {  # abréviation : (surnom, couleur bien visible sur fond sombre)
     "POR": ("Trail Blazers", "#E03A3E"), "SAC": ("Kings", "#5A2D81"), "SAS": ("Spurs", "#C4CED4"), "TOR": ("Raptors", "#CE1141"),
     "UTA": ("Jazz", "#F9A01B"), "WAS": ("Wizards", "#E31837"),
 }
-FIXED = {"intro": 4.0, "top": 8.0, "french": 7.0, "tonight": 8.0, "outro": 3.0}   # fin courte : on garde les gens jusqu'au bout
-TARGET, MIN_TOTAL, MAX_GAMES = 68.0, 62.0, 8
+FIXED = {"intro": 4.0, "star": 5.0, "top": 8.0, "french": 7.0, "tonight": 8.0, "outro": 3.0}   # fin courte : on garde les gens jusqu'au bout
+TARGET, MIN_TOTAL, MAX_GAMES = 64.0, 62.0, 8
 
 tools = pathlib.Path(__file__).resolve().parent
 data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
@@ -68,8 +68,11 @@ def add(name, d, typ, idx=-1):
 
 if FMT == "nuit":
     # Durées des scènes : plus d'une minute au total, toujours.
-    parts = ["intro"] + (["top"] if data.get("top") else []) + (["french"] if data.get("french") else []) \
-        + (["tonight"] if tn.get("games") else []) + ["outro"]
+    # le joueur de la nuit en grand juste après l'accroche (si son match est dans la liste)
+    top1 = (data.get("top") or [{}])[0].get("name")
+    star_i = next((i for i, g in enumerate(data["games"]) if g.get("star", {}).get("name") == top1), None)
+    parts = ["intro"] + (["star"] if star_i is not None else []) + (["top"] if data.get("top") else []) \
+        + (["french"] if data.get("french") else []) + (["tonight"] if tn.get("games") else []) + ["outro"]
     dur = {k: FIXED[k] for k in parts}
     n = len(data["games"])
     g_dur = max(5.5, min(10.0, round(((TARGET - sum(dur.values())) / max(n, 1)) * 2) / 2))
@@ -82,8 +85,10 @@ if FMT == "nuit":
             dur[k] += add_s
             total += add_s
     add("s00_intro", dur["intro"], "intro")
+    if star_i is not None:
+        add("s01_star", dur["star"], "star", star_i)
     for i in range(n):
-        add(f"s{i + 1:02d}_match", g_dur, "game", i)
+        add(f"s{len(timeline):02d}_match", g_dur, "game", i)
     for k in ("top", "french", "tonight"):
         if k in dur:
             add(f"s{len(timeline):02d}_{k}", dur[k], k)
