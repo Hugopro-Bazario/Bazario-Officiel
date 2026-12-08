@@ -1,12 +1,12 @@
 # Clips NBA France — mode d'emploi
 
-Fabrication et publication des TikTok NBA de Hugo (campagne Content Rewards « NBA France »).
+Fabrication et publication des TikTok NBA de Hugo, avec les vidéos de la campagne Content Rewards « NBA France » (Prime Video).
 Lire aussi **STRATEGIE.md** (ce qui marche, mis à jour chaque lundi) et **journal.json** (clips déjà faits).
 
 ## Objectif
 - **3 TikTok par jour** : **12h30, 18h30, 21h00** (heure de Paris).
 - Compte TikTok de Hugo, **100 % NBA en français**, publié via **Metricool** (marque `8656557`, fuseau `Europe/Paris`).
-- Payé par la campagne **NBA France** (ClipHaus) : 1 $ / 1 000 vues TikTok, min 3 $, max 150 $ par clip.
+- **Pas de soumission** à la campagne (décision de Hugo, 08/12/2026) : les clips servent à gagner des **abonnés**. Les règles de la campagne restent obligatoires, car les vidéos viennent d'elle.
 - But : vues + abonnés (objectif 100 000).
 
 ## Règles de la campagne (obligatoires)
@@ -17,6 +17,7 @@ Lire aussi **STRATEGIE.md** (ce qui marche, mis à jour chaque lundi) et **journ
 - Accroche : la **meilleure action avant 3 s**, coupes rapides, texte FR à l'écran.
 - **Interdit** : bots ou vues achetées ; doublons ou spam ; autres sources ; changer score, ordre ou contexte ; paris ; insultes ou haine ; bagarres ou blessures mises en avant ; image, voix ou commentaire générés par IA ; musique ajoutée (garder le son d'origine) ; tags manquants.
 - Mention **« Publicité »** visible toute la vidéo (loi 2023-451) : déjà dans le calque `ovl.py`.
+- **Pas de ligne Prime Video à l'écran** (choix de Hugo, 08/12/2026) : `ovl.json` **sans `cta`**. L'appel à l'action « Retrouvez la NBA sur Prime Video. » reste **dans la légende** (obligatoire).
 - TikTok : contenu de marque → `commercialContentThirdParty: true`, `isAigc: false`.
 
 ## Outils (ce dossier)
@@ -24,7 +25,7 @@ Lire aussi **STRATEGIE.md** (ce qui marche, mis à jour chaque lundi) et **journ
 |---|---|
 | `assets.py out.json` | Liste les vidéos de la campagne (plus récentes en premier), avec taille et durée. |
 | `asr.py nom…` | Transcrit le commentaire FR de `aud/<nom>.wav` → `aud/<nom>.json` (faster-whisper small). |
-| `ovl.py spec.json dossier` | Calques PNG : « Publicité », badge, titre 2 lignes, 1 étiquette par segment, CTA. |
+| `ovl.py spec.json dossier` | Calques PNG : « Publicité », badge, titre 2 lignes, 1 étiquette par segment (plus de CTA à l'écran). |
 | `build.py spec.json sortie.mp4 [t1,t2…]` | Clip 1080x1920 30 i/s : vidéo 16:9 au centre, fond flou, calques, son -14 LUFS. Avec des temps : aperçu en images. |
 | `journal.json` | Tous les clips faits. Ne jamais refaire la même action. |
 | `STRATEGIE.md` | Ce qui marche. À lire avant de choisir. |
@@ -45,7 +46,7 @@ Polices manquantes : les télécharger depuis github.com/google/fonts (Anton, Mo
    `ffmpeg -ss A -t 10 -i src/<nom>.mp4 -vf "fps=4,scale=320:-1,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{pts\:flt\:A}':x=4:y=4:fontsize=20:fontcolor=yellow,tile=8x5" -frames:v 1 planche.jpg`
    Vérifier **qui** fait l'action (maillot, numéro) et **le score** sur l'image. Les ralentis et gros plans de la diffusion sont les meilleurs moments.
 5. Segments : 2 ou 3 morceaux **dans l'ordre du match** (action → ralenti/réaction de la diffusion → score final), **12 à 25 s** au total, meilleure action visible avant 3 s.
-6. `ovl.json` : `badge` « NBA Cup · Équipe 🆚 Équipe » (ou « NBA · … »), `title1` + `title2` (ligne 2 en jaune, emoji à la fin), `labels` (1 par segment, ≤ 35 caractères), `cta` « 📺 Retrouvez la NBA sur Prime Video ».
+6. `ovl.json` : `badge` « NBA Cup · Équipe 🆚 Équipe » (ou « NBA · … »), `title1` + `title2` (ligne 2 en jaune, emoji à la fin), `labels` (1 par segment, ≤ 35 caractères). **Pas de `cta`** (plus de ligne Prime Video à l'écran).
    `spec.json` : `{"src": "src/<nom>.mp4", "segs": [[a, b], …], "ovl": "dossier"}`.
 7. `python3 ovl.py …` puis aperçu `python3 build.py spec.json prev.png 1.5,5,9,14` → **regarder les images** → rendu final → vérifier 1080x1920, durée, son ≈ -14 LUFS (`ffmpeg -af ebur128`).
 8. Copier dans `videos/nba/nba-NN-<slug>.mp4` (NN = numéro suivant du journal), commit + push **sur la branche `tiktok-media` uniquement**.
@@ -56,16 +57,16 @@ Polices manquantes : les télécharger depuis github.com/google/fonts (Anton, Mo
 - **Quota gratuit Metricool : 20 posts publiés par mois civil.** Compter les posts non brouillons du mois (`getScheduledPosts` du 1er au dernier jour du mois, en comptant aussi ceux déjà programmés). Metricool d'abord (il met l'étiquette TikTok « contenu de marque »).
 - **Quand Metricool est plein → Buffer** (offre gratuite, pas de limite par mois, 10 posts en attente max par chaîne) :
   - `get_account` → organisation « My organization » (`6b17dc58b5fac3d0ee6a861e`), fuseau Europe/Paris ; `list_channels` → la chaîne TikTok de Hugo (ne jamais deviner l'ID ; le 08/12/2026 : « cosmozoom.tv », `6b17de255ead0a865d57137b`, publication automatique par défaut).
-  - Le vrai @ TikTok de Hugo est **@cosmozoom.tv** (les liens Metricool affichent @CosmoZoom). Pour Content Rewards, Hugo copie le lien depuis l'appli TikTok.
+  - Le vrai @ TikTok de Hugo est **@cosmozoom.tv** (les liens Metricool affichent @CosmoZoom).
   - `create_post` : `channelId`, `schedulingType "automatic"`, `mode "customScheduled"`, `dueAt` (ex. `2026-12-12T21:00:00+01:00`), `text` = légende, `assets [{"video": {"url": URL raw, "metadata": {"thumbnailOffset": ms}}}]`, `metadata {"tiktok": {"title": …, "isAiGenerated": false}}`.
   - Buffer ne met pas l'étiquette TikTok « contenu de marque » : la vidéo garde « Publicité » à l'écran et `#ad` dans la légende (obligatoire).
 - Si ni Metricool ni Buffer ne peuvent publier → **mode manuel** : ne rien programmer, donner à Hugo le lien de téléchargement, la légende et l'heure.
-- Soumission : **Hugo** soumet chaque lien sur Content Rewards dans les 30 min (rappels sur son téléphone à 12h35, 18h35, 21h05). Personne d'autre ne se connecte à son compte.
+- **Pas de soumission** sur Content Rewards et **pas de rappels** (décision de Hugo, 08/12/2026). Personne ne se connecte à son compte Content Rewards.
 
 ## Fin de campagne
 - Page de la campagne (ClipHaus, NBA x Prime Video, 1 $ / 1 000 vues, 150 $ max) : *pas encore notée — la noter ici dès qu'on la trouve*. Les campagnes NBA de ViralClips ne sont **pas** la sienne.
 - La campagne est **finie** si sa page dit « Paused », « Completed » ou « Submissions closed », ou montre 0 $ restant, **ou** si le match le plus récent fourni a plus de 5 jours alors que la NBA a joué depuis.
-- Campagne finie → **plus aucun clip** avec ses vidéos. Proposer à Hugo la meilleure campagne encore ouverte (NBA/basket d'abord, vues de France acceptées, meilleur prix pour 1 000 vues, budget suffisant). C'est lui qui la rejoint ; ensuite on adapte les outils (source des vidéos, règles, tags).
+- Campagne finie → **plus aucun clip** avec ses vidéos (sinon : vidéos de Prime Video sans droit → retrait et risque de bannissement du compte). Le dire à Hugo dans le rapport ; la vidéo du matin continue. Le bilan du lundi propose la suite (par ex. des vidéos originales à la place des clips).
 
 ## Légende type
 ```
