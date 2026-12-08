@@ -2,7 +2,7 @@
 """Assemble la page d'une vidéo NBA originale (animation canvas, voir recap.js).
 Usage : python3 build_recap.py data.json sortie.html [format]
   format = nuit (défaut : « La nuit NBA en 1 minute », plus de 60 s)
-         | joueur (le joueur de la nuit, ~25 s) | francais (les Français cette nuit, ~16 s) | cesoir (les matchs de ce soir, ~16 s)
+         | joueur (le joueur de la nuit, ~21 s) | francais (les Français cette nuit, ~12-14 s) | cesoir (les matchs de ce soir, ~12-14 s)
 Écrit aussi sortie.timeline.json (scènes, pour la musique).
 Signature « @cosmozoom.tv » sur toutes les images (clé "signature" pour la changer).
 Réglages facultatifs par format : "shorts": {"cesoir": {"hook": {...}, "title1": "...", "title2": "...", "header": "...", "outro": "...", "date_label": "..."}}
@@ -33,7 +33,7 @@ TEAMS = {  # abréviation : (surnom, couleur bien visible sur fond sombre)
     "POR": ("Trail Blazers", "#E03A3E"), "SAC": ("Kings", "#5A2D81"), "SAS": ("Spurs", "#C4CED4"), "TOR": ("Raptors", "#CE1141"),
     "UTA": ("Jazz", "#F9A01B"), "WAS": ("Wizards", "#E31837"),
 }
-FIXED = {"intro": 4.0, "top": 8.0, "french": 7.0, "tonight": 8.0, "outro": 4.0}
+FIXED = {"intro": 4.0, "top": 8.0, "french": 7.0, "tonight": 8.0, "outro": 3.0}   # fin courte : on garde les gens jusqu'au bout
 TARGET, MIN_TOTAL, MAX_GAMES = 68.0, 62.0, 8
 
 tools = pathlib.Path(__file__).resolve().parent
@@ -108,10 +108,13 @@ else:
         g = next((g for g in data["games"] if g["star"]["name"] == star), data["games"][0])
         data["games"] = [g]
         data["hook"] = conf.get("hook") or data["hook"]
-        add("s00_intro", 3.5, "intro")
-        add("s01_match", 9.5, "game", 0)
+        if conf.get("emotion"):
+            data["emotion"] = conf["emotion"]
+        add("s00_intro", 3.0, "intro")
+        add("s01_match", 5.0, "game", 0)
+        add("s02_star", 5.0, "star", 0)          # le joueur en grand : ses chiffres un par un
         if data.get("top"):
-            add("s02_top", 8.0, "top")
+            add("s03_top", 6.0, "top")
     elif FMT == "francais":
         fr = sorted(data.get("french") or [], key=lambda p: -pts(p["line"]))
         assert fr, "aucun joueur français cette nuit"
@@ -119,28 +122,29 @@ else:
         best = fr[0]
         data["hook"] = conf.get("hook") or {"big": f"{pts(best['line'])} PTS", "small": f"{best['name']} 🇫🇷"}
         data["games"] = []
-        add("s00_intro", 3.5, "intro")
-        add("s01_french", min(9.0, 5.5 + 0.7 * len(data["french"])), "french")
+        add("s00_intro", 3.0, "intro")
+        add("s01_french", max(7.0, min(8.0, 5.0 + 0.6 * len(data["french"]))), "french")
     else:  # cesoir
         assert tn.get("games"), "aucun match ce soir"
         n = len(tn["games"])
         first = tn["games"][0]
         data["hook"] = conf.get("hook") or {"big": f"{n} MATCH{'S' if n > 1 else ''}", "small": tn.get("title") or f"{first['away']} 🆚 {first['home']}"}
         data["games"] = []
-        add("s00_intro", 3.5, "intro")
-        add("s01_tonight", min(10.0, 6.5 + 0.8 * n), "tonight")
-    add(f"s{len(timeline):02d}_outro", 4.0, "outro")
+        add("s00_intro", 3.0, "intro")
+        add("s01_tonight", min(9.0, 6.0 + 0.7 * n), "tonight")
+    add(f"s{len(timeline):02d}_outro", 2.5, "outro")
     assert 12.0 <= timeline[-1][2] <= 45.0, "format court : entre 12 et 45 s"
 # Calage sur le tempo de la musique (140 BPM) : chaque changement de scène tombe sur un temps, arrondi à l'image (30 i/s).
 BPM = 140.0
 BEAT = 60.0 / BPM
 data["bpm"] = BPM
+nbs = [max(2, round((b - a) / BEAT)) for (name, a, b, typ, idx) in timeline]
+if FMT == "nuit":   # plus d'une minute : on allonge la scène AVANT la fin (la fin reste courte)
+    j = max(0, len(nbs) - 2)
+    while round(sum(nbs) * BEAT * 30) / 30 <= 60.0:
+        nbs[j] += 1
 snapped, tt = [], 0.0
-for k, (name, a, b, typ, idx) in enumerate(timeline):
-    nb = max(2, round((b - a) / BEAT))
-    if k == len(timeline) - 1 and FMT == "nuit":
-        while round((tt + nb * BEAT) * 30) / 30 <= 60.0:
-            nb += 1
+for (name, a, b, typ, idx), nb in zip(timeline, nbs):
     t0 = round(tt * 30) / 30
     tt += nb * BEAT
     snapped.append([name, t0, round(tt * 30) / 30, typ, idx])

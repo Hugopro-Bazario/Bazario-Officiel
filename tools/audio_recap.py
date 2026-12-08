@@ -185,7 +185,10 @@ for k, s in enumerate(tl[1:], 1):
 # coups sourds synchronisés avec les chiffres qui claquent à l'écran
 for s in tl:
     if s[3] == 'intro':
-        put(fx, impact(False), s[1] + 1.3, 0.55)
+        put(fx, impact(False), s[1] + 0.7, 0.55)
+    if s[3] == 'star':
+        for j in range(3):
+            put(fx, impact(False), s[1] + 1.05 + 0.22 * j, 0.45)
 
 # ---------- mixage ----------
 duck = np.ones(N)  # la musique s'efface un peu à chaque grosse caisse (pompe)

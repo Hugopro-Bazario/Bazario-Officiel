@@ -59,12 +59,14 @@ Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mi
 
 | Heure | Format | Contenu | Si impossible |
 |---|---|---|---|
-| 12h30 | `francais` | Les Français de la nuit (5 au plus, le meilleur en accroche), ~15 s | aucun Français n'a joué → `joueur` avec le 2e meilleur joueur |
-| 18h30 | `joueur` | Le joueur de la nuit : son match + le top 3 des marqueurs, ~25 s | — |
-| 21h00 | `cesoir` | Les matchs de ce soir et de cette nuit, heure de Paris, favoris, ~16 s | aucun match → pas de vidéo, le dire |
+| 12h30 | `francais` | Les Français de la nuit (5 au plus, le meilleur en accroche), ~12-14 s | aucun Français n'a joué → `joueur` avec le 2e meilleur joueur |
+| 18h30 | `joueur` | Le joueur de la nuit : son match, puis **lui en grand** (ses chiffres un par un + l'émotion), puis le top 3 des marqueurs, ~21 s | — |
+| 21h00 | `cesoir` | Les matchs de ce soir et de cette nuit, heure de Paris, favoris, ~12-14 s | aucun match → pas de vidéo, le dire |
 
 - `joueur` prend le 1er de `top` (pour un autre joueur : le mettre en premier dans `top`, son match doit être dans `games` avec sa `star`).
 - Accroche : clé facultative `"shorts": {"cesoir": {"hook": {"big": "DEMI-FINALES", "small": "Wemby et les Spurs à 3h30 🔥"}}}` (aussi `title1`, `title2`, `header`, `outro`, `date_label`). Mettre en avant Wembanyama et les Français quand ils jouent.
+- `joueur` : mettre aussi `"shorts": {"joueur": {"emotion": "…"}}`, **un fait vrai qui fait réagir**, calculé avec les vrais chiffres (ex. « 46 % des points des Raptors à lui seul 🤯 » pour 54 points sur 117). Affiché en jaune sous ses chiffres.
+- Depuis le 08/12/2026 (18h) : l'accroche (le gros chiffre) arrive **dès la 1re seconde**, chaque scène avance doucement (rien n'est figé), et la fin « Abonne-toi » est **courte** (2,5 s ; 3 s pour la vidéo de 8h30, qui reste au-dessus de 60 s).
 - Fabrication et contrôles : comme plus haut (`render.py preview` → regarder, `render.py full`, `audio_recap.py`, ffmpeg). Durée 12 à 45 s, 1080x1920, son, signature visible.
 - Fichier : `videos/originaux/<format>-AAAA-MM-JJ.mp4`.
 

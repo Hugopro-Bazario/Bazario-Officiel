@@ -33,6 +33,18 @@ Mise à jour chaque lundi par le bilan (stats Metricool). Les sessions de fabric
 - **Partager** : « Envoie ça à ton pote fan des Lakers » (1 fois sur 3, pas plus).
 - **Garder** : « Ce soir en NBA » → « Enregistre pour ne rien rater ⏰ ».
 
+## Contrôle qualité avant de publier (toutes les vidéos, obligatoire)
+Regarder au moins 5 images d'aperçu (début, milieu, fin) et tout vérifier. Un seul « non » → corriger, sinon ne pas publier.
+- **Accroche** : à 0,5 s, on comprend pourquoi rester (chiffre fou, nom du joueur, enjeu), en gros et lisible.
+- **Émotion** : une émotion claire et vraie (fierté, admiration, suspense, débat, humain) dans le titre et la 1re ligne de légende.
+- **Rythme** : du nouveau à l'écran au moins toutes les 3 s ; pas de long écran fixe ; fin courte.
+- **Lisible sur téléphone** : aucun texte coupé, qui déborde ou trop petit ; emojis bien affichés ; rien d'important sous les icônes TikTok (bord droit) ni tout en bas (légende TikTok).
+- **Image** : nette et plein écran ; clips : l'action (ballon, joueur) toujours dans le cadre (planches `work/sheet<i>.jpg`).
+- **Vrai** : chaque chiffre, nom, score, équipe et heure vérifié ; jamais de titre mensonger.
+- **Son** : présent, ≈ -14 LUFS, pas de saturation.
+- **Marque de Hugo** : signature @cosmozoom.tv sur les vidéos originales ; clips : « Publicité » visible et tags de la campagne.
+- **Légende** : 1re ligne = mot-clé cherché (nom complet + action) ; une question facile pour commenter ; 3 à 5 hashtags.
+
 ## Tester et garder ce qui marche
 - On compare **une seule chose à la fois** (l'accroche, OU le joueur, OU l'heure).
 - On juge d'abord : **abonnés gagnés** et **partages** par vidéo, puis la durée regardée, puis les vues.
