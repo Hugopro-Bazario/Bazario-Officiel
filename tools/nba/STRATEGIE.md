@@ -39,3 +39,4 @@ TikTok lit la légende, le titre, les hashtags **et le texte à l'écran** pour 
 - 08/12/2026 (midi) : Hugo ne soumet pas les clips (pas de rappels). Plus de ligne Prime Video à l'écran ; clips 3 et 4 refaits.
 - 08/12/2026 (13h) : passage en 100 % vidéos originales, style et signature @cosmozoom.tv. Ce soir : « Le joueur de la nuit » (18h30) et « Ce soir en NBA » (21h00) via Buffer. Les 2 clips Prime Video de ce soir sont en brouillon sur Metricool.
 - 08/12/2026 (14h45) : 3 clips de vraies images reviennent en plus (10h30, 16h00, 22h30), « Publicité » en petit. Aujourd'hui : LeBron à 16h00, Wemby à 22h30 (Metricool). Ajout des règles de référencement.
+- 08/12/2026 (15h45) : vidéos v2 plus dynamiques (fond animé, transitions, chiffres qui claquent, secousses) et nouvelle musique « hype » 140 BPM calée sur les scènes ; clips avec zoom à chaque coupe, flash et étiquettes qui glissent.

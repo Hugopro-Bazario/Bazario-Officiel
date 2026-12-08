@@ -131,6 +131,24 @@ else:
         add("s01_tonight", min(10.0, 6.5 + 0.8 * n), "tonight")
     add(f"s{len(timeline):02d}_outro", 4.0, "outro")
     assert 12.0 <= timeline[-1][2] <= 45.0, "format court : entre 12 et 45 s"
+# Calage sur le tempo de la musique (140 BPM) : chaque changement de scène tombe sur un temps, arrondi à l'image (30 i/s).
+BPM = 140.0
+BEAT = 60.0 / BPM
+data["bpm"] = BPM
+snapped, tt = [], 0.0
+for k, (name, a, b, typ, idx) in enumerate(timeline):
+    nb = max(2, round((b - a) / BEAT))
+    if k == len(timeline) - 1 and FMT == "nuit":
+        while round((tt + nb * BEAT) * 30) / 30 <= 60.0:
+            nb += 1
+    t0 = round(tt * 30) / 30
+    tt += nb * BEAT
+    snapped.append([name, t0, round(tt * 30) / 30, typ, idx])
+timeline = snapped
+if FMT == "nuit":
+    assert timeline[-1][2] > 60.0, "la vidéo doit durer plus d'une minute"
+else:
+    assert 12.0 <= timeline[-1][2] <= 45.0, "format court : entre 12 et 45 s"
 data["timeline"] = timeline
 
 fonts = [

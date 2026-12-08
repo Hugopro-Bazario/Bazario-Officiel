@@ -1,8 +1,11 @@
-// « La nuit NBA en 1 minute » : animation canvas pilotée par window.DATA (voir build_recap.py).
+// Vidéos NBA originales de Hugo (@cosmozoom.tv) : animation canvas pilotée par window.DATA (voir build_recap.py).
+// v2 (08/12/2026) : fond animé, transitions « flash + éclair jaune », impacts (secousse), chiffres qui claquent,
+// pulsations calées sur le tempo de la musique (D.bpm, 140 par défaut).
 const W = 1080, H = 1920, FPS = 30;
 const D = window.DATA;
 const TL = D.timeline;                       // [[nom, t0, t1, type, index], ...]
 const DUR = TL[TL.length - 1][2];
+const BPM = D.bpm || 140, BEAT = 60 / BPM;
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const EMO = "'Noto Color Emoji'";
@@ -10,169 +13,321 @@ const YEL = '#FFD60A', WHITE = '#FFFFFF', GREY = '#9AA6C2';
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const eo = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);              // ease out cubic
-const eio = x => { x = clamp(x, 0, 1); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 const back = x => { x = clamp(x, 0, 1); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pulse = t => Math.exp(-(((t % BEAT) + BEAT) % BEAT) / BEAT * 5);   // 1 sur chaque temps, puis retombe
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 function font(w, px, fam) { return `${w} ${px}px ${fam === 'A' ? "Anton" : "'Space Grotesk'"}, ${EMO}`; }
-function txt(s, x, y, f, col, align = 'left', maxW = 0, alpha = 1) {
+// texte, avec option de lueur (glow)
+function txt(s, x, y, f, col, align = 'left', maxW = 0, alpha = 1, glow = 0, glowCol = null) {
+  if (alpha <= 0.002) return;
   ctx.save(); ctx.globalAlpha *= alpha; ctx.font = f; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
-  if (maxW) { const w = ctx.measureText(s).width; if (w > maxW) { const k = maxW / w; ctx.translate(x, y); ctx.scale(k, k); ctx.fillText(s, align === 'center' ? 0 : 0, 0); ctx.restore(); return; } }
+  if (glow > 0) { ctx.shadowColor = glowCol || col; ctx.shadowBlur = glow; }
+  if (maxW) { const w = ctx.measureText(s).width; if (w > maxW) { const k = maxW / w; ctx.translate(x, y); ctx.scale(k, k); ctx.fillText(s, 0, 0); ctx.restore(); return; } }
   ctx.fillText(s, x, y); ctx.restore();
 }
-function rr(x, y, w, h, r, fill, alpha = 1) {
+function rr(x, y, w, h, r, fill, alpha = 1, glow = 0, glowCol = null) {
+  if (alpha <= 0.002) return;
   ctx.save(); ctx.globalAlpha *= alpha; ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  if (glow > 0) { ctx.shadowColor = glowCol || fill; ctx.shadowBlur = glow; }
+  ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+}
+function rrStroke(x, y, w, h, r, col, lw, alpha = 1, glow = 0) {
+  if (alpha <= 0.002) return;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  if (glow > 0) { ctx.shadowColor = col; ctx.shadowBlur = glow; }
+  ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke(); ctx.restore();
+}
+// texte qui « claque » : grossit puis se pose, avec une traînée
+function slam(s, x, y, f, col, lt, delay, maxW, glow = 0) {
+  const k = clamp((lt - delay) / 0.32, 0, 1);
+  if (k <= 0) return;
+  const sc = 2.1 - 1.1 * eo(k);
+  for (const [g, a] of [[1.16, 0.12], [1.08, 0.22]]) {
+    if (k < 1) { ctx.save(); ctx.translate(x, y); ctx.scale(sc * g, sc * g); txt(s, 0, 0, f, col, 'center', maxW, k * a); ctx.restore(); }
+  }
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); txt(s, 0, 0, f, col, 'center', maxW, k, glow); ctx.restore();
 }
 
-function background(t) {
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#070B18'); g.addColorStop(.55, '#0E1730'); g.addColorStop(1, '#070B18');
+// ---------- scènes, impacts ----------
+const sceneAt = t => TL.find(s => t >= s[1] && t < s[2]) || TL[TL.length - 1];
+const IMPACTS = [];   // [temps, force]
+TL.forEach((s, i) => {
+  if (i > 0) IMPACTS.push([s[1], 9]);
+  if (s[3] === 'intro') IMPACTS.push([s[1] + 1.3, 13]);
+  if (s[3] === 'game') IMPACTS.push([s[1] + 1.45, 8]);
+});
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [ti, a] of IMPACTS) {
+    const d = t - ti;
+    if (d >= 0 && d < 0.45) { const e = a * Math.exp(-d / 0.09); x += e * Math.sin(d * 95); y += e * Math.cos(d * 77); }
+  }
+  return [x, y];
+}
+
+// ---------- fond animé ----------
+function teamTint(sc) {
+  if (sc[3] !== 'game') return null;
+  const g = D.games[sc[4]];
+  return g ? [g.away.color || '#888', g.home.color || '#888'] : null;
+}
+function hexA(hex, a) {
+  const h = hex.replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+function background(t, sc) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#060A16'); g.addColorStop(.55, '#0E1730'); g.addColorStop(1, '#060A16');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  // lignes de terrain qui dérivent doucement
+  // lueurs qui bougent
+  const glows = [[YEL, 0.10, 0.25 + 0.12 * Math.sin(t * 0.35), 0.30 + 0.06 * Math.cos(t * 0.27), 700],
+                 ['#1E5BFF', 0.16, 0.80 + 0.10 * Math.cos(t * 0.31), 0.72 + 0.08 * Math.sin(t * 0.22), 800]];
+  const tint = teamTint(sc);
+  if (tint) { glows.push([tint[0], 0.22, 0.10, 0.36, 620]); glows.push([tint[1], 0.22, 0.92, 0.50, 620]); }
+  for (const [c, a, fx, fy, r] of glows) {
+    const rg = ctx.createRadialGradient(fx * W, fy * H, 0, fx * W, fy * H, r);
+    rg.addColorStop(0, c.startsWith('#') ? hexA(c, a * (1 + 0.35 * pulse(t))) : c); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  }
+  // terrain qui dérive
   ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 6;
-  const dy = (t * 18) % 400;
-  ctx.beginPath(); ctx.arc(W / 2, 1650 + dy * .2, 520, Math.PI, 2 * Math.PI); ctx.stroke();
-  ctx.beginPath(); ctx.arc(W / 2, 1650 + dy * .2, 180, 0, 2 * Math.PI); ctx.stroke();
+  const dy = (t * 24) % 400;
+  ctx.beginPath(); ctx.arc(W / 2, 1660 + dy * .2, 520, Math.PI, 2 * Math.PI); ctx.stroke();
+  ctx.beginPath(); ctx.arc(W / 2, 1660 + dy * .2, 180, 0, 2 * Math.PI); ctx.stroke();
   ctx.strokeStyle = 'rgba(255,214,10,0.05)'; ctx.lineWidth = 3;
-  for (let i = -2; i < 8; i++) { ctx.beginPath(); ctx.moveTo(-200, i * 400 + dy); ctx.lineTo(W + 200, i * 400 + dy - 260); ctx.stroke(); }
+  for (let i = -2; i < 8; i++) { ctx.beginPath(); ctx.moveTo(-200, i * 400 + dy * 1.6); ctx.lineTo(W + 200, i * 400 + dy * 1.6 - 260); ctx.stroke(); }
   ctx.restore();
+  // particules qui montent
+  for (let i = 0; i < 48; i++) {
+    const sp = 40 + rnd(i + 99) * 150, x = rnd(i) * W + 30 * Math.sin(t * 0.8 + i);
+    const y = H + 60 - ((t * sp + rnd(i + 7) * (H + 120)) % (H + 120));
+    const r = 1.5 + rnd(i + 3) * 4.5, a = 0.12 + 0.35 * rnd(i + 5);
+    ctx.fillStyle = i % 3 ? `rgba(255,255,255,${a})` : `rgba(255,214,10,${a})`;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+  }
+  // bande de lumière tous les 4 temps
+  const ph = (t % (4 * BEAT)) / (4 * BEAT);
+  ctx.save(); ctx.translate(-600 + ph * 2400, 0); ctx.rotate(0.35);
+  const lg = ctx.createLinearGradient(-120, 0, 120, 0); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(255,255,255,0.045)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = lg; ctx.fillRect(-120, -600, 240, H + 1200); ctx.restore();
+  // vignette
+  const vg = ctx.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1250); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.55)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
 }
 
+// ---------- en-tête et signature ----------
 function header(t) {
-  // barre de progression (retient le spectateur jusqu'au bout)
   rr(60, 196, W - 120, 10, 5, 'rgba(255,255,255,0.15)');
-  rr(60, 196, (W - 120) * clamp(t / DUR, 0, 1), 10, 5, YEL);
-  txt(D.header || '🏀 LA NUIT NBA', 60, 262, font(700, 34, 'S'), WHITE, 'left', 600);
+  rr(60, 196, (W - 120) * clamp(t / DUR, 0, 1), 10, 5, YEL, 1, 14, YEL);
+  const b = 1 + 0.12 * pulse(t);
+  ctx.save(); ctx.translate(76, 250); ctx.scale(b, b); txt('🏀', 0, 0, font(700, 34, 'S'), WHITE, 'center'); ctx.restore();
+  txt((D.header || '🏀 LA NUIT NBA').replace(/^🏀\s*/, ''), 104, 262, font(700, 34, 'S'), WHITE, 'left', 560);
   txt(D.date_label, W - 60, 262, font(500, 34, 'S'), GREY, 'right');
 }
-
-function sceneAlpha(lt, d) { return clamp(lt / .25, 0, 1) * clamp((d - lt) / .2, 0, 1); }
-function slide(lt) { return (1 - eo(lt / .4)) * 140; }
-
-function drawIntro(lt, d) {
-  const a = sceneAlpha(lt, d);
-  const s1 = back(lt / .5), s2 = back((lt - .25) / .5);
-  ctx.save(); ctx.globalAlpha = a;
-  ctx.save(); ctx.translate(W / 2, 560); ctx.scale(s1, s1); txt(D.title1 || 'LA NUIT NBA', 0, 0, font(400, 160, 'A'), WHITE, 'center', 960); ctx.restore();
-  ctx.save(); ctx.translate(W / 2, 700); ctx.scale(s2, s2); txt(D.title2 || 'EN 1 MINUTE ⏱️', 0, 0, font(400, 112, 'A'), YEL, 'center', 960); ctx.restore();
-  const k = eo((lt - .7) / .5);
-  rr(60, 820 + (1 - k) * 80, W - 120, 430, 36, 'rgba(255,255,255,0.07)', k);
-  txt(D.hook.big, W / 2, 1060 + (1 - k) * 80, font(400, 210, 'A'), YEL, 'center', 900, k);
-  txt(D.hook.small, W / 2, 1170 + (1 - k) * 80, font(600, 50, 'S'), WHITE, 'center', 900, k);
-  ctx.restore();
-}
-
-function teamRow(tm, y, lt, delay, win) {
-  const k = eo((lt - delay) / .45), off = (1 - k) * 160;
-  const dim = win ? 1 : .55;
-  rr(60 + off, y, 880, 200, 30, 'rgba(255,255,255,0.06)', k);
-  rr(60 + off, y, 24, 200, 12, tm.color || '#888', k);
-  txt(tm.abbr, 110 + off, y + 118, font(400, 96, 'A'), WHITE, 'left', 0, k * dim);
-  txt(tm.name, 112 + off, y + 172, font(600, 40, 'S'), GREY, 'left', 380, k * dim);
-  const n = Math.round(tm.score * eo((lt - delay - .2) / 1.2));
-  txt(String(n), 900 + off, y + 150, font(400, 150, 'A'), win ? YEL : WHITE, 'right', 0, k * dim);
-  if (win && lt > delay + 1.5) txt('✅', 560 + off, y + 128, font(400, 70, 'A'), WHITE, 'left', 0, eo((lt - delay - 1.5) / .3));
-}
-
-function drawGame(lt, d, i) {
-  const g = D.games[i], a = sceneAlpha(lt, d);
-  ctx.save(); ctx.globalAlpha = a; ctx.translate(slide(lt), 0);
-  txt(D.games.length > 1 ? `MATCH ${i + 1}/${D.games.length}` : 'LE MATCH', 60, 380, font(700, 40, 'S'), YEL);
-  if (g.tag) txt(g.tag, 940, 380, font(600, 38, 'S'), WHITE, 'right', 520);
-  const awayWin = g.away.score > g.home.score;
-  teamRow(g.away, 430, lt, .15, awayWin);
-  teamRow(g.home, 660, lt, .3, !awayWin);
-  const k = eo((lt - 1.4) / .5);
-  rr(60, 920 + (1 - k) * 60, 880, 300, 30, 'rgba(255,214,10,0.12)', k);
-  txt('⭐ ' + g.star.name, 100, 1030 + (1 - k) * 60, font(400, 76, 'A'), WHITE, 'left', 800, k);
-  txt(g.star.line, 104, 1110 + (1 - k) * 60, font(600, 46, 'S'), YEL, 'left', 800, k);
-  if (g.star.extra) txt(g.star.extra, 104, 1175 + (1 - k) * 60, font(500, 38, 'S'), GREY, 'left', 800, k);
-  if (g.note) { const k2 = eo((lt - 2.3) / .4); rr(60, 1260, 880, 100, 26, 'rgba(255,255,255,0.08)', k2); txt(g.note, W / 2 - 50, 1325, font(700, 44, 'S'), WHITE, 'center', 820, k2); }
-  ctx.restore();
-}
-
-function drawTop(lt, d) {
-  const a = sceneAlpha(lt, d);
-  ctx.save(); ctx.globalAlpha = a; ctx.translate(slide(lt), 0);
-  txt('🔥 LE TOP DE LA NUIT', 60, 420, font(400, 96, 'A'), WHITE, 'left', 880);
-  const mx = Math.max(...D.top.map(p => p.pts));
-  D.top.forEach((p, j) => {
-    const y = 520 + j * 250, k = eo((lt - .3 - j * .35) / .5);
-    txt(`${j + 1}. ${p.name}`, 60, y + 60, font(400, 64, 'A'), WHITE, 'left', 860, k);
-    txt(p.team, 62, y + 108, font(600, 36, 'S'), GREY, 'left', 0, k);
-    const bw = 560 * (p.pts / mx) * eo((lt - .5 - j * .35) / 1.0);
-    rr(60, y + 130, Math.max(bw, 1), 70, 20, p.color || YEL, k);
-    txt(`${Math.round(p.pts * eo((lt - .5 - j * .35) / 1.0))} pts`, 80 + Math.max(bw, 1), y + 186, font(400, 64, 'A'), YEL, 'left', 0, k);
-  });
-  ctx.restore();
-}
-
-function drawFrench(lt, d) {
-  const a = sceneAlpha(lt, d);
-  ctx.save(); ctx.globalAlpha = a; ctx.translate(slide(lt), 0);
-  txt('🇫🇷 LES FRANÇAIS', 60, 420, font(400, 104, 'A'), WHITE, 'left', 880);
-  D.french.forEach((p, j) => {
-    const y = 500 + j * 190, k = eo((lt - .3 - j * .3) / .45);
-    rr(60, y, 880, 160, 28, 'rgba(255,255,255,0.07)', k);
-    txt(p.name, 100, y + 72, font(400, 62, 'A'), WHITE, 'left', 520, k);
-    txt(p.team, 102, y + 126, font(600, 34, 'S'), GREY, 'left', 0, k);
-    txt(p.line, 900, y + 100, font(700, 46, 'S'), YEL, 'right', 380, k);
-  });
-  ctx.restore();
-}
-
-function drawTonight(lt, d) {
-  const T = D.tonight, a = sceneAlpha(lt, d);
-  ctx.save(); ctx.globalAlpha = a; ctx.translate(slide(lt), 0);
-  txt('⏰ CE SOIR', 60, 420, font(400, 120, 'A'), WHITE, 'left', 880);
-  if (T.title) txt(T.title, 62, 500, font(700, 46, 'S'), YEL, 'left', 880);
-  T.games.forEach((g, j) => {
-    const y = 560 + j * 230, k = eo((lt - .3 - j * .3) / .45);
-    rr(60, y, 880, 200, 30, 'rgba(255,255,255,0.07)', k);
-    txt(g.time, 100, y + 78, font(700, 44, 'S'), GREY, 'left', 0, k);
-    txt(`${g.away}  🆚  ${g.home}`, 100, y + 150, font(400, 72, 'A'), WHITE, 'left', 800, k);
-    if (g.fav) txt(g.fav, 900, y + 78, font(700, 40, 'S'), YEL, 'right', 520, k);
-  });
-  ctx.restore();
-}
-
-function drawOutro(lt, d) {
-  const a = clamp(lt / .25, 0, 1), s = back(lt / .5);
-  ctx.save(); ctx.globalAlpha = a;
-  ctx.save(); ctx.translate(W / 2, 760); ctx.scale(s, s); txt('ABONNE-TOI 🔔', 0, 0, font(400, 150, 'A'), YEL, 'center', 960); ctx.restore();
-  txt(D.outro, W / 2, 880, font(600, 50, 'S'), WHITE, 'center', 940, eo((lt - .4) / .4));
-  if (D.signature) {
-    const k = eo((lt - .6) / .4);
-    rr(W / 2 - 330, 960 + (1 - k) * 40, 660, 130, 65, 'rgba(255,214,10,0.14)', k);
-    txt(D.signature, W / 2, 1050 + (1 - k) * 40, font(400, 84, 'A'), WHITE, 'center', 600, k);
-  }
-  ctx.restore();
-}
-
-// Signature de Hugo sur toutes les images (sauf la fin, où elle est en grand)
 function signature(t, type) {
   if (!D.signature || type === 'outro') return;
   const a = clamp(t / .4, 0, 1) * .92;
   ctx.save(); ctx.globalAlpha = a; ctx.font = font(700, 38, 'S');
   const label = '🏀 ' + D.signature, w = ctx.measureText(label).width + 64;
-  rr(W / 2 - w / 2, 1418, w, 72, 36, 'rgba(0,0,0,0.38)');
   ctx.restore();
+  rr(W / 2 - w / 2, 1418, w, 72, 36, 'rgba(0,0,0,0.42)', a);
+  rrStroke(W / 2 - w / 2, 1418, w, 72, 36, 'rgba(255,214,10,0.35)', 2, a);
   txt(label, W / 2, 1467, font(700, 38, 'S'), WHITE, 'center', 0, a);
 }
 
+// ---------- transitions ----------
+function transitionFX(t) {
+  for (let i = 1; i < TL.length; i++) {
+    const d = t - TL[i][1];
+    if (d < -0.12 || d > 0.32) continue;
+    // éclair jaune en diagonale (traverse l'écran autour du changement de scène)
+    const p = clamp((d + 0.12) / 0.36, 0, 1);
+    ctx.save(); ctx.translate(-500 + p * 2100, H / 2); ctx.rotate(-0.42);
+    rr(-70, -1500, 140, 3000, 0, YEL, 0.85 * Math.sin(Math.PI * p), 40, YEL);
+    rr(-210, -1500, 50, 3000, 0, '#FFFFFF', 0.35 * Math.sin(Math.PI * p));
+    ctx.restore();
+    if (d >= 0 && d < 0.18) { ctx.fillStyle = `rgba(255,255,255,${0.32 * (1 - d / 0.18)})`; ctx.fillRect(0, 0, W, H); }
+  }
+}
+
+function sceneAlpha(lt, d) { return clamp(lt / .18, 0, 1) * clamp((d - lt) / .16, 0, 1); }
+function slideX(lt, from = 1) { return (1 - eo(lt / .38)) * 220 * from; }
+
+// ---------- scènes ----------
+function drawIntro(lt, d, t) {
+  const a = sceneAlpha(lt, d);
+  ctx.save(); ctx.globalAlpha = a;
+  slam(D.title1 || 'LA NUIT NBA', W / 2, 560, font(400, 160, 'A'), WHITE, lt, 0.0, 960, 0);
+  slam(D.title2 || 'EN 1 MINUTE ⏱️', W / 2, 700, font(400, 112, 'A'), YEL, lt, 0.22, 960, 24);
+  const k = back((lt - .62) / .45), y0 = (1 - clamp(k, 0, 1)) * 90;
+  if (lt > .62) {
+    rr(60, 820 + y0, W - 120, 430, 36, 'rgba(255,255,255,0.07)', clamp(k, 0, 1));
+    rrStroke(60, 820 + y0, W - 120, 430, 36, YEL, 4, clamp(k, 0, 1) * (0.35 + 0.5 * pulse(t)), 26);
+    // gros chiffre qui compte puis claque
+    const big = String(D.hook.big), m = big.match(/^(\d+)(.*)$/);
+    let shown = big, sc = 1;
+    if (m) {
+      const p = clamp((lt - .75) / .5, 0, 1); shown = Math.round(parseInt(m[1], 10) * eo(p)) + m[2];
+      const q = lt - 1.3; if (q >= 0 && q < .3) sc = 1 + 0.22 * Math.exp(-q / .07);
+    }
+    ctx.save(); ctx.translate(W / 2, 1060 + y0); ctx.scale(sc, sc);
+    txt(shown, 0, 0, font(400, 210, 'A'), YEL, 'center', 900, clamp(k, 0, 1), 36, 'rgba(255,214,10,0.8)');
+    ctx.restore();
+    txt(D.hook.small, W / 2, 1170 + y0, font(600, 50, 'S'), WHITE, 'center', 900, eo((lt - 1.0) / .4));
+  }
+  ctx.restore();
+}
+
+function teamRow(tm, y, lt, delay, win, from) {
+  const k = eo((lt - delay) / .42), off = (1 - k) * 260 * from;
+  const dim = win ? 1 : .55;
+  rr(60 + off, y, 880, 200, 30, 'rgba(255,255,255,0.07)', k);
+  rr(60 + off, y, 24, 200, 12, tm.color || '#888', k, 22, tm.color || '#888');
+  txt(tm.abbr, 110 + off, y + 118, font(400, 96, 'A'), WHITE, 'left', 0, k * dim);
+  txt(tm.name, 112 + off, y + 172, font(600, 40, 'S'), GREY, 'left', 380, k * dim);
+  const p = eo((lt - delay - .2) / 1.15), n = Math.round(tm.score * p);
+  const q = lt - (delay + 1.35); const sc = (q >= 0 && q < .3) ? 1 + 0.25 * Math.exp(-q / .07) : 1;
+  ctx.save(); ctx.translate(900 + off, y + 150); ctx.scale(sc, sc);
+  txt(String(n), 0, 0, font(400, 150, 'A'), win ? YEL : WHITE, 'right', 0, k * dim, win && q >= 0 ? 30 : 0, 'rgba(255,214,10,0.7)');
+  ctx.restore();
+  if (win && lt > delay + 1.5) {
+    const s = back((lt - delay - 1.5) / .35);
+    ctx.save(); ctx.translate(600 + off, y + 104); ctx.scale(s, s); txt('✅', 0, 0, font(400, 70, 'A'), WHITE, 'center'); ctx.restore();
+  }
+}
+
+function drawGame(lt, d, i, t) {
+  const g = D.games[i], a = sceneAlpha(lt, d);
+  ctx.save(); ctx.globalAlpha = a;
+  const chip = D.games.length > 1 ? `MATCH ${i + 1}/${D.games.length}` : 'LE MATCH';
+  const ck = back(lt / .3);
+  ctx.save(); ctx.translate(60, 340); ctx.scale(clamp(ck, 0, 1.2), clamp(ck, 0, 1.2));
+  ctx.font = font(700, 38, 'S'); const cw = ctx.measureText(chip).width + 40;
+  rr(0, 0, cw, 56, 14, YEL, 1); txt(chip, 20, 41, font(700, 38, 'S'), '#111');
+  ctx.restore();
+  if (g.tag) txt(g.tag, 940, 383, font(600, 38, 'S'), WHITE, 'right', 480, eo(lt / .4));
+  const awayWin = g.away.score > g.home.score;
+  teamRow(g.away, 430, lt, .12, awayWin, -1);
+  teamRow(g.home, 660, lt, .26, !awayWin, 1);
+  const k = back((lt - 1.45) / .45), kk = clamp(k, 0, 1), y0 = (1 - kk) * 80;
+  if (lt > 1.45) {
+    rr(60, 920 + y0, 880, 300, 30, 'rgba(255,214,10,0.13)', kk);
+    rrStroke(60, 920 + y0, 880, 300, 30, YEL, 3, kk * (0.4 + 0.5 * pulse(t)), 22);
+    // reflet qui traverse la carte
+    const sh = clamp((lt - 1.7) / .6, 0, 1);
+    if (sh > 0 && sh < 1) {
+      ctx.save(); ctx.beginPath(); ctx.rect(60, 920 + y0, 880, 300); ctx.clip();
+      const x = 60 + sh * 1100 - 120, lg = ctx.createLinearGradient(x - 90, 0, x + 90, 0);
+      lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(255,255,255,0.18)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = lg; ctx.fillRect(x - 90, 920 + y0, 180, 300); ctx.restore();
+    }
+    txt('⭐ ' + g.star.name, 100, 1030 + y0, font(400, 76, 'A'), WHITE, 'left', 800, kk);
+    txt(g.star.line, 104, 1110 + y0, font(600, 46, 'S'), YEL, 'left', 800, kk, 14, 'rgba(255,214,10,0.5)');
+    if (g.star.extra) txt(g.star.extra, 104, 1175 + y0, font(500, 38, 'S'), GREY, 'left', 800, kk);
+  }
+  if (g.note && lt > 2.3) {
+    const k2 = back((lt - 2.3) / .35);
+    ctx.save(); ctx.translate(W / 2, 1310); ctx.scale(clamp(k2, 0, 1.2), clamp(k2, 0, 1.2));
+    rr(-440, -50, 880, 100, 26, 'rgba(255,255,255,0.10)', 1); txt(g.note, 0, 15, font(700, 44, 'S'), WHITE, 'center', 820);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawTop(lt, d, t) {
+  const a = sceneAlpha(lt, d);
+  ctx.save(); ctx.globalAlpha = a;
+  slam('🔥 LE TOP DE LA NUIT', W / 2, 420, font(400, 96, 'A'), WHITE, lt, 0, 960, 0);
+  const mx = Math.max(...D.top.map(p => p.pts));
+  D.top.forEach((p, j) => {
+    const y = 520 + j * 250, k = eo((lt - .3 - j * .3) / .45), off = (1 - k) * 200;
+    const rk = back((lt - .3 - j * .3) / .35);
+    ctx.save(); ctx.translate(100, y + 40); ctx.scale(clamp(rk, 0, 1.2), clamp(rk, 0, 1.2));
+    rr(-40, -40, 80, 80, 40, j === 0 ? YEL : 'rgba(255,255,255,0.14)', 1, j === 0 ? 20 : 0);
+    txt(String(j + 1), 0, 22, font(400, 60, 'A'), j === 0 ? '#111' : WHITE, 'center');
+    ctx.restore();
+    txt(p.name, 160 + off, y + 62, font(400, 64, 'A'), WHITE, 'left', 760, k);
+    txt(p.team, 162 + off, y + 108, font(600, 36, 'S'), GREY, 'left', 0, k);
+    const pr = eo((lt - .5 - j * .3) / .9), bw = 560 * (p.pts / mx) * pr;
+    rr(60, y + 130, Math.max(bw, 1), 70, 20, p.color || YEL, k, j === 0 ? 24 : 0);
+    if (pr > 0 && pr < 1) rr(60 + Math.max(bw, 1) - 40, y + 130, 40, 70, 20, 'rgba(255,255,255,0.35)', k);
+    txt(`${Math.round(p.pts * pr)} pts`, 80 + Math.max(bw, 1), y + 186, font(400, 64, 'A'), YEL, 'left', 0, k, j === 0 ? 20 : 0);
+  });
+  ctx.restore();
+}
+
+function drawFrench(lt, d, t) {
+  const a = sceneAlpha(lt, d);
+  ctx.save(); ctx.globalAlpha = a;
+  slam('🇫🇷 LES FRANÇAIS', W / 2, 420, font(400, 104, 'A'), WHITE, lt, 0, 960, 0);
+  D.french.forEach((p, j) => {
+    const y = 500 + j * 190, k = eo((lt - .3 - j * .25) / .4), off = (1 - k) * 260 * (j % 2 ? 1 : -1);
+    rr(60 + off, y, 880, 160, 28, j === 0 ? 'rgba(255,214,10,0.12)' : 'rgba(255,255,255,0.07)', k);
+    if (j === 0) rrStroke(60 + off, y, 880, 160, 28, YEL, 3, k * (0.4 + 0.5 * pulse(t)), 20);
+    rr(60 + off, y, 14, 160, 7, '#0055A4', k); rr(74 + off, y, 14, 160, 0, '#FFFFFF', k); rr(88 + off, y, 14, 160, 7, '#EF4135', k);
+    txt(p.name, 126 + off, y + 72, font(400, 62, 'A'), WHITE, 'left', 480, k);
+    txt(p.team, 128 + off, y + 126, font(600, 34, 'S'), GREY, 'left', 0, k);
+    txt(p.line, 900 + off, y + 100, font(700, 46, 'S'), YEL, 'right', 360, k, j === 0 ? 16 : 0, 'rgba(255,214,10,0.6)');
+  });
+  ctx.restore();
+}
+
+function drawTonight(lt, d, t) {
+  const T = D.tonight, a = sceneAlpha(lt, d);
+  ctx.save(); ctx.globalAlpha = a;
+  slam('⏰ CE SOIR', W / 2, 420, font(400, 120, 'A'), WHITE, lt, 0, 960, 0);
+  if (T.title) txt(T.title, W / 2, 500, font(700, 46, 'S'), YEL, 'center', 900, eo((lt - .25) / .4), 14, 'rgba(255,214,10,0.5)');
+  T.games.forEach((g, j) => {
+    const y = 560 + j * 230, k = eo((lt - .35 - j * .28) / .42), off = (1 - k) * 260 * (j % 2 ? 1 : -1);
+    rr(60 + off, y, 880, 200, 30, 'rgba(255,255,255,0.07)', k);
+    ctx.font = font(700, 40, 'S'); const tw = ctx.measureText(g.time).width + 32;
+    rr(96 + off, y + 30, tw, 58, 14, YEL, k); txt(g.time, 112 + off, y + 72, font(700, 40, 'S'), '#111', 'left', 0, k);
+    const vs = 1 + 0.14 * pulse(t);
+    txt(g.away, 100 + off, y + 160, font(400, 66, 'A'), WHITE, 'left', 330, k);
+    ctx.save(); ctx.translate(W / 2 + off, y + 145); ctx.scale(vs, vs); txt('🆚', 0, 0, font(400, 56, 'A'), WHITE, 'center', 0, k); ctx.restore();
+    txt(g.home, 900 + off, y + 160, font(400, 66, 'A'), WHITE, 'right', 330, k);
+    if (g.fav) txt(g.fav, 900 + off, y + 72, font(700, 38, 'S'), YEL, 'right', 480, k);
+  });
+  ctx.restore();
+}
+
+function drawOutro(lt, d, t) {
+  const a = clamp(lt / .2, 0, 1), s = back(lt / .45) * (1 + 0.06 * pulse(t));
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.save(); ctx.translate(W / 2, 760); ctx.scale(s, s); txt('ABONNE-TOI', -50, 0, font(400, 150, 'A'), YEL, 'center', 820, 1, 30, 'rgba(255,214,10,0.7)'); ctx.restore();
+  const wig = Math.sin(lt * 18) * 0.35 * Math.exp(-((lt % 1.2) / 0.5));
+  ctx.save(); ctx.translate(W / 2 + 380, 720); ctx.rotate(wig); txt('🔔', 0, 40, font(400, 120, 'A'), WHITE, 'center'); ctx.restore();
+  txt(D.outro, W / 2, 880, font(600, 50, 'S'), WHITE, 'center', 940, eo((lt - .35) / .4));
+  if (D.signature) {
+    const k = back((lt - .55) / .4), kk = clamp(k, 0, 1);
+    ctx.save(); ctx.translate(W / 2, 1025); ctx.scale(clamp(k, 0, 1.2), clamp(k, 0, 1.2));
+    rr(-330, -65, 660, 130, 65, 'rgba(255,214,10,0.16)', 1); rrStroke(-330, -65, 660, 130, 65, YEL, 3, 0.4 + 0.5 * pulse(t), 24);
+    txt(D.signature, 0, 25, font(400, 84, 'A'), WHITE, 'center', 600, kk);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
 window.renderAt = function (t) {
-  background(t);
-  const sc = TL.find(s => t >= s[1] && t < s[2]) || TL[TL.length - 1];
-  const lt = t - sc[1], d = sc[2] - sc[1];
-  const type = sc[3];
-  if (type === 'intro') drawIntro(lt, d);
-  else if (type === 'game') drawGame(lt, d, sc[4]);
-  else if (type === 'top') drawTop(lt, d);
-  else if (type === 'french') drawFrench(lt, d);
-  else if (type === 'tonight') drawTonight(lt, d);
-  else if (type === 'outro') drawOutro(lt, d);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const sc = sceneAt(t);
+  const lt = t - sc[1], d = sc[2] - sc[1], type = sc[3];
+  background(t, sc);
+  const [sx, sy] = shake(t), z = 1 + 0.006 * pulse(t);
+  ctx.save(); ctx.translate(W / 2 + sx, H / 2 + sy); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+  if (type === 'intro') drawIntro(lt, d, t);
+  else if (type === 'game') drawGame(lt, d, sc[4], t);
+  else if (type === 'top') drawTop(lt, d, t);
+  else if (type === 'french') drawFrench(lt, d, t);
+  else if (type === 'tonight') drawTonight(lt, d, t);
+  else if (type === 'outro') drawOutro(lt, d, t);
+  ctx.restore();
   header(t);
   signature(t, type);
+  transitionFX(t);
 };
 window.frameJPEG = function (t) { window.renderAt(t); return cv.toDataURL('image/jpeg', 0.92).slice(23); };
-window.META = { W, H, DUR, FPS, scenes: TL.map(s => [s[0], s[1], s[2]]) };
+window.META = { W, H, DUR, FPS, BPM, scenes: TL.map(s => [s[0], s[1], s[2]]) };
 window.renderAt(0);

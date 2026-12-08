@@ -8,7 +8,7 @@ from playwright.async_api import async_playwright
 
 FPS = 30
 SCENES = []  # lues dans la page (window.META.scenes)
-ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", str(FPS),
+ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p", "-r", str(FPS),
        "-g", "30", "-video_track_timescale", "15360", "-movflags", "+faststart"]
 
 
