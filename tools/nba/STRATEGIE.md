@@ -38,6 +38,22 @@ Auto-amélioration : toutes les tâches lisent aussi **LECONS.md** (leçons des 
 - Courtes = 15 à 25 s : une seule idée par vidéo. La vidéo de 8h30 : plus de 60 s.
 - **Clips en plein écran** (depuis le 08/12/2026, demande de Hugo) : l'image remplit tout l'écran et le cadre suit l'action ; titre d'accroche les 3 premières secondes, puis une étiquette par moment.
 
+## Ce que font les gros comptes (à copier, depuis le 09/12/2026)
+Sources : étude Virlo sur environ 15 000 vidéos de sport, article Complex sur les créateurs NBA, guides de clips de sport (vérifié le 09/12/2026).
+- **Les créateurs battent les comptes officiels** grâce au montage, au rythme et à la personnalité (un créateur NBA à ~550 000 vues par vidéo contre ~68 000 pour le compte NBA officiel). On mise sur **le style, l'émotion et le rythme**, pas juste « poster une action ».
+- **1re image = de l'action qui bouge** (ou la foule qui explose) : ce sont les 1res images qui marchent le mieux dans le sport. Jamais une image fixe ou vide.
+- **Accroches qui marchent le mieux dans le sport** : parler au spectateur (« tu »), commencer une histoire, une phrase choc. La question marche moins bien en accroche : la garder pour la fin de la légende.
+- **Donner l'enjeu tout de suite** : score, temps restant, ce qui se joue (« 3 secondes à jouer », « pour aller en finale »), et le chiffre historique quand il y en a un.
+- **Sous-titres des mots du commentateur** sur les clips (option `subs`, README) : l'émotion passe même sans le son.
+- **L'action à vitesse normale, puis le ralenti** (celui de la télé), puis la réaction.
+- **Son d'origine** : la plupart des vidéos de sport qui explosent gardent leur son. Nos clips gardent le son du match.
+- **Rapidité** : les gros comptes publient juste après l'action. Notre force : le **résumé du matin à 8h30** pour la France (des créateurs publient aussi le matin pour avoir plus de réactions).
+- **Durée** : dans le sport, les vidéos qui explosent durent souvent autour d'**1 minute**. La vidéo de 8h30 (plus d'1 min) va dans ce sens ; les autres restent courtes tant que les stats ne disent pas autre chose.
+- **Formats qui explosent le plus dans le sport** : l'histoire racontée, la compilation, la réaction, l'actu commentée. Chez nous : « Le joueur de la nuit » = une histoire, « La nuit NBA » = l'actu.
+- **Signature à la fin** de chaque vidéo (comme les créateurs) : « Abonne-toi @cosmozoom.tv ».
+- **Volume régulier** : les pages de clips qui grandissent publient 3 à 5 fois par jour ou plus (nous : 7).
+- **Wembanyama** est le 2e joueur le plus vu sur les plateformes de la NBA en 2025-26 : priorité confirmée.
+
 ## Rétention (ce que TikTok pousse : les gens regardent jusqu'au bout)
 - **0 à 1 s** : la plus belle image + un texte qui ouvre une question (« Regarde bien Wemby à la fin 👀 »). Jamais d'intro lente ni de logo.
 - **Du nouveau toutes les 2 à 3 s** : coupe, zoom, étiquette, chiffre.
@@ -73,7 +89,8 @@ Regarder au moins 5 images d'aperçu (début, milieu, fin) et tout vérifier. Un
 - Chiffre fou : « 54 PTS » + « Scottie Barnes a mis le feu 🤯 »
 - Wemby / Français : « Wemby et les Spurs à 3h30 🔥 », « 19 PTS · Diabaté 🇫🇷 »
 - Événement : « DEMI-FINALES », « FINALE NBA CUP »
-- Toujours une question en légende pour les commentaires (« Qui fait mieux cette saison ? 👇 »).
+- Parler au spectateur / histoire / choc (ce qui marche le mieux dans le sport) : « Tu n'as jamais vu un joueur de 2,24 m faire ça 😳 », « Il restait 3 secondes… 👀 », « 54 POINTS. Tout seul. 🤯 » (seulement si c'est vrai).
+- Toujours une question en légende pour les commentaires (« Qui fait mieux cette saison ? 👇 »). La question va à la fin de la légende, pas en accroche.
 
 ## Émotions (le cœur du compte : pas d'émotion = pas d'abonné)
 Demande de Hugo (09/12/2026) : chaque vidéo doit faire **ressentir** quelque chose de fort, toutes les émotions possibles, l'**adrénaline** en tête. C'est l'émotion qui fait regarder jusqu'au bout, partager et s'abonner.
@@ -115,3 +132,4 @@ TikTok lit la légende, le titre, les hashtags **et le texte à l'écran** pour 
 - 08/12/2026 (17h45) : clips en **plein écran** (cadre qui suit l'action) ; le clip Wemby de 22h30 refait ainsi. Ajout « Rétention », « Envies à toucher » et « Tester et garder ce qui marche » (Hugo veut une stratégie poussée qui touche les gens et s'adapte).
 - 09/12/2026 (9h30) : **Émotions** renforcées à la demande de Hugo (adrénaline, choc, suspense, revanche, joie ; une émotion choisie avant le montage). Label TikTok « Collaboration commerciale » retiré des clips (choix de Hugo).
 - 09/12/2026 (9h50) : **auto-amélioration** mise en place à la demande de Hugo (LECONS.md lu et complété par chaque tâche, rangé par le bilan du lundi) + section « Situations ».
+- 09/12/2026 (10h25) : on copie **les gros comptes** (section dédiée) : 1re image en mouvement, accroches « tu » / histoire / choc, enjeu tout de suite, **sous-titres du commentateur** sur les clips (clip 6 v3 en test à 16h00).
