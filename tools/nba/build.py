@@ -28,17 +28,23 @@ os.makedirs(work, exist_ok=True)
 vsegs = []
 for i, (a, b) in enumerate(segs):
     keys = spec.get("keys", {}).get(str(i))
-    sig = hashlib.md5(json.dumps([os.path.abspath(src), a, b, keys, FX, 3]).encode()).hexdigest()[:12]
+    sig = hashlib.md5(json.dumps([os.path.abspath(src), a, b, keys, FX, 4]).encode()).hexdigest()[:12]
     vp, tp = f"{work}/v{i}_{sig}.mp4", f"{work}/v{i}_{sig}.json"
     if not (os.path.exists(vp) and os.path.exists(tp)):
-        xs, cuts = rf.analyze(src, a, b, keys=keys)
-        rf.sheet(src, a, b, xs, cuts, f"{work}/sheet{i}.jpg")
+        log = {}
+        xs, cuts = rf.analyze(src, a, b, keys=keys, log=log)
+        rf.sheet(src, a, b, xs, cuts, f"{work}/sheet{i}.jpg", log=log)
         tmp = vp[:-4] + ".part.mp4"
         nfr = rf.render(src, a, b, xs, tmp, punch=FX)
         os.replace(tmp, vp)
-        json.dump({"frames": nfr, "cuts": cuts, "x": np.round(xs).astype(int).tolist()}, open(tp, "w"))
-    vsegs.append((vp, json.load(open(tp))["frames"]))
+        json.dump({"frames": nfr, "cuts": cuts, "x": np.round(xs).astype(int).tolist(),
+                   "hors_cadre": [round(a + j / rf.FPS, 2) for j in log.get("out", [])]}, open(tp, "w"))
+    info = json.load(open(tp))
+    vsegs.append((vp, info["frames"]))
     print(f"segment {i} prêt ({vsegs[-1][1]} images)", flush=True)
+    if info.get("hors_cadre"):
+        print(f"⚠️ segment {i} : ballon détecté HORS DU CADRE à {info['hors_cadre']} s (temps de la vidéo TV) "
+              f"→ regarder {work}/sheet{i}.jpg ; si c'est vrai (pas un faux ballon), ajouter des \"keys\" et relancer", flush=True)
 
 # 2) montage : son d'origine, flash aux coupes, calques
 n = len(segs)

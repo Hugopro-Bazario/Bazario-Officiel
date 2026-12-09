@@ -27,12 +27,13 @@ K = SW / AW
 CW = SH * 9 / 16               # largeur gardée à zoom 1 (607,5 px source)
 GRID = 16                      # pas des positions possibles (px source)
 CENTERS = np.arange(CW / 2, SW - CW / 2 + 1e-6, GRID)
-DET_EVERY = 5                  # détection 6 fois par seconde
+DET_EVERY = 3                  # détection 10 fois par seconde (le ballon va vite)
+LEAD = 9                       # le cadre ANTICIPE l'action de 0,3 s (on voit le panier au moment où il est marqué)
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL = os.path.join(HERE, "models", "yolox_s.onnx")
 MODEL_URL = ("https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/"
              "object_detection_yolox/object_detection_yolox_2022nov.onnx")
-W_BALL, W_SUBJ, W_PLAY, W_MOT, W_MID, W_KEY = 1.6, 1.3, 0.6, 0.5, 0.25, 3.0
+W_BALL, W_SUBJ, W_PLAY, W_MOT, W_MID, W_KEY = 2.4, 1.3, 0.6, 0.5, 0.25, 3.0
 
 
 # ---------------------------------------------------------------- lecture
@@ -200,6 +201,11 @@ def det_terms(dets, prev_subj=None):
         ball = np.exp(-0.5 * ((CENTERS - (x + w / 2)) / (CW * 0.22)) ** 2) * min(1.0, s / 0.5)
     pers = [d for d in dets if d[0] == 0]
     big = [d for d in pers if d[5] >= 0.62 * SH and d[4] < 0.6 * SW]
+    bx = None
+    if balls:
+        b0 = max(balls, key=lambda d: d[1])
+        if b0[1] >= 0.45:
+            bx = b0[2] + b0[4] / 2
     sx = None
     if big:
         if prev_subj is not None:
@@ -215,7 +221,7 @@ def det_terms(dets, prev_subj=None):
         inside = np.abs(CENTERS[:, None] - cx[None, :]) < CW / 2 - 20
         play = (inside * wt[None, :]).sum(1)
         play = play / (play.max() + 1e-6)
-    return ball, subj, play, sx, bool(balls), bool(big)
+    return ball, subj, play, sx, bool(balls), bool(big), bx
 
 
 # ---------------------------------------------------------------- trajet
@@ -238,8 +244,8 @@ def plan(n, cuts, mot, terms, keys):
         for t in range(max(0, t0 - 12), min(n, t0 + 13)):
             score[t] += W_KEY * np.exp(-0.5 * ((CENTERS - xk * SW) / (CW * 0.2)) ** 2)
     idx = np.arange(m)
-    pen = 0.02 * (idx[:, None] - idx[None, :]) ** 2
-    pen[np.abs(idx[:, None] - idx[None, :]) > 2] = 1e9
+    pen = 0.012 * (idx[:, None] - idx[None, :]) ** 2
+    pen[np.abs(idx[:, None] - idx[None, :]) > 3] = 1e9
     cutset = set(cuts)
     acc = score[0].copy()
     back = np.zeros((n, m), np.int32)
@@ -255,10 +261,12 @@ def plan(n, cuts, mot, terms, keys):
         path[t - 1] = back[t, path[t]]
     x = CENTERS[path].astype(np.float64)
     out = x.copy()
-    k = cv2.getGaussianKernel(31, 5).ravel()
+    k = cv2.getGaussianKernel(25, 4).ravel()
     for s, e in zip(bounds[:-1], bounds[1:]):
         if e - s > 3:
-            out[s:e] = np.convolve(np.pad(x[s:e], 15, mode="edge"), k, mode="same")[15:-15]
+            sm = np.convolve(np.pad(x[s:e], 12, mode="edge"), k, mode="same")[12:-12]
+            # anticipation : le cadre part vers l'action 0,3 s avant (dans le même plan)
+            out[s:e] = np.concatenate([sm[LEAD:], np.repeat(sm[-1:], min(LEAD, e - s))])[:e - s]
     return out
 
 
@@ -279,14 +287,25 @@ def analyze(src, a, b, keys=None, log=None):
             continue
         if i in cuts:
             prev = None
-        ball, subj, play, sx, hb, hs = det_terms(detect(_MODEL, fr), prev)
+        ball, subj, play, sx, hb, hs, bx = det_terms(detect(_MODEL, fr), prev)
         prev = sx if sx is not None else prev
         terms[i] = W_BALL * ball + W_SUBJ * subj + W_PLAY * play
-        info[i] = (hb, hs)
+        info[i] = (hb, hs, bx)
     xs = plan(n, cuts, mot, terms, keys)
+    # contrôle : ballon bien visible détecté HORS du cadre gardé ?
+    out_of_frame = []
+    for i, (hb, hs, bx) in sorted(info.items()):
+        if bx is None:
+            continue
+        x0, _, w, _ = crop_rect(xs[i], zoom_at(i, n))
+        lo_ok = bx >= x0 + 25 or xs[i] <= CENTERS[0] + 1     # cadre déjà au bord : rien de mieux possible
+        hi_ok = bx <= x0 + w - 25 or xs[i] >= CENTERS[-1] - 1
+        if not (lo_ok and hi_ok):
+            out_of_frame.append(i)
     if log is not None:
         log.update(cuts=cuts, flash=sorted(flash), ball=[i for i, v in info.items() if v[0]],
-                   close=[i for i, v in info.items() if v[1]])
+                   close=[i for i, v in info.items() if v[1]], out=out_of_frame,
+                   balls={i: v[2] for i, v in info.items() if v[2] is not None})
     return xs, cuts
 
 
@@ -324,10 +343,13 @@ def render(src, a, b, xs, out, punch=True, crf=14):
     return i
 
 
-def sheet(src, a, b, xs, cuts, path, cols=6):
-    """Planche de contrôle : en haut l'image TV avec la fenêtre gardée (jaune), en bas le rendu vertical."""
+def sheet(src, a, b, xs, cuts, path, cols=8, log=None):
+    """Planche de contrôle : en haut l'image TV avec la fenêtre gardée (jaune) et le ballon détecté (rouge),
+    en bas le rendu vertical. Les moments où le ballon sort du cadre sont ajoutés et marqués HORS CADRE."""
     n = len(xs)
-    idx = set(np.linspace(0, n - 1, cols).round().astype(int).tolist())
+    log = log or {}
+    out_set = set(log.get("out", []))
+    idx = set(np.linspace(0, n - 1, cols).round().astype(int).tolist()) | set(list(out_set)[:4])
     tops, bots = [], []
     for i, fr in enumerate(iter_full(src, a, b - a)):
         if i not in idx:
@@ -336,19 +358,27 @@ def sheet(src, a, b, xs, cuts, path, cols=6):
         v = cv2.resize(fr[int(y0):int(y0 + h), int(x0):int(x0 + w)], (216, 384))
         sm = cv2.resize(fr, (480, 270))
         cv2.rectangle(sm, (int(x0 / 4), 0), (int((x0 + w) / 4), 269), (0, 255, 255), 3)
-        cv2.putText(sm, f"{a + i / FPS:.2f}s", (8, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
+        bx = log.get("balls", {}).get(i)
+        if bx is not None:
+            cv2.circle(sm, (int(bx / 4), 135), 9, (0, 0, 255), -1)
+        cv2.putText(sm, f"{a + i / FPS:.2f}s" + (" HORS CADRE" if i in out_set else ""), (8, 28),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255) if i in out_set else (0, 255, 255), 2)
         tops.append(sm)
         bots.append(cv2.copyMakeBorder(v, 0, 0, 132, 132, cv2.BORDER_CONSTANT, value=(30, 30, 30)))
-    cv2.imwrite(path, np.vstack([np.hstack(tops), np.hstack(bots)]), [cv2.IMWRITE_JPEG_QUALITY, 82])
+    cells = [np.vstack([t, bt]) for t, bt in zip(tops, bots)]       # grille de 5 colonnes, lisible
+    while len(cells) % 5:
+        cells.append(np.full_like(cells[0], 30))
+    rows = [np.hstack(cells[i:i + 5]) for i in range(0, len(cells), 5)]
+    cv2.imwrite(path, np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 82])
 
 
 if __name__ == "__main__":
     src, a, b, out = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
     log = {}
     xs, cuts = analyze(src, a, b, log=log)
-    print({k: [round(a + i / FPS, 2) for i in v] for k, v in log.items()})
+    print({k: [round(a + i / FPS, 2) for i in v] for k, v in log.items() if k != "balls"})
     print("x:", np.round(xs[::15]).astype(int).tolist())
     if len(sys.argv) > 5:
-        sheet(src, a, b, xs, cuts, sys.argv[5])
+        sheet(src, a, b, xs, cuts, sys.argv[5], log=log)
     if out != "-":
         print("images:", render(src, a, b, xs, out))
