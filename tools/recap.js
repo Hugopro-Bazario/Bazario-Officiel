@@ -291,8 +291,10 @@ function drawTop(lt, d, t) {
   ctx.save(); ctx.globalAlpha = a;
   slam(D.top_title || '🔥 LE TOP DE LA NUIT', W / 2, 420, font(400, 96, 'A'), WHITE, lt, 0, 960, 0);
   const mx = Math.max(...D.top.map(p => p.pts));
+  // 4 lignes : plus serrées, sinon la 4e passe sous la signature (y 1418) et la note dans la zone de la légende TikTok
+  const n = D.top.length, y0 = n >= 4 ? 485 : 520, step = n >= 4 ? 205 : 250;
   D.top.forEach((p, j) => {
-    const y = 520 + j * 250, k = eo((lt - .3 - j * .3) / .45), off = (1 - k) * 200;
+    const y = y0 + j * step, k = eo((lt - .3 - j * .3) / .45), off = (1 - k) * 200;
     const rk = back((lt - .3 - j * .3) / .35);
     ctx.save(); ctx.translate(100, y + 40); ctx.scale(clamp(rk, 0, 1.2), clamp(rk, 0, 1.2));
     rr(-40, -40, 80, 80, 40, j === 0 ? YEL : 'rgba(255,255,255,0.14)', 1, j === 0 ? 20 : 0);
@@ -306,9 +308,10 @@ function drawTop(lt, d, t) {
     txt(`${Math.round(p.pts * pr)} ${D.top_unit || 'pts'}`, 80 + Math.max(bw, 1), y + 186, font(400, 64, 'A'), YEL, 'left', 0, k, j === 0 ? 20 : 0);
   });
   if (D.top_note && lt > 2.6) {
-    const k3 = back((lt - 2.6) / .35), y3 = 520 + D.top.length * 250 + 90;
+    const sm = n >= 4, ph = sm ? 84 : 110;   // 4 lignes : note plus petite, entre la 4e barre et la signature
+    const k3 = back((lt - 2.6) / .35), y3 = sm ? y0 + (n - 1) * step + 200 + 12 + ph / 2 : 520 + n * 250 + 90;
     ctx.save(); ctx.translate(W / 2, y3); ctx.scale(clamp(k3, 0, 1.2), clamp(k3, 0, 1.2));
-    rr(-440, -55, 880, 110, 26, 'rgba(255,214,10,0.14)', 1); txt(D.top_note, 0, 17, font(700, 46, 'S'), WHITE, 'center', 820);
+    rr(-440, -ph / 2, 880, ph, 26, 'rgba(255,214,10,0.14)', 1); txt(D.top_note, 0, sm ? 13 : 17, font(700, sm ? 38 : 46, 'S'), WHITE, 'center', 820);
     ctx.restore();
   }
   ctx.restore();

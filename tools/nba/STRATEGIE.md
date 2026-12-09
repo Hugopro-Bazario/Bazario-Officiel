@@ -6,7 +6,7 @@ Auto-amélioration : toutes les tâches lisent aussi **LECONS.md** (leçons des 
 ## Cap (depuis le 08/12/2026 midi)
 - Compte **100 % NBA en français** (toute la NBA : les stars, Wemby et les Français). Vidéos originales sans pub (ORIGINAUX.md) + 3 clips de vraies images (README.md).
 - **Le style de Hugo** sur toutes les vidéos : bleu nuit, jaune, titres Anton, signature « 🏀 @cosmozoom.tv ». On doit voir que c'est **son** compte. Jamais d'étiquette IA (ce ne sont pas des images IA).
-- **7 vidéos par jour** : 8h30 « La nuit NBA en 1 minute » (plus de 60 s, celle que TikTok peut payer à 10 000 abonnés) ; 10h30 clip ; 12h30 « Les Français cette nuit » ; 16h00 clip ; 18h30 « Le joueur de la nuit » ; 21h00 « Ce soir en NBA » ; 22h30 clip.
+- **10 vidéos par jour** (choix de Hugo, 09/12/2026) : 8h30 « La nuit NBA en 1 minute » (plus de 60 s, celle que TikTok peut payer à 10 000 abonnés) ; 10h30 clip ; 12h30 « Les Français cette nuit » ; 14h30 sujet NBA (record ou histoire) ; 16h00 clip ; 17h15 sujet NBA (débat 🆚) ; 18h30 « Le joueur de la nuit » ; 19h45 sujet NBA (classement) ; 21h00 « Ce soir en NBA » ; 22h30 clip. À surveiller dans le bilan du lundi : les vues moyennes par vidéo ; si elles baissent nettement depuis le passage à 10, le dire à Hugo dans « ✅ À faire ».
 - **Clips (vraies images)** depuis le 08/12/2026 14h45 : vidéos de la campagne Prime Video, « Publicité » en petit, rien de Prime Video à l'écran, tags de la campagne dans la légende (voir README.md). Pas de soumission.
 - Objectif : **100 000 abonnés**. Étape 1 : 10 000 abonnés et 100 000 vues sur 30 jours → Programme de récompenses TikTok (seulement les vidéos originales de plus d'une minute).
 
@@ -138,3 +138,4 @@ TikTok lit la légende, le titre, les hashtags **et le texte à l'écran** pour 
 - 09/12/2026 (9h50) : **auto-amélioration** mise en place à la demande de Hugo (LECONS.md lu et complété par chaque tâche, rangé par le bilan du lundi) + section « Situations ».
 - 09/12/2026 (10h25) : on copie **les gros comptes** (section dédiée) : 1re image en mouvement, accroches « tu » / histoire / choc, enjeu tout de suite, **sous-titres du commentateur** sur les clips (clip 6 v3 en test à 16h00).
 - 09/12/2026 (14h40) : **une seule niche (NBA)** confirmée par Hugo ; nouveaux sujets NBA en plus (records, histoire, classements, débats) avec le format `special` (scène « duel »).
+- 09/12/2026 (14h50) : **10 vidéos par jour** (choix de Hugo) : 3 sujets NBA en plus à 14h30 (record ou histoire), 17h15 (débat 🆚) et 19h45 (classement), tâche « Sujets NBA TikTok » à 11h20 (notification sur le téléphone, pas de mail). Premiers : 17h15 Flagg 🆚 Harper (n°1 et n°2 de la draft), 19h45 top 4 de la phase finale NBA Cup.

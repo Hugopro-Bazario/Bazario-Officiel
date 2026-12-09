@@ -1,0 +1,25 @@
+{
+ "date_label": "NBA Cup 🏆",
+ "sources": [
+  "Feuilles de match officielles (SportRadar) des 6 matchs de la phase finale NBA Cup 2026 (heure US) :",
+  "Quarts : Hawks 107-98 76ers (meilleur : LeBron James 28) ; Mavericks 122-129 Spurs (Wembanyama 40, Flagg 38, Gafford 32, Harper 31) ; Pistons 103-117 Celtics (Tatum 27) ; Blazers 88-102 Grizzlies (Morant 26)",
+  "Demies : Hawks 97-111 Celtics (Tatum 33) ; Grizzlies 91-109 Spurs (Wembanyama 35)",
+  "Finale : Celtics - Spurs, 11 déc. 2026 à Indianapolis (Hinkle Fieldhouse), samedi 2h00 heure de Paris"
+ ],
+ "shorts": {"special": {
+   "title1": "LE TOP 4", "title2": "DE LA PHASE FINALE 🔥", "header": "🏆 LE CLASSEMENT",
+   "hook": {"big": "40 PTS 🇫🇷", "small": "Le plus gros match de la phase finale 🤯", "count": false},
+   "outro": "Qui sera le MVP de la NBA Cup ? 👇",
+   "emotion_choisie": "fierté 🇫🇷 + débat (le MVP)",
+   "scenes": [
+     {"type": "top", "title": "🔥 LES PLUS GROS MATCHS", "unit": "pts",
+      "list": [
+        {"name": "Victor Wembanyama", "abbr": "SAS", "pts": 40, "team": "Spurs · quart contre Dallas"},
+        {"name": "Cooper Flagg", "abbr": "DAL", "pts": 38, "team": "Mavericks · quart contre San Antonio"},
+        {"name": "Victor Wembanyama", "abbr": "SAS", "pts": 35, "team": "Spurs · demie contre Memphis"},
+        {"name": "Jayson Tatum", "abbr": "BOS", "pts": 33, "team": "Celtics · demie contre Atlanta"}],
+      "note": "Quarts et demies · NBA Cup 2026"},
+     {"type": "fact", "label": "🇫🇷 LE FRANÇAIS", "big": "2 SUR 4", "count": false,
+      "small": "Wemby est 2 fois dans ce top", "small2": "Finale dans la nuit de vendredi à samedi 🏆"}
+   ]}}
+}

@@ -1,6 +1,6 @@
 # Vidéos originales NBA de Hugo (@cosmozoom.tv)
 
-Depuis le 08/12/2026 midi, **tout** le compte est en vidéos originales : 1 vidéo de plus d'une minute à 8h30 + 3 vidéos courtes à 12h30, 18h30 et 21h00.
+Depuis le 08/12/2026 midi, **tout** le compte est en vidéos originales : 1 vidéo de plus d'une minute à 8h30 + 3 vidéos courtes à 12h30, 18h30 et 21h00. Depuis le 09/12/2026 (10 vidéos par jour, choix de Hugo) : + 3 « sujets NBA » à 14h30, 17h15 et 19h45 (format `special`, tâche « Sujets NBA TikTok » à 11h20).
 Style de Hugo sur toutes : fond bleu nuit, jaune, titres Anton, signature « 🏀 @cosmozoom.tv » en bas (et en grand à la fin), ajoutée automatiquement par `recap.js`.
 Jamais d'étiquette IA : ce ne sont pas des images IA (texte, chiffres et formes dessinés par notre code).
 
@@ -58,7 +58,7 @@ Résumé NBA de la nuit en 1 minute ⏱️🏀
 #NBA #basket #basketball <#NBACup si besoin>
 ```
 
-## Formats courts (3 par jour) — `build_recap.py data.json page.html <format>`
+## Formats courts (6 par jour : 3 + 3 sujets NBA) — `build_recap.py data.json page.html <format>`
 Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mis à jour pour « ce soir ».
 
 | Heure | Format | Contenu | Si impossible |
@@ -66,6 +66,9 @@ Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mi
 | 12h30 | `francais` | Les Français de la nuit (5 au plus, le meilleur en accroche), ~12-14 s | aucun Français n'a joué → `joueur` avec le 2e meilleur joueur |
 | 18h30 | `joueur` | Le joueur de la nuit : son match, puis **lui en grand** (ses chiffres un par un + l'émotion), puis le top 3 des marqueurs, ~21 s | — |
 | 21h00 | `cesoir` | Les matchs de ce soir et de cette nuit, heure de Paris, favoris, ~12-14 s | aucun match ce soir → **le prochain grand match** (voir « Soir ou nuit sans match ») ; rien d'important à venir → pas de vidéo, le dire |
+| 14h30 | `special` | Sujet NBA : **record ou histoire** (`fact`, source sûre du jour), 12-45 s | pas de source sûre → un classement à la place |
+| 17h15 | `special` | Sujet NBA : **débat 🆚** (`duel` : 2 joueurs, même match ou même période), 12-45 s | — |
+| 19h45 | `special` | Sujet NBA : **classement** (`top`, 3 ou 4 lignes), 12-45 s | — |
 
 - `joueur` prend le 1er de `top` (pour un autre joueur : le mettre en premier dans `top`, son match doit être dans `games` avec sa `star`).
 - Depuis le 09/12/2026 : `shorts.<format>` peut aussi remplacer `tonight`, `french_note`, `french_note2` et `top_note` pour ce format seulement (les clés normales restent celles de la vidéo de 8h30). `french_note2` = 2e phrase sous les Français, à 4 s (du nouveau à l'écran quand il n'y a qu'1 ou 2 Français). `"count": false` dans une accroche : le vrai chiffre dès la 1re image (sinon « 19 PTS » s'affiche avant « 20 PTS »).
@@ -90,8 +93,9 @@ Pour toucher plus de monde **sans quitter la NBA** : records, histoire, classeme
 ```
 - **Débat** (`duel`) : 2 joueurs, 3 ou 4 lignes de stats du **même** match ou de la **même** période (le dire dans `label`) ; le meilleur chiffre de chaque ligne passe en jaune tout seul (`"low": [false, true…]` si le plus petit est le meilleur) ; finir par la question.
 - **Record / histoire** (`fact`) : `label` « 🏆 LE RECORD » ou « 📜 L'HISTOIRE », avec la date ; seulement avec une source sûre (NBA.com, ESPN, AP, Basketball-Reference) vérifiée ce jour-là.
-- **Classement** (`top`) : 3 ou 4 joueurs, `title` et `unit` au choix (pts, rebonds, contres…), période claire (« de la semaine », « de la NBA Cup »).
-- Quand : à **21h00** quand le soir est pauvre (aucun match, ou rien d'important) ; à **12h30** quand aucun Français n'a joué ; ou quand c'est clairement plus fort que le format normal. Légende : 1re ligne = les noms des joueurs + le sujet (« Wembanyama 🆚 Tatum : le duel avant la finale »), question pour commenter.
+- **Classement** (`top`) : 3 ou 4 joueurs, `title` et `unit` au choix (pts, rebonds, contres…), période claire (« de la semaine », « de la NBA Cup »). Avant : lire les feuilles de match de **tous** les matchs de la période (pas seulement ceux qu'on a en tête). Un même joueur peut revenir 2 fois (« les plus gros matchs ») : mettre le match dans `team` (ex. « Spurs · quart contre Dallas »). 4 lignes : la mise en page se resserre toute seule (regarder l'aperçu quand même).
+- Chaque jour (depuis le 09/12/2026) : **14h30** record ou histoire, **17h15** débat, **19h45** classement — tâche « Sujets NBA TikTok » (11h20) ; données `tools/originaux/AAAA-MM-JJ-sujet-HHMM.json`, vidéo `videos/originaux/sujet-AAAA-MM-JJ-HHMM.mp4` ; varier les joueurs (pas que Wemby) et ne pas refaire le sujet de 21h00.
+- Aussi : à **21h00** quand le soir est pauvre (aucun match, ou rien d'important) ; à **12h30** quand aucun Français n'a joué ; ou quand c'est clairement plus fort que le format normal. Légende : 1re ligne = les noms des joueurs + le sujet (« Wembanyama 🆚 Tatum : le duel avant la finale »), question pour commenter.
 
 ## Soir ou nuit sans match (ex. 9 → 10 déc. 2026 : pause avant la finale de la NBA Cup)
 On ne laisse pas un créneau vide si on peut faire une vraie vidéo, **toujours vraie** : dire clairement « cette semaine », « vendredi »… et ne **jamais** faire passer un ancien match pour un match de la nuit.
