@@ -16,6 +16,19 @@ Jamais d'images de match, jamais « Publicité » ni `#ad`, jamais de mention Pr
 - Durée **toujours plus de 60 s** (`build_recap.py` refuse sinon). Musique originale (`audio_recap.py`), pas de voix.
 - Publication avec **Buffer** (pas de limite par mois, 10 posts en attente au plus) ; Metricool seulement si Buffer refuse (20 publications par mois civil).
 
+## Accroche v3 (depuis le 09/12/2026, choix de Hugo) — toutes les vidéos originales
+Pourquoi : chiffres Buffer du 09/12, nos vidéos originales étaient regardées **2 à 5 s** en moyenne (13 à 124 vues), contre 28 s pour la meilleure vidéo du compte (63 057 vues). On voyait d'abord le nom de la rubrique en grand (« LA NUIT NBA », « LE DÉBAT »), le nom du joueur en petit, puis un grand balayage jaune à 3 s.
+Maintenant, **tout se lit dès la 1re image** (`recap.js`, `drawIntro`) : `"hook": {"title", "big", "small", "twist"}`.
+1. `title` = **le nom du joueur** (« Wembanyama ») **ou la phrase choc** (« Plus fort que Memphis »), le plus gros texte de la vidéo : 1 à 4 mots, majuscules automatiques, `\n` pour choisir la coupure. Jamais le nom de la rubrique (« LA NUIT NBA », « LE DÉBAT ») ni un texte vague (« N°1 VS N°2 »).
+2. `big` = le chiffre fou, en jaune (`"count": false` : le vrai chiffre dès la 1re image).
+3. `small` = le contexte en quelques mots, avec l'émotion.
+4. `twist` (facultatif, conseillé) = la relance qui claque vers 1,3 s sous la carte : une histoire ou un choc **sans tout dire** (« …et pourtant 😤 », « dont 20 au 1er quart-temps 🤯 », « Regarde la fin 👀 »). Seulement si c'est vrai.
+- La rubrique reste en petit dans l'en-tête (`header` ; vidéo de 8h30 : « LA NUIT NBA EN 1 MINUTE ⏱️ » tout seul, fait avec `title1` + `title2`). `title1` / `title2` ne s'affichent en grand que si `title` manque : `build_recap.py` écrit alors « ⚠️ accroche sans hook.title » → l'ajouter.
+- Titre automatique s'il manque : `francais` = le meilleur Français, `joueur` = le joueur, `cesoir` = le 1er match (« Spurs 🆚 Celtics »). **`nuit` et `special` : toujours écrire `title`.**
+- Entre les scènes : coupe sur le temps avec fondu croisé court, petit flash et zoom (plus de balayage jaune).
+- Exemples : 8h30 `{"title": "Wembanyama", "big": "35 PTS", "count": false, "small": "Les Spurs filent en finale de la NBA Cup 🏆", "twist": "dont 20 au 1er quart-temps 🤯"}` ; débat `{"title": "Cooper Flagg", "big": "38 PTS", "count": false, "small": "face au n°2 de la draft, Dylan Harper", "twist": "…et pourtant 😤"}`.
+- Contrôle : l'aperçu à **0 s** montre déjà le nom (ou la phrase choc), le chiffre et le contexte, lisibles ; le `twist` est là à 1,5 s. La couverture TikTok (2,5 s) montre donc le nom en grand.
+
 ## Données
 1. `mcp__widgets__fetch_sports_data` (league `nba`, data_type `scores`) : garder les matchs `closed` dont `local_start` est entre hier 18h00 et aujourd'hui 9h00 (heure de Paris). Un match encore en cours n'est pas mis.
 2. Pour chacun, `data_type game_stats` avec son `id` : la star = le joueur qui a marqué le plus (ligne « pts · rbds · pds », et en `extra` un détail fort : tirs réussis, paniers à 3 points).
@@ -27,7 +40,7 @@ Joueurs français à chercher (noms sans accents dans les données) : Wembanyama
 
 ## Remplir `data.json` (voir l'en-tête de `tools/build_recap.py`)
 - `date_label` : « Nuit du 7 au 8 déc. ».
-- `hook` : la stat la plus folle (ex. `"big": "54 PTS"`, `"small": "Scottie Barnes a mis le feu 🤯"`). La petite phrase porte **une émotion** (voir STRATEGIE.md, section « Émotions ») : fierté, admiration, suspense, débat.
+- `hook` : section « Accroche v3 » plus haut (`title` = le joueur ou la phrase choc, `big` = la stat la plus folle, `small` = le contexte, `twist` = la relance). Ex. `{"title": "Scottie Barnes", "big": "54 PTS", "count": false, "small": "46 % des points des Raptors 🤯", "twist": "à lui tout seul 😳"}`. La petite phrase porte **une émotion** (voir STRATEGIE.md, section « Émotions ») : fierté, admiration, suspense, débat.
 - `games` : au plus 8, dans l'ordre du plus spectaculaire au moins spectaculaire. `note` : écart de 3 points ou moins → « Victoire d'1 point 😱 » (ou « de N points ») ; écart de 25 ou plus → « Les X gagnent de N points ». `tag` : « NBA Cup » si c'est un match de la NBA Cup.
 - `outro` : « On se retrouve demain à 8h30 ☕🏀 » (le rituel du matin).
 - Petite nuit (3 matchs ou moins, depuis le 09/12/2026) : chaque star a aussi sa scène en grand après son match (`"emotion"` dans sa `star` = sa phrase en jaune), et des faits forts en grand, ~4 s chacun :
@@ -70,10 +83,10 @@ Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mi
 
 - `joueur` prend le 1er de `top` (pour un autre joueur : le mettre en premier dans `top`, son match doit être dans `games` avec sa `star`).
 - Depuis le 09/12/2026 : `shorts.<format>` peut aussi remplacer `tonight`, `french_note`, `french_note2` et `top_note` pour ce format seulement (les clés normales restent celles de la vidéo de 8h30). `french_note2` = 2e phrase sous les Français, à 4 s (du nouveau à l'écran quand il n'y a qu'1 ou 2 Français). `"count": false` dans une accroche : le vrai chiffre dès la 1re image (sinon « 19 PTS » s'affiche avant « 20 PTS »).
-- Accroche : clé facultative `"shorts": {"cesoir": {"hook": {"big": "DEMI-FINALES", "small": "Wemby et les Spurs à 3h30 🔥"}}}` (aussi `title1`, `title2`, `header`, `outro`, `date_label`). Mettre en avant Wembanyama et les Français quand ils jouent.
+- Accroche : clé facultative `"shorts": {"cesoir": {"hook": {"title": "Wembanyama", "big": "DEMI-FINALE", "count": false, "small": "Spurs 🆚 Grizzlies à 3h30 🔥"}}}` (aussi `header`, `outro`, `date_label`). Règles de la section « Accroche v3 ». Mettre en avant Wembanyama et les Français quand ils jouent.
 - Vidéo de 8h30 : juste après l'accroche, **le joueur de la nuit en grand** (1er de `top`, son match doit être dans `games`). Clé facultative `"emotion"` (au premier niveau de data.json) : un fait vrai qui fait réagir, affiché sous ses chiffres.
 - `joueur` : mettre aussi `"shorts": {"joueur": {"emotion": "…"}}`, **un fait vrai qui fait réagir**, calculé avec les vrais chiffres (ex. « 46 % des points des Raptors à lui seul 🤯 » pour 54 points sur 117). Affiché en jaune sous ses chiffres.
-- Depuis le 08/12/2026 (18h) : l'accroche (le gros chiffre) arrive **dès la 1re seconde**, chaque scène avance doucement (rien n'est figé), et la fin « Abonne-toi » est **courte** (2,5 s ; 3 s pour la vidéo de 8h30, qui reste au-dessus de 60 s).
+- Depuis le 08/12/2026 (18h) : l'accroche arrive **dès la 1re image** (depuis le 09/12 : « Accroche v3 », le nom ou la phrase choc en énorme), chaque scène avance doucement (rien n'est figé), et la fin « Abonne-toi » est **courte** (2,5 s ; 3 s pour la vidéo de 8h30, qui reste au-dessus de 60 s).
 - Fabrication et contrôles : comme plus haut (`render.py preview` → regarder, `render.py full`, `audio_recap.py`, ffmpeg). Durée 12 à 45 s, 1080x1920, son, signature visible.
 - Fichier : `videos/originaux/<format>-AAAA-MM-JJ.mp4`.
 
@@ -81,8 +94,8 @@ Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mi
 Pour toucher plus de monde **sans quitter la NBA**, on couvre **toutes les niches NBA**. Format court (12 à 45 s), scènes au choix :
 `python3 tools/build_recap.py data.json page.html special`, avec dans data.json :
 ```
-"shorts": {"special": {"title1": "LA FINALE", "title2": "LE DUEL 🔥", "header": "🏆 FINALE NBA CUP",
-  "hook": {"big": "FINALE", "small": "Wemby 🆚 Tatum : qui gagne ? 🔥"}, "date_label": "Avant la finale",
+"shorts": {"special": {"header": "🏆 FINALE NBA CUP",
+  "hook": {"title": "Wemby 🆚 Tatum", "big": "SAMEDI 2H00", "count": false, "small": "La finale de la NBA Cup 🏆", "twist": "qui gagne ? 🔥"}, "date_label": "Avant la finale",
   "scenes": [
     {"type": "fact", "label": "🏆 LE RECORD", "big": "54", "small": "…", "small2": "…"},
     {"type": "duel", "label": "🔥 EN DEMI-FINALE", "a": {"name": "Wembanyama", "abbr": "SAS"}, "b": {"name": "Tatum", "abbr": "BOS"},
@@ -104,7 +117,7 @@ Pour toucher plus de monde **sans quitter la NBA**, on couvre **toutes les niche
 | Samedi | 🐐 Légendes (Jordan, Kobe, Shaq, Parker…) | ❓ Quiz « Devine le joueur » |
 | Dimanche | 📈 Classement des équipes | 💡 Le saviez-vous ? |
 
-- Scènes par niche : record, légendes, histoire d'un joueur, salaires, transferts, le saviez-vous → 2 ou 3 `fact` (avec la date) ; débat → `duel` ; rookies → `duel` (2 rookies) ou `top` ; classement, course au MVP → `top` ; classement des équipes → `top` avec `unit` « victoires » et le bilan dans `team` (ex. « 15 victoires, 8 défaites ») ; quiz → 3 `fact` « ❓ INDICE 1 », « ❓ INDICE 2 », « ❓ INDICE 3 » (du plus dur au plus facile), puis un `fact` « ✅ C'ÉTAIT… » avec le nom en grand (accroche « Devine le joueur en 3 indices 🧠 », fin « Tu l'avais trouvé ? 👇 »).
+- Scènes par niche : record, légendes, histoire d'un joueur, salaires, transferts, le saviez-vous → 2 ou 3 `fact` (avec la date) ; débat → `duel` ; rookies → `duel` (2 rookies) ou `top` ; classement, course au MVP → `top` ; classement des équipes → `top` avec `unit` « victoires » et le bilan dans `team` (ex. « 15 victoires, 8 défaites ») ; quiz → 3 `fact` « ❓ INDICE 1 », « ❓ INDICE 2 », « ❓ INDICE 3 » (du plus dur au plus facile), puis un `fact` « ✅ C'ÉTAIT… » avec le nom en grand (accroche : `title` « Devine le joueur 🧠 », `big` « 3 INDICES », `count` false, `small` « du plus dur au plus facile » ; fin « Tu l'avais trouvé ? 👇 »).
 - Sources sûres : matchs avec `fetch_sports_data` (scores puis game_stats) ; records, histoire, légendes, trophées avec NBA.com, ESPN, AP ou Basketball-Reference ; salaires avec Spotrac ou ESPN ; transferts : seulement l'officiel, ou une annonce d'une source sûre en le disant (« selon ESPN »), jamais une rumeur de réseau social.
 - Jour de grand événement (finale, date limite des transferts, All-Star, playoffs, draft, matchs de Noël) : une des 2 niches peut le traiter. Varier les joueurs (pas que Wemby) ; ne pas refaire le sujet d'une autre vidéo du jour.
 - Données `tools/originaux/AAAA-MM-JJ-sujet-HHMM.json` (avec `"niche"`), vidéo `videos/originaux/sujet-AAAA-MM-JJ-HHMM.mp4`, tâche « Sujets NBA TikTok » (11h20).
@@ -112,8 +125,8 @@ Pour toucher plus de monde **sans quitter la NBA**, on couvre **toutes les niche
 
 ## Soir ou nuit sans match (ex. 9 → 10 déc. 2026 : pause avant la finale de la NBA Cup)
 On ne laisse pas un créneau vide si on peut faire une vraie vidéo, **toujours vraie** : dire clairement « cette semaine », « vendredi »… et ne **jamais** faire passer un ancien match pour un match de la nuit.
-- **21h00 `cesoir`, aucun match ce soir** → le prochain grand match (ex. la finale) dans `shorts.cesoir.tonight` (le `tonight` normal reste la liste vide) : `games` = ce match (`time` = heure de Paris, ex. « 2h00 », et le jour dans `title`), `label` « 🏆 LA FINALE », `title` « NBA Cup · nuit de vendredi à samedi », `notes` = 2 faits vrais qui donnent envie (ex. « Wemby : 40 pts en quart, 35 en demie 🇫🇷 ») ; `shorts.cesoir` : `title1` « LA FINALE », `title2` « WEMBY 🆚 TATUM », `hook` (ex. big « SAMEDI 2H00 », small « Dans la nuit de vendredi à samedi ⏰ » : 20h00 ET le vendredi = **samedi 2h00** à Paris, jamais « vendredi 2h00 »), `header` « ⏰ À NE PAS RATER », `date_label` (jamais « Ce soir »), `outro` « Team Wemby ou team Tatum ? 👇 ». Émotion : suspense + rivalité (« Enregistre pour ne rien rater ⏰ » en légende).
-- **8h30, aucun match terminé cette nuit** → « La NBA en 1 minute » spéciale, plus de 60 s comme d'habitude : `title1` « LA NBA », `title2` « EN 1 MINUTE ⏱️ », `date_label` honnête (ex. « Avant la finale »), accroche = l'événement qui arrive ; `games` = les derniers grands matchs (ex. les 2 demi-finales) avec un `tag` qui dit quand (« Mardi · demi-finale ») ; `facts` = 2 ou 3 chiffres fous des derniers jours (avec le jour) ; `top` = meilleurs marqueurs des derniers jours ; `tonight` = le prochain grand match. Légende : « La NBA en 1 minute ⏱️🏀 » puis l'événement qui arrive.
+- **21h00 `cesoir`, aucun match ce soir** → le prochain grand match (ex. la finale) dans `shorts.cesoir.tonight` (le `tonight` normal reste la liste vide) : `games` = ce match (`time` = heure de Paris, ex. « 2h00 », et le jour dans `title`), `label` « 🏆 LA FINALE », `title` « NBA Cup · nuit de vendredi à samedi », `notes` = 2 faits vrais qui donnent envie (ex. « Wemby : 40 pts en quart, 35 en demie 🇫🇷 ») ; `shorts.cesoir` : `hook` (ex. title « Wemby 🆚 Tatum », big « SAMEDI 2H00 », small « Dans la nuit de vendredi à samedi ⏰ » : 20h00 ET le vendredi = **samedi 2h00** à Paris, jamais « vendredi 2h00 »), `header` « ⏰ À NE PAS RATER », `date_label` (jamais « Ce soir »), `outro` « Team Wemby ou team Tatum ? 👇 ». Émotion : suspense + rivalité (« Enregistre pour ne rien rater ⏰ » en légende).
+- **8h30, aucun match terminé cette nuit** → « La NBA en 1 minute » spéciale, plus de 60 s comme d'habitude : `title1` « LA NBA », `title2` « EN 1 MINUTE ⏱️ » (vont dans l'en-tête), `date_label` honnête (ex. « Avant la finale »), accroche = l'événement qui arrive (`hook.title` = les joueurs ou l'événement, ex. « Wemby 🆚 Tatum ») ; `games` = les derniers grands matchs (ex. les 2 demi-finales) avec un `tag` qui dit quand (« Mardi · demi-finale ») ; `facts` = 2 ou 3 chiffres fous des derniers jours (avec le jour) ; `top` = meilleurs marqueurs des derniers jours ; `tonight` = le prochain grand match. Légende : « La NBA en 1 minute ⏱️🏀 » puis l'événement qui arrive.
 - **12h30 `francais` / 18h30 `joueur`, aucun match la nuit d'avant** → mêmes formats sur **les derniers jours** : `date_label` « Cette semaine », `header` « 🇫🇷 LES FRANÇAIS CETTE SEMAINE » / « 🔥 LE JOUEUR DE LA SEMAINE » (le plus gros match des derniers jours, avec son jour).
 - S'il n'y a vraiment rien de neuf et de vrai à dire : pas de vidéo, et le dire dans le rapport.
 

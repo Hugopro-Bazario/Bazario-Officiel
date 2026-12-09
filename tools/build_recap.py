@@ -13,10 +13,15 @@ Usage : python3 build_recap.py data.json sortie.html [format]
 Signature « @cosmozoom.tv » sur toutes les images (clé "signature" pour la changer).
 Réglages facultatifs par format : "shorts": {"cesoir": {"hook": {...}, "title1": "...", "title2": "...", "header": "...", "outro": "...", "date_label": "..."}}
 
+Accroche v3 (09/12/2026) : "hook": {"title", "big", "small", "twist"} — tout est lisible dès la 1re image.
+  title = le nom du joueur ou la phrase choc (1 à 4 mots, le plus gros texte, en majuscules automatiquement ;
+  "\\n" pour choisir la coupure) ; big = le chiffre fou ; small = le contexte ; twist (facultatif) = la relance vers 1,3 s.
+  title1 / title2 ne s'affichent plus que si title manque. La rubrique va dans "header" (en petit, en haut).
+
 data.json :
 {
  "date_label": "Nuit du 7 au 8 déc.",
- "hook": {"big": "54 PTS", "small": "Scottie Barnes a mis le feu 🤯"},
+ "hook": {"title": "Scottie Barnes", "big": "54 PTS", "small": "46 % des points des Raptors 🤯", "twist": "à lui tout seul 😳"},
  "games": [{"away": {"abbr": "CHA", "score": 111}, "home": {"abbr": "TOR", "score": 117},
             "star": {"name": "Scottie Barnes", "line": "54 pts · 7 rbds · 7 pds", "extra": "23 tirs réussis sur 38"},
             "tag": "NBA Cup", "note": "Victoire d'1 point 😱"}],
@@ -52,6 +57,8 @@ if FMT == "nuit":
     # réglages propres à la vidéo de 8h30 (ex. "tonight" = la finale de vendredi quand il n'y a pas de match ce soir,
     # "durations" = durées des scènes) : les formats courts gardent les clés normales.
     data.update(data.get("nuit") or {})
+    # accroche v3 : la rubrique (« LA NUIT NBA EN 1 MINUTE ⏱️ ») passe en petit dans l'en-tête ; le grand titre = hook.title
+    data.setdefault("header", f"🏀 {data.get('title1') or 'LA NUIT NBA'} {data.get('title2') or 'EN 1 MINUTE ⏱️'}")
 else:
     # réglages propres à un format court (clé "shorts") : remplacent les clés normales pour ce format seulement
     # (ex. "shorts": {"cesoir": {"tonight": <le prochain grand match>}} un soir sans match ; "french_note2" ; "top_note")
@@ -153,7 +160,15 @@ else:
         star = (data.get("top") or [{}])[0].get("name")
         g = next((g for g in data["games"] if g["star"]["name"] == star), data["games"][0])
         data["games"] = [g]
-        data["hook"] = conf.get("hook") or data["hook"]
+        s = g["star"]
+        hk = conf.get("hook")
+        if not hk:   # l'accroche de 8h30 seulement si elle parle de ce joueur, sinon une accroche sur lui
+            nh = data.get("hook") or {}
+            same = bool(nh.get("title")) and s["name"].split()[-1].lower() in nh["title"].lower()
+            hk = nh if same else {"title": s["name"], "big": f"{pts(s['line'])} PTS", "count": False,
+                                  "small": s.get("extra") or "Le joueur de la nuit 🔥"}
+        data["hook"] = dict(hk)
+        data["hook"].setdefault("title", s["name"])
         if conf.get("emotion"):
             data["emotion"] = conf["emotion"]
         add("s00_intro", 3.0, "intro")
@@ -166,7 +181,9 @@ else:
         assert fr, "aucun joueur français cette nuit"
         data["french"] = fr[:5]
         best = fr[0]
-        data["hook"] = conf.get("hook") or {"big": f"{pts(best['line'])} PTS", "small": f"{best['name']} 🇫🇷"}
+        data["hook"] = dict(conf.get("hook") or {"big": f"{pts(best['line'])} PTS", "count": False,
+                                                 "small": "Le meilleur Français de la nuit 🇫🇷"})
+        data["hook"].setdefault("title", best["name"])
         data["games"] = []
         add("s00_intro", 3.0, "intro")
         add("s01_french", max(7.0, min(8.0, 5.0 + 0.6 * len(data["french"]))), "french")
@@ -203,12 +220,16 @@ else:
         assert tn.get("games"), "aucun match ce soir"
         n = len(tn["games"])
         first = tn["games"][0]
-        data["hook"] = conf.get("hook") or {"big": f"{n} MATCH{'S' if n > 1 else ''}", "small": tn.get("title") or f"{first['away']} 🆚 {first['home']}"}
+        data["hook"] = dict(conf.get("hook") or {"big": f"{n} MATCH{'S' if n > 1 else ''}", "small": tn.get("title") or "Ce soir, heure de Paris ⏰"})
+        data["hook"].setdefault("title", f"{first['away']} 🆚 {first['home']}")
         data["games"] = []
         add("s00_intro", 3.0, "intro")
         add("s01_tonight", min(9.0, 6.0 + 0.7 * n), "tonight")
     add(f"s{len(timeline):02d}_outro", 2.5, "outro")
     assert 12.0 <= timeline[-1][2] <= 45.0, "format court : entre 12 et 45 s"
+if not (data.get("hook") or {}).get("title"):
+    print("⚠️  accroche sans hook.title : le grand titre sera la rubrique (title1 + title2). "
+          "Ajoute \"title\" (nom du joueur ou phrase choc) dans l'accroche, voir ORIGINAUX.md « Accroche v3 ».")
 # Calage sur le tempo de la musique (140 BPM) : chaque changement de scène tombe sur un temps, arrondi à l'image (30 i/s).
 BPM = 140.0
 BEAT = 60.0 / BPM

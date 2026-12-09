@@ -38,7 +38,7 @@ Auto-amélioration : toutes les tâches lisent aussi **LECONS.md** (leçons des 
 - **Situation nouvelle** : décider le plus raisonnable et vrai, puis l'écrire dans LECONS.md pour la prochaine fois.
 
 ## Montage
-- Accroche en grand dès la 1re seconde (le chiffre le plus fou, ou Wemby / un Français).
+- **Accroche v3** (09/12/2026, choix de Hugo) : dès la 1re image, **le nom du joueur ou la phrase choc en énorme** (`hook.title`), le chiffre fou en jaune, le contexte, puis une relance vers 1,3 s (`hook.twist`) ; la rubrique en petit dans l'en-tête ; plus de balayage jaune entre les scènes. Détails : ORIGINAUX.md, « Accroche v3 ».
 - Courtes = 15 à 25 s : une seule idée par vidéo. La vidéo de 8h30 : plus de 60 s.
 - **Clips en plein écran** (depuis le 08/12/2026, demande de Hugo) : l'image remplit tout l'écran et le cadre suit l'action ; titre d'accroche les 3 premières secondes, puis une étiquette par moment.
 
@@ -90,9 +90,11 @@ Regarder au moins 5 images d'aperçu (début, milieu, fin) et tout vérifier. Un
 - Une accroche ou un angle qui gagne → on le refait plus souvent. Un format en bas du classement 7 jours de suite → on change son accroche ou son angle (le bilan le note ici).
 
 ## Accroches à tester (confirmer avec les stats)
-- Chiffre fou : « 54 PTS » + « Scottie Barnes a mis le feu 🤯 »
-- Wemby / Français : « Wemby et les Spurs à 3h30 🔥 », « 19 PTS · Diabaté 🇫🇷 »
-- Événement : « DEMI-FINALES », « FINALE NBA CUP »
+Format v3 : titre (nom ou phrase choc) / gros chiffre / contexte / relance.
+- Chiffre fou : « SCOTTIE BARNES » / « 54 PTS » / « 46 % des points des Raptors 🤯 » / « à lui tout seul 😳 »
+- Wemby / Français : « WEMBANYAMA » / « 35 PTS » / « Les Spurs en finale 🏆 » / « dont 20 au 1er quart-temps 🤯 » ; « DIABATÉ 🇫🇷 » / « 19 PTS »
+- Histoire / retournement : « COOPER FLAGG » / « 38 PTS » / « face au n°2 de la draft » / « …et pourtant 😤 »
+- Événement : « WEMBY 🆚 TATUM » / « SAMEDI 2H00 » / « La finale de la NBA Cup 🏆 »
 - Parler au spectateur / histoire / choc (ce qui marche le mieux dans le sport) : « Tu n'as jamais vu un joueur de 2,24 m faire ça 😳 », « Il restait 3 secondes… 👀 », « 54 POINTS. Tout seul. 🤯 » (seulement si c'est vrai).
 - Toujours une question en légende pour les commentaires (« Qui fait mieux cette saison ? 👇 »). La question va à la fin de la légende, pas en accroche.
 
@@ -140,3 +142,4 @@ TikTok lit la légende, le titre, les hashtags **et le texte à l'écran** pour 
 - 09/12/2026 (14h40) : **une seule niche (NBA)** confirmée par Hugo ; nouveaux sujets NBA en plus (records, histoire, classements, débats) avec le format `special` (scène « duel »).
 - 09/12/2026 (14h50) : **10 vidéos par jour** (choix de Hugo) : 3 sujets NBA en plus à 14h30 (record ou histoire), 17h15 (débat 🆚) et 19h45 (classement), tâche « Sujets NBA TikTok » à 11h20 (notification sur le téléphone, pas de mail). Premiers : 17h15 Flagg 🆚 Harper (n°1 et n°2 de la draft), 19h45 top 4 de la phase finale NBA Cup.
 - 09/12/2026 (15h10) : finalement **7 vidéos par jour qui couvrent toutes les niches NBA** (choix de Hugo), dès le 10/12 : 2 clips (10h30, 22h30), 2 niches qui tournent chaque jour (16h00, 18h30), 8h30, 12h30 et 21h00 inchangés ; le joueur de la nuit passe dans la vidéo de 8h30. Le 09/12 : 9 vidéos (17h15 et 19h45 gardées).
+- 09/12/2026 (16h30) : **accroche v3** (choix de Hugo). Chiffres Buffer (durée regardée moyenne) : vidéos originales **2 à 5 s** (13 à 124 vues) ; clip Wemby de vraies images 6 s sur 16 s (302 vues) ; meilleure vidéo du compte, l'extrait Legend « héritage », 28 s (63 057 vues). Cause vue dans les vidéos : rubrique en grand, nom du joueur en petit, balayage jaune à 3 s. Changé : nom ou phrase choc en énorme dès la 1re image, relance vers 1,3 s, coupes en fondu croisé (recap.js, build_recap.py, ORIGINAUX.md). Première vidéo en v3 : 8h30 le 10/12 (les clips de vraies images ne changent pas).

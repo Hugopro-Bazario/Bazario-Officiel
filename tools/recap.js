@@ -1,6 +1,7 @@
 // Vidéos NBA originales de Hugo (@cosmozoom.tv) : animation canvas pilotée par window.DATA (voir build_recap.py).
-// v2 (08/12/2026) : fond animé, transitions « flash + éclair jaune », impacts (secousse), chiffres qui claquent,
-// pulsations calées sur le tempo de la musique (D.bpm, 140 par défaut).
+// v2 (08/12/2026) : fond animé, impacts (secousse), chiffres qui claquent, pulsations calées sur le tempo (D.bpm, 140 par défaut).
+// v3 (09/12/2026, choix de Hugo) : accroche = le nom ou la phrase choc en énorme dès la 1re image (hook.title, voir drawIntro),
+// et coupes nettes (petit flash + punch) au lieu du grand balayage jaune.
 const W = 1080, H = 1920, FPS = 30;
 const D = window.DATA;
 const TL = D.timeline;                       // [[nom, t0, t1, type, index], ...]
@@ -144,39 +145,68 @@ function signature(t, type) {
 }
 
 // ---------- transitions ----------
+// v3 (09/12/2026, choix de Hugo) : plus de grand balayage jaune plein écran (il cachait tout à ~3 s et ressemblait à une fin).
+// Une coupe nette sur le temps : petit flash blanc, secousse et « punch » de la nouvelle scène (renderAt).
 function transitionFX(t) {
   for (let i = 1; i < TL.length; i++) {
     const d = t - TL[i][1];
-    if (d < -0.12 || d > 0.32) continue;
-    // éclair jaune en diagonale (traverse l'écran autour du changement de scène)
-    const p = clamp((d + 0.12) / 0.36, 0, 1);
-    ctx.save(); ctx.translate(-500 + p * 2100, H / 2); ctx.rotate(-0.42);
-    rr(-70, -1500, 140, 3000, 0, YEL, 0.85 * Math.sin(Math.PI * p), 40, YEL);
-    rr(-210, -1500, 50, 3000, 0, '#FFFFFF', 0.35 * Math.sin(Math.PI * p));
-    ctx.restore();
-    if (d >= 0 && d < 0.18) { ctx.fillStyle = `rgba(255,255,255,${0.32 * (1 - d / 0.18)})`; ctx.fillRect(0, 0, W, H); }
+    if (d >= 0 && d < 0.1) { ctx.fillStyle = `rgba(255,255,255,${0.10 * (1 - d / 0.1)})`; ctx.fillRect(0, 0, W, H); }
   }
 }
 
-function sceneAlpha(lt, d) { return clamp(lt / .18, 0, 1) * clamp((d - lt) / .16, 0, 1); }
+// Coupe : l'ancienne scène reste jusqu'au bout, puis s'efface en XF s pendant que la nouvelle arrive (fondu croisé,
+// voir renderAt) : jamais d'image vide entre deux scènes. FADE = opacité de la scène qu'on dessine.
+let FADE = 1;
+const XF = 0.15;
+function sceneAlpha(lt, d) { return FADE * clamp(lt / .05, 0, 1); }
 function slideX(lt, from = 1) { return (1 - eo(lt / .38)) * 220 * from; }
 
 // ---------- scènes ----------
+// Accroche v3 (09/12/2026, choix de Hugo). Chiffres Buffer du 09/12 : nos vidéos originales étaient regardées 2 à 5 s
+// en moyenne : on voyait d'abord un titre de rubrique (« LA NUIT NBA », « LE DÉBAT »), le nom du joueur en petit,
+// puis un grand balayage jaune à 3 s. Maintenant, tout est lisible dès la 1re image :
+//   hook.title = le nom du joueur ou la phrase choc, en ÉNORME (blanc) ; hook.big = le chiffre fou (jaune) ;
+//   hook.small = le contexte ; hook.twist (facultatif) = la relance qui claque vers 1,3 s, sous la carte.
+// La rubrique reste en petit dans l'en-tête. Sans hook.title : title1 + title2 (ancien titre), pour ne rien casser.
+function titleLines(s) {
+  const maxW = 940, meas = (x, px) => { ctx.font = font(400, px, 'A'); return ctx.measureText(x).width; };
+  let lines = String(s).toLocaleUpperCase('fr-FR').split('\n').map(x => x.trim()).filter(Boolean);
+  ctx.save();
+  let px = 124;
+  if (lines.length === 1) {
+    const w1 = meas(lines[0], 150);
+    if (w1 <= maxW * 1.15) px = clamp(150 * maxW / w1, 130, 190);   // 1 ligne : le plus grand possible (190 px au plus)
+    else {                                                             // trop long : 2 lignes équilibrées
+      const w = lines[0].split(/\s+/);
+      let best = null;
+      for (let i = 1; i < w.length; i++) {
+        const l = [w.slice(0, i).join(' '), w.slice(i).join(' ')], m = Math.max(meas(l[0], 124), meas(l[1], 124));
+        if (!best || m < best[0]) best = [m, l];
+      }
+      if (best) lines = best[1]; else px = 130;
+    }
+  }
+  ctx.restore();
+  return [lines.slice(0, 2), px];   // txt() réduit encore une ligne qui dépasse
+}
+
 function drawIntro(lt, d, t) {
-  const a = sceneAlpha(lt, d);
+  const a = sceneAlpha(lt, d), hk = D.hook || {};
   ctx.save(); ctx.globalAlpha = a;
-  slam(D.title1 || 'LA NUIT NBA', W / 2, 560, font(400, 160, 'A'), WHITE, lt, 0.0, 960, 0);
-  slam(D.title2 || 'EN 1 MINUTE ⏱️', W / 2, 700, font(400, 112, 'A'), YEL, lt, 0.22, 960, 24);
-  // l'accroche (le chiffre fou) arrive tout de suite : c'est elle qui retient le pouce
+  // 1) le nom ou la phrase choc : le plus gros texte de la vidéo
+  const [lines, px] = titleLines(hk.title || `${D.title1 || 'LA NUIT NBA'} ${D.title2 || 'EN 1 MINUTE ⏱️'}`);
+  const ys = lines.length === 1 ? [650] : [578, 714];
+  lines.forEach((s, j) => slam(s, W / 2, ys[j], font(400, px, 'A'), WHITE, lt, 0.1 * j, 940, 0));
+  // 2) le chiffre fou dans sa carte, puis le contexte (lisibles dès la 1re image grâce à HOOK0)
   const k = back((lt - .15) / .45), y0 = (1 - clamp(k, 0, 1)) * 90;
   if (lt > .15) {
     rr(60, 820 + y0, W - 120, 430, 36, 'rgba(255,255,255,0.07)', clamp(k, 0, 1));
     rrStroke(60, 820 + y0, W - 120, 430, 36, YEL, 4, clamp(k, 0, 1) * (0.35 + 0.5 * pulse(t)), 26);
     // gros chiffre qui compte puis claque
-    const big = String(D.hook.big), m = big.match(/^(\d+)(.*)$/);
+    const big = String(hk.big || ''), m = big.match(/^(\d+)(.*)$/);
     let shown = big, sc = 1;
     // "count": false dans l'accroche : le vrai chiffre dès la 1re image (pas de « 19 PTS » qui compte vers 20)
-    if (m && D.hook.count === false) { const q = lt - .7; if (q >= 0 && q < .3) sc = 1 + 0.22 * Math.exp(-q / .07); }
+    if (m && hk.count === false) { const q = lt - .7; if (q >= 0 && q < .3) sc = 1 + 0.22 * Math.exp(-q / .07); }
     else if (m) {
       const p = clamp((lt - .25) / .45, 0, 1); shown = Math.round(parseInt(m[1], 10) * eo(p)) + m[2];
       const q = lt - .7; if (q >= 0 && q < .3) sc = 1 + 0.22 * Math.exp(-q / .07);
@@ -184,7 +214,14 @@ function drawIntro(lt, d, t) {
     ctx.save(); ctx.translate(W / 2, 1060 + y0); ctx.scale(sc, sc);
     txt(shown, 0, 0, font(400, 210, 'A'), YEL, 'center', 900, clamp(k, 0, 1), 36, 'rgba(255,214,10,0.8)');
     ctx.restore();
-    txt(D.hook.small, W / 2, 1170 + y0, font(600, 50, 'S'), WHITE, 'center', 900, eo((lt - .45) / .4));
+    if (hk.small) txt(hk.small, W / 2, 1170 + y0, font(700, 52, 'S'), WHITE, 'center', 900, eo((lt - .2) / .3));
+  }
+  // 3) la relance (facultative) : du nouveau à l'écran vers 1,3 s, qui donne envie de rester
+  if (hk.twist && lt > 1.85) {
+    const k2 = back((lt - 1.85) / .35);
+    ctx.save(); ctx.translate(W / 2, 1338); ctx.scale(clamp(k2, 0, 1.2), clamp(k2, 0, 1.2));
+    txt(hk.twist, 0, 0, font(700, 58, 'S'), YEL, 'center', 940, 1, 18, 'rgba(255,214,10,0.6)');
+    ctx.restore();
   }
   ctx.restore();
 }
@@ -463,15 +500,8 @@ function drawOutro(lt, d, t) {
   ctx.restore();
 }
 
-window.renderAt = function (t) {
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const sc = sceneAt(t);
-  const lt = t - sc[1], d = sc[2] - sc[1], type = sc[3];
-  background(t, sc);
-  // léger battement sur la musique + lente avancée de caméra pendant toute la scène (rien n'est jamais figé)
-  const [sx, sy] = shake(t), push = type === 'outro' ? 1 : 1 + 0.045 * clamp(lt / d, 0, 1);
-  const z = (1 + 0.006 * pulse(t)) * push;
-  ctx.save(); ctx.translate(W / 2 + sx, 820 + sy); ctx.scale(z, z); ctx.translate(-W / 2, -820);
+function drawScene(sc, lt, d, t) {
+  const type = sc[3];
   if (type === 'intro') { const h = sc[1] === 0 ? HOOK0 : 0; drawIntro(lt + h, d + h, t); }
   else if (type === 'game') drawGame(lt, d, sc[4], t);
   else if (type === 'star') drawStar(lt, d, t, sc[4] >= 0 ? sc[4] : 0);
@@ -481,6 +511,25 @@ window.renderAt = function (t) {
   else if (type === 'fact') drawFact(lt, d, t, sc[4]);
   else if (type === 'duel') drawDuel(lt, d, t, sc[4]);
   else if (type === 'outro') drawOutro(lt, d, t);
+}
+
+window.renderAt = function (t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const sc = sceneAt(t);
+  const lt = t - sc[1], d = sc[2] - sc[1], type = sc[3];
+  background(t, sc);
+  // léger battement sur la musique + lente avancée de caméra pendant toute la scène (rien n'est jamais figé)
+  const [sx, sy] = shake(t), push = type === 'outro' ? 1 : 1 + 0.045 * clamp(lt / d, 0, 1);
+  // « punch » à chaque nouvelle scène (remplace le balayage jaune) : la scène arrive avec un petit zoom qui se pose
+  const punch = sc[1] > 0 && lt < 0.3 ? 1 + 0.04 * Math.exp(-lt / 0.07) : 1;
+  const z = (1 + 0.006 * pulse(t)) * push * punch;
+  ctx.save(); ctx.translate(W / 2 + sx, 820 + sy); ctx.scale(z, z); ctx.translate(-W / 2, -820);
+  const i = TL.indexOf(sc);
+  if (i > 0 && lt < XF) {   // fondu croisé : la scène d'avant (figée à sa fin) s'efface pendant que la nouvelle arrive
+    const p = TL[i - 1], pd = p[2] - p[1];
+    FADE = 1 - lt / XF; drawScene(p, pd - 0.04, pd, t); FADE = 1;
+  }
+  drawScene(sc, lt, d, t);
   ctx.restore();
   header(t);
   signature(t, type);
