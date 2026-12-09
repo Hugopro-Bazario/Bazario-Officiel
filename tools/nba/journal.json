@@ -123,10 +123,11 @@
   ],
   "titre": "Jayson Tatum : shoot énorme 🤯",
   "fichier": "videos/nba/nba-05-tatum-shoot-celtics-v2.mp4",
-  "metricool_id": 460464807,
+  "metricool_id": 460475502,
   "tiktok": null,
   "mode": "metricool",
-  "note": "Tâche du matin (09/12) : v1 programmée à 8h27 (post 460422420) ; une autre session l'a refaite en v2 (panier marqué visible, demande de Hugo) et a remplacé la vidéo du post Metricool (nouvel ID 460432616)."
+  "note": "Tâche du matin (09/12) : v1 programmée à 8h27 (post 460422420) ; une autre session l'a refaite en v2 (panier marqué visible, demande de Hugo) et a remplacé la vidéo du post Metricool (nouvel ID 460432616). Légende du 09/12 9h30 : + 33 pts de la demi-finale et « Team Tatum ou team Wemby ? » (nouvel ID 460475502).",
+  "emotion": "admiration + rivalité (finale face à Wemby)"
  },
  {
   "n": 6,
@@ -153,11 +154,12 @@
    ]
   ],
   "titre": "Wemby 🆚 Flagg : le duel 🔥",
-  "fichier": "videos/nba/nba-06-wemby-flagg-duel.mp4",
-  "metricool_id": 460464818,
+  "fichier": "videos/nba/nba-06-wemby-flagg-duel-v2.mp4",
+  "metricool_id": 460480193,
   "tiktok": null,
   "mode": "metricool",
-  "note": "Autre action du même match que le clip 1 (segments différents) : buzzer-beater et dunk de Cooper Flagg, dunk de Wemby, 31 pts. Cadre guidé par la version verticale (vsrc), panier visible au moment où il est marqué."
+  "note": "Autre action du même match que le clip 1 (segments différents) : buzzer-beater et dunk de Cooper Flagg, dunk de Wemby, 31 pts. Cadre guidé par la version verticale (vsrc), panier visible au moment où il est marqué. CORRIGÉ le 09/12 9h35 (v2) : « 31 points » venait de l'incrustation TV du 3e quart-temps ; Wemby a fini à 40 (Harper 31, Flagg 38, stats officielles). Étiquette « Déjà 31 pts… il finira à 40 » et légende corrigées (nouvel ID 460480193).",
+  "emotion": "rivalité + fierté 🇫🇷"
  },
  {
   "n": 7,
@@ -181,9 +183,10 @@
   ],
   "titre": "Ja Morant : il reste en l'air 😳",
   "fichier": "videos/nba/nba-07-ja-morant-en-l-air.mp4",
-  "metricool_id": 460464836,
+  "metricool_id": 460475514,
   "tiktok": null,
   "mode": "metricool",
-  "note": "Ja Morant (maillot Portland n°1 « MORANT ») : drive, sourire, ralenti « regardez combien de temps il reste en l'air ». Cadre guidé par la version verticale (vsrc), panier visible."
+  "note": "Ja Morant (maillot Portland n°1 « MORANT ») : drive, sourire, ralenti « regardez combien de temps il reste en l'air ». Cadre guidé par la version verticale (vsrc), panier visible. Légende du 09/12 9h30 : « face à son ancienne équipe », 26 pts (AP) (nouvel ID 460475514).",
+  "emotion": "admiration + revanche (face à son ancienne équipe)"
  }
 ]
