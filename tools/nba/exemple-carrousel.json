@@ -1,0 +1,19 @@
+{
+  "niche": "Classement des équipes",
+  "format": "carrousel",
+  "header": "📈 CLASSEMENT NBA",
+  "date_label": "Au 9 déc.",
+  "slides": [
+    {"type": "cover", "title": "Les Spurs n°1", "big": "20-5", "small": "Wemby et les Spurs en tête de l'Ouest 🇫🇷", "twist": "Glisse pour tout voir 👉"},
+    {"type": "table", "title": "🏆 Conférence Ouest", "sub": "Le top 8 · victoires - défaites",
+     "rows": [{"abbr": "SAS", "value": "20-5", "sub": "Wembanyama 🇫🇷", "hl": true}, {"abbr": "HOU", "value": "18-5"}, {"abbr": "LAL", "value": "18-5"},
+              {"abbr": "MIN", "value": "18-6"}, {"abbr": "POR", "value": "15-8"}, {"abbr": "MEM", "value": "16-9"}, {"abbr": "DEN", "value": "12-9"},
+              {"abbr": "DAL", "value": "12-10"}]},
+    {"type": "table", "title": "🏆 Conférence Est", "sub": "Le top 8 · victoires - défaites",
+     "rows": [{"abbr": "PHI", "value": "18-6"}, {"abbr": "BOS", "value": "16-8"}, {"abbr": "MIA", "value": "14-8"}, {"abbr": "DET", "value": "14-8"},
+              {"abbr": "ATL", "value": "14-9"}, {"abbr": "ORL", "value": "11-10"}, {"abbr": "NYK", "value": "12-11"}, {"abbr": "CLE", "value": "10-13"}]},
+    {"type": "fact", "label": "👀 Ça se resserre", "big": "3 ÉQUIPES", "small": "à 1,5 match ou moins des Spurs", "small2": "Rockets, Lakers, Timberwolves 🔥"},
+    {"type": "fact", "label": "😱 Le pire bilan", "big": "2-20", "small": "Les Sacramento Kings", "small2": "2 victoires en 22 matchs 🥶"},
+    {"type": "end", "question": "Qui finit n°1 de l'Ouest ? 👇", "outro": "Le classement NBA chaque dimanche 📈"}
+  ]
+}
