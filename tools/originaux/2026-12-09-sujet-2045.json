@@ -1,0 +1,76 @@
+{
+ "niche": "🏆 Record",
+ "date_label": "Records NBA",
+ "sources": [
+  "Basketball-Reference (records sur un match) : 1. Wilt Chamberlain 100 (02/03/1962, Philadelphia Warriors), 2. Bam Adebayo 83 (10/03/2026, Miami), 3. Kobe Bryant 81 (22/01/2006, Lakers)",
+  "USA Today (11/03/2026) : Adebayo 83 pts contre Washington (150-129), 20/43 aux tirs, 7/22 à 3 pts, record de 36 lancers francs réussis sur 43, 42 minutes, son ancien record était 41",
+  "ESPN / The Analyst : 2e plus gros match de l'histoire, devant Kobe Bryant"
+ ],
+ "games": [],
+ "shorts": {
+  "special": {
+   "header": "🏆 LE RECORD",
+   "hook": {
+    "title": "Bam Adebayo",
+    "big": "83 PTS",
+    "count": false,
+    "small": "en un seul match (mars 2026)",
+    "twist": "…plus que Kobe 😳"
+   },
+   "outro": "Quelqu'un fera 100 un jour ? 👇",
+   "emotion_choisie": "choc 🤯 + admiration",
+   "scenes": [
+    {
+     "type": "top",
+     "title": "🏆 LES PLUS GROS MATCHS",
+     "unit": "pts",
+     "dur": 6.5,
+     "list": [
+      {
+       "name": "Wilt Chamberlain",
+       "abbr": "GSW",
+       "team": "Philadelphia Warriors · 1962",
+       "pts": 100
+      },
+      {
+       "name": "Bam Adebayo",
+       "abbr": "MIA",
+       "team": "Heat · 2026",
+       "pts": 83
+      },
+      {
+       "name": "Kobe Bryant",
+       "abbr": "LAL",
+       "team": "Lakers · 2006",
+       "pts": 81
+      }
+     ]
+    },
+    {
+     "type": "fact",
+     "label": "😳 AVANT CE MATCH",
+     "big": "41",
+     "count": false,
+     "small": "Son record : 41 points",
+     "small2": "Il l'a plus que doublé 🤯"
+    },
+    {
+     "type": "fact",
+     "label": "🎯 LANCERS FRANCS",
+     "big": "36",
+     "count": false,
+     "small": "réussis sur 43 : record de la NBA",
+     "small2": "Miami bat Washington 150-129"
+    },
+    {
+     "type": "fact",
+     "label": "👑 ET WILT ?",
+     "big": "100",
+     "count": false,
+     "small": "Le record absolu, depuis 1962",
+     "small2": "Personne n'a fait mieux depuis"
+    }
+   ]
+  }
+ }
+}
