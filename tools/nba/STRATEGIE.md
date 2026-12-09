@@ -6,7 +6,7 @@ Auto-amélioration : toutes les tâches lisent aussi **LECONS.md** (leçons des 
 ## Cap (depuis le 08/12/2026 midi)
 - Compte **100 % NBA en français** (toute la NBA : les stars, Wemby et les Français). Vidéos originales sans pub (ORIGINAUX.md) + 3 clips de vraies images (README.md).
 - **Le style de Hugo** sur toutes les vidéos : bleu nuit, jaune, titres Anton, signature « 🏀 @cosmozoom.tv ». On doit voir que c'est **son** compte. Jamais d'étiquette IA (ce ne sont pas des images IA).
-- **10 vidéos par jour** (choix de Hugo, 09/12/2026) : 8h30 « La nuit NBA en 1 minute » (plus de 60 s, celle que TikTok peut payer à 10 000 abonnés) ; 10h30 clip ; 12h30 « Les Français cette nuit » ; 14h30 sujet NBA (record ou histoire) ; 16h00 clip ; 17h15 sujet NBA (débat 🆚) ; 18h30 « Le joueur de la nuit » ; 19h45 sujet NBA (classement) ; 21h00 « Ce soir en NBA » ; 22h30 clip. À surveiller dans le bilan du lundi : les vues moyennes par vidéo ; si elles baissent nettement depuis le passage à 10, le dire à Hugo dans « ✅ À faire ».
+- **7 vidéos par jour qui couvrent toutes les niches NBA** (choix de Hugo, 09/12/2026, à partir du 10/12) : 8h30 « La nuit NBA en 1 minute » (plus de 60 s, celle que TikTok peut payer à 10 000 abonnés, avec le joueur de la nuit) ; 10h30 clip ; 12h30 « Les Français cette nuit » ; 16h00 niche du jour n°1 ; 18h30 niche du jour n°2 ; 21h00 « Ce soir en NBA » ; 22h30 clip. Les niches tournent chaque jour (grille « Toutes les niches NBA » de ORIGINAUX.md).
 - **Clips (vraies images)** depuis le 08/12/2026 14h45 : vidéos de la campagne Prime Video, « Publicité » en petit, rien de Prime Video à l'écran, tags de la campagne dans la légende (voir README.md). Pas de soumission.
 - Objectif : **100 000 abonnés**. Étape 1 : 10 000 abonnés et 100 000 vues sur 30 jours → Programme de récompenses TikTok (seulement les vidéos originales de plus d'une minute).
 
@@ -24,7 +24,7 @@ Auto-amélioration : toutes les tâches lisent aussi **LECONS.md** (leçons des 
 
 ## Une seule niche : la NBA (choix de Hugo, 09/12/2026)
 - Plusieurs niches sur le même compte font baisser les vues : TikTok classe chaque compte et montre ses vidéos aux gens intéressés par ce sujet. **@cosmozoom.tv reste 100 % NBA.**
-- Pour toucher plus de monde, on élargit **dans la NBA** : records, histoire, classements, débats (format `special` de ORIGINAUX.md), en plus des matchs. Jamais d'autre sport ni d'autre sujet.
+- Pour toucher plus de monde, on élargit **dans la NBA** : **toutes les niches NBA** (records, débats, rookies, quiz, classements, histoires de joueurs, salaires, transferts, course au MVP, légendes, classement des équipes, le saviez-vous : grille de ORIGINAUX.md), en plus des matchs. Jamais d'autre sport ni d'autre sujet.
 
 ## Situations (que faire quand…) — à adapter à chaque fois
 - **Grand événement à venir** (finale, Noël NBA, All-Star, playoffs) : la veille à 21h00 « À ne pas rater » (suspense), le jour même « Ce soir », le lendemain 8h30 le résultat en accroche.
@@ -139,3 +139,4 @@ TikTok lit la légende, le titre, les hashtags **et le texte à l'écran** pour 
 - 09/12/2026 (10h25) : on copie **les gros comptes** (section dédiée) : 1re image en mouvement, accroches « tu » / histoire / choc, enjeu tout de suite, **sous-titres du commentateur** sur les clips (clip 6 v3 en test à 16h00).
 - 09/12/2026 (14h40) : **une seule niche (NBA)** confirmée par Hugo ; nouveaux sujets NBA en plus (records, histoire, classements, débats) avec le format `special` (scène « duel »).
 - 09/12/2026 (14h50) : **10 vidéos par jour** (choix de Hugo) : 3 sujets NBA en plus à 14h30 (record ou histoire), 17h15 (débat 🆚) et 19h45 (classement), tâche « Sujets NBA TikTok » à 11h20 (notification sur le téléphone, pas de mail). Premiers : 17h15 Flagg 🆚 Harper (n°1 et n°2 de la draft), 19h45 top 4 de la phase finale NBA Cup.
+- 09/12/2026 (15h10) : finalement **7 vidéos par jour qui couvrent toutes les niches NBA** (choix de Hugo), dès le 10/12 : 2 clips (10h30, 22h30), 2 niches qui tournent chaque jour (16h00, 18h30), 8h30, 12h30 et 21h00 inchangés ; le joueur de la nuit passe dans la vidéo de 8h30. Le 09/12 : 9 vidéos (17h15 et 19h45 gardées).

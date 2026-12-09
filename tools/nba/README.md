@@ -8,7 +8,7 @@ Fabrication et publication des TikTok NBA de Hugo, avec les vidéos de la campag
 Lire aussi **STRATEGIE.md** (ce qui marche, mis à jour chaque lundi) et **journal.json** (clips déjà faits).
 
 ## Objectif
-- **3 clips par jour** : **10h30, 16h00, 22h30** (heure de Paris). Les autres heures (8h30, 12h30, 14h30, 17h15, 18h30, 19h45, 21h00) sont aux vidéos originales (10 vidéos par jour depuis le 09/12/2026).
+- **2 clips par jour** (depuis le 10/12/2026, choix de Hugo : 7 vidéos par jour qui couvrent toutes les niches NBA) : **10h30 et 22h30** (heure de Paris). Les autres heures (8h30, 12h30, 16h00, 18h30, 21h00) sont aux vidéos originales.
 - Compte TikTok de Hugo, **100 % NBA en français**, publié via **Metricool** (marque `8656557`, fuseau `Europe/Paris`).
 - **Pas de soumission** à la campagne (décision de Hugo, 08/12/2026) : les clips servent à gagner des **abonnés**. Les règles de la campagne restent obligatoires, car les vidéos viennent d'elle.
 - But : vues + abonnés (objectif 100 000).
