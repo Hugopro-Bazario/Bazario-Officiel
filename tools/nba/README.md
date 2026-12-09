@@ -7,6 +7,8 @@
 Fabrication et publication des TikTok NBA de Hugo, avec les vidéos de la campagne Content Rewards « NBA France » (Prime Video).
 Lire aussi **STRATEGIE.md** (ce qui marche, mis à jour chaque lundi) et **journal.json** (clips déjà faits).
 
+> **Qualité v2 (09/12/2026, demande de Hugo)** : titre d'accroche visible **dès la 1re image** (plus de fondu d'entrée), **bas de l'image assombri** (cache le bandeau du score de la télé, coupé et agrandi par le plein écran, et rend la légende TikTok lisible), agrandissement **Lanczos** (plus net) et encodage final **CRF 18 / preset slow** (plus de détails après le réencodage de TikTok). Rien à changer dans la méthode : c'est dans `ovl.py`, `build.py` et `reframe.py`. Un clip pèse ~40 Mo pour 18 s (GitHub accepte jusqu'à 100 Mo).
+
 ## Objectif
 - **2 clips par jour** (depuis le 10/12/2026, choix de Hugo : 7 vidéos par jour qui couvrent toutes les niches NBA) : **10h30 et 22h30** (heure de Paris). Les autres heures (8h30, 12h30, 16h00, 18h30, 21h00) sont aux vidéos originales.
 - Compte TikTok de Hugo, **100 % NBA en français**, publié via **Metricool** (marque `8656557`, fuseau `Europe/Paris`).
