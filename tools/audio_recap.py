@@ -25,6 +25,8 @@ INTRO_END = tl[0][2] if len(tl) > 1 else 0.0
 OUTRO_START = tl[-1][1] if len(tl) > 2 else DUR
 
 
+HOOK0 = 0.55  # même valeur que HOOK0 dans recap.js (l'accroche est déjà là à la 1re image)
+
 def put(buf, sig, t, gain=1.0, pan=0.0):
     i = int(round(t * SR))
     if i >= N or i < 0 or gain == 0:
@@ -185,7 +187,7 @@ for k, s in enumerate(tl[1:], 1):
 # coups sourds synchronisés avec les chiffres qui claquent à l'écran
 for s in tl:
     if s[3] == 'intro':
-        put(fx, impact(False), s[1] + 0.7, 0.55)
+        put(fx, impact(False), s[1] + 0.7 - (HOOK0 if s[1] == 0 else 0), 0.55)  # calé sur le chiffre qui claque (recap.js)
     if s[3] == 'star':
         for j in range(3):
             put(fx, impact(False), s[1] + 1.05 + 0.22 * j, 0.45)

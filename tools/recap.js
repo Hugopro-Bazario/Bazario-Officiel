@@ -6,6 +6,9 @@ const D = window.DATA;
 const TL = D.timeline;                       // [[nom, t0, t1, type, index], ...]
 const DUR = TL[TL.length - 1][2];
 const BPM = D.bpm || 140, BEAT = 60 / BPM;
+// 1re image = l'accroche déjà à l'écran (rien de vide au début) : l'intro démarre « en avance » de HOOK0 s.
+// Garder la même valeur dans audio_recap.py (impact de l'intro).
+const HOOK0 = 0.55;
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const EMO = "'Noto Color Emoji'";
@@ -56,7 +59,7 @@ const sceneAt = t => TL.find(s => t >= s[1] && t < s[2]) || TL[TL.length - 1];
 const IMPACTS = [];   // [temps, force]
 TL.forEach((s, i) => {
   if (i > 0) IMPACTS.push([s[1], 9]);
-  if (s[3] === 'intro') IMPACTS.push([s[1] + 0.7, 13]);
+  if (s[3] === 'intro') IMPACTS.push([s[1] + 0.7 - (s[1] === 0 ? HOOK0 : 0), 13]);
   if (s[3] === 'game') IMPACTS.push([s[1] + 1.45, 8]);
   if (s[3] === 'star') IMPACTS.push([s[1] + 1.05, 8]);
   if (s[3] === 'fact') IMPACTS.push([s[1] + 0.7, 11]);
@@ -413,7 +416,7 @@ window.renderAt = function (t) {
   const [sx, sy] = shake(t), push = type === 'outro' ? 1 : 1 + 0.045 * clamp(lt / d, 0, 1);
   const z = (1 + 0.006 * pulse(t)) * push;
   ctx.save(); ctx.translate(W / 2 + sx, 820 + sy); ctx.scale(z, z); ctx.translate(-W / 2, -820);
-  if (type === 'intro') drawIntro(lt, d, t);
+  if (type === 'intro') { const h = sc[1] === 0 ? HOOK0 : 0; drawIntro(lt + h, d + h, t); }
   else if (type === 'game') drawGame(lt, d, sc[4], t);
   else if (type === 'star') drawStar(lt, d, t, sc[4] >= 0 ? sc[4] : 0);
   else if (type === 'top') drawTop(lt, d, t);
