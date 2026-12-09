@@ -188,5 +188,33 @@
   "mode": "metricool",
   "note": "Ja Morant (maillot Portland n°1 « MORANT ») : drive, sourire, ralenti « regardez combien de temps il reste en l'air ». Cadre guidé par la version verticale (vsrc), panier visible. Légende du 09/12 9h30 : « face à son ancienne équipe », 26 pts (AP) (nouvel ID 460475514).",
   "emotion": "admiration + revanche (face à son ancienne équipe)"
+ },
+ {
+  "n": 8,
+  "date": "2026-12-09",
+  "heure": "18:45",
+  "match": "Dallas Mavericks vs. San Antonio Spurs (NBA Cup, quart de finale, 122-129)",
+  "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/aa044d19-8caa-428a-a601-c1ec6c91a9d2.mp4",
+  "segments": [
+   [
+    497.0,
+    504.4
+   ],
+   [
+    509.0,
+    515.2
+   ],
+   [
+    518.5,
+    522.5
+   ]
+  ],
+  "titre": "Dylan Harper : 3 min de la fin… 🥶",
+  "fichier": "videos/nba/nba-08-harper-clutch-dallas.mp4",
+  "buffer_id": null,
+  "tiktok": null,
+  "mode": "buffer",
+  "note": "Soirée spéciale du 09/12 (demande de Hugo). 4e quart-temps, 3:16, 114-110 : tir de très loin (graphique TV « 28 feet ») puis gros plan de Harper (n°2), 117-110 ; interception et panier en contre-attaque (2:56), puis ralenti de Harper (n°2) balle en main. Commentateur : « Harper, en tir contesté, très loin. Oh yaï yaï yaï » puis « Ballon intercepté, Dylan Harper ». Harper 31 pts, Spurs 129-122 (feuille de match officielle). 1er clip avec la qualité v2 (titre dès la 1re image, bas assombri, Lanczos, CRF 18).",
+  "emotion": "adrénaline + revanche (le n°2 de la draft bat le n°1)"
  }
 ]

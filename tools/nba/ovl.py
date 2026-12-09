@@ -5,7 +5,8 @@ ovl.json : {"badge": str, "title1": str, "title2": str, "labels": [str, ...]}
            **mot** = en jaune. Écrit sub0.png… + subs.json (lu par build.py). Sous-titres pour ceux qui regardent sans le son.
            "cta" (facultatif, vide par défaut depuis le 08/12/2026 : Prime Video reste dans la légende)
 Écrit :
-  base.png   « Publicité » (toute la vidéo, obligatoire) + léger dégradé en bas (lisibilité de la légende TikTok)
+  base.png   « Publicité » (toute la vidéo, obligatoire) + dégradé sombre en bas (09/12/2026 : cache le bandeau du score
+             de la télé, coupé et agrandi par le plein écran, et rend la légende TikTok lisible)
   title.png  dégradé du haut + badge + titre 2 lignes (accroche : visible ~3 s au début, puis s'efface)
   lab0.png, lab1.png ...  une étiquette par segment (bas de l'écran, hors des icônes TikTok à droite)
 """
@@ -23,8 +24,8 @@ CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 body{font-family:'Montserrat','Noto Color Emoji',sans-serif;color:#fff}
-.gb{position:absolute;left:0;right:0;bottom:0;height:560px;
- background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.68) 100%)}
+.gb{position:absolute;left:0;right:0;bottom:0;height:660px;
+ background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.5) 30%,rgba(0,0,0,.82) 58%,rgba(0,0,0,.9) 100%)}
 .gt{position:absolute;left:0;right:0;top:0;height:760px;
  background:linear-gradient(to bottom,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 100%)}
 .pub{position:absolute;left:44px;top:204px;font:700 22px 'Montserrat','Noto Color Emoji';

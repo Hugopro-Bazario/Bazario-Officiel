@@ -358,7 +358,7 @@ def render(src, a, b, xs, out, punch=True, crf=14):
         x0, y0, w, h = crop_rect(xs[min(i, n - 1)], zoom_at(i, n, punch))
         s = OW / w
         M = np.array([[s, 0, -x0 * s], [0, s, -y0 * s]], np.float32)
-        enc.stdin.write(cv2.warpAffine(fr, M, (OW, OH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).tobytes())
+        enc.stdin.write(cv2.warpAffine(fr, M, (OW, OH), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE).tobytes())
         i += 1
     enc.stdin.close(); enc.wait()
     if enc.returncode:

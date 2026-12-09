@@ -31,7 +31,7 @@ os.makedirs(work, exist_ok=True)
 vsegs = []
 for i, (a, b) in enumerate(segs):
     keys = spec.get("keys", {}).get(str(i))
-    sig = hashlib.md5(json.dumps([os.path.abspath(src), a, b, keys, FX, VSRC, 5]).encode()).hexdigest()[:12]
+    sig = hashlib.md5(json.dumps([os.path.abspath(src), a, b, keys, FX, VSRC, 6]).encode()).hexdigest()[:12]
     vp, tp = f"{work}/v{i}_{sig}.mp4", f"{work}/v{i}_{sig}.json"
     if not (os.path.exists(vp) and os.path.exists(tp)):
         log = {}
@@ -81,8 +81,8 @@ if FX and cuts:  # petit flash blanc à chaque coupe
 else:
     f.append("[x00]null[x0]")
 f.append(f"[x0][{base_i}:v]overlay=0:0[x1]")
-f.append(f"[{base_i + 1}:v]format=rgba,fade=t=in:st=0:d=0.15:alpha=1,"
-         f"fade=t=out:st={TITLE_S:.2f}:d=0.35:alpha=1[tt]")
+# titre d'accroche visible dès la 1re image (09/12/2026 : avant, fondu d'entrée = 1re image sans texte)
+f.append(f"[{base_i + 1}:v]format=rgba,fade=t=out:st={TITLE_S:.2f}:d=0.35:alpha=1[tt]")
 f.append(f"[x1][tt]overlay=0:0:enable='lte(t,{TITLE_S + 0.4:.2f})'[x2]")
 t0, cur = 0.0, "x2"
 for i, d in enumerate(durs):
@@ -110,7 +110,7 @@ f.append(f"[{cur}]format=yuv420p[vout]")
 f.append("[ac]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
 tmp = out[:-4] + ".part.mp4"
 args += ["-filter_complex", ";".join(f), "-map", "[vout]", "-map", "[aout]",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-profile:v", "high",
+         "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-profile:v", "high",   # 09/12 : plus de détails pour TikTok
          "-pix_fmt", "yuv420p", "-r", "30", "-g", "60", "-movflags", "+faststart",
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.3f}", tmp]
 subprocess.run(args, check=True)
