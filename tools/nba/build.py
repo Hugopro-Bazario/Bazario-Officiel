@@ -9,7 +9,10 @@ spec : {"src": chemin, "segs": [[a, b], ...], "ovl": dossier (base.png, title.pn
                                           du segment, x de 0 = bord gauche à 1 = bord droit de l'image TV),
         "title_s": 3.2 (durée du titre d'accroche avant qu'il s'efface),
         "vsrc": chemin de la version VERTICALE 608x1080 du même match fournie par la campagne (fortement conseillé :
-                son cadrage de monteur guide le suivi ; le ballon et l'anticipation restent prioritaires)}
+                son cadrage de monteur guide le suivi ; le ballon et l'anticipation restent prioritaires),
+        "voff": [o0, o1, ...] (facultatif, 1 par segment : décalage en s de la version verticale, temps vertical =
+                temps TV + o ; utile quand les 2 versions n'ont pas la même durée, ex. 606 s contre 599 s :
+                le monteur a coupé autrement. Le mesurer sur le son, voir README « Version verticale décalée »)}
 Le recadrage qui suit l'action est dans reframe.py (ballon, joueurs, gros plans, mouvement).
 """
 import hashlib, json, os, subprocess, sys
@@ -23,6 +26,7 @@ times = [float(t) for t in sys.argv[3].split(",")] if len(sys.argv) > 3 else Non
 segs, src, ovl = spec["segs"], spec["src"], spec["ovl"]
 FX = spec.get("fx", True)
 VSRC = spec.get("vsrc")
+VOFF = [float(o) for o in spec.get("voff", [])] + [0.0] * len(segs)
 TITLE_S = float(spec.get("title_s", 3.2))
 work = spec.get("work") or os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "work")
 os.makedirs(work, exist_ok=True)
@@ -31,11 +35,12 @@ os.makedirs(work, exist_ok=True)
 vsegs = []
 for i, (a, b) in enumerate(segs):
     keys = spec.get("keys", {}).get(str(i))
-    sig = hashlib.md5(json.dumps([os.path.abspath(src), a, b, keys, FX, VSRC, 6]).encode()).hexdigest()[:12]
+    sig_parts = [os.path.abspath(src), a, b, keys, FX, VSRC, 6] + ([VOFF[i]] if VOFF[i] else [])
+    sig = hashlib.md5(json.dumps(sig_parts).encode()).hexdigest()[:12]
     vp, tp = f"{work}/v{i}_{sig}.mp4", f"{work}/v{i}_{sig}.json"
     if not (os.path.exists(vp) and os.path.exists(tp)):
         log = {}
-        xs, cuts = rf.analyze(src, a, b, keys=keys, log=log, vsrc=VSRC)
+        xs, cuts = rf.analyze(src, a, b, keys=keys, log=log, vsrc=VSRC, voff=VOFF[i])
         rf.sheet(src, a, b, xs, cuts, f"{work}/sheet{i}.jpg", log=log)
         tmp = vp[:-4] + ".part.mp4"
         nfr = rf.render(src, a, b, xs, tmp, punch=FX)

@@ -216,5 +216,33 @@
   "mode": "buffer",
   "note": "Soirée spéciale du 09/12 (demande de Hugo). 4e quart-temps, 3:16, 114-110 : tir de très loin (graphique TV « 28 feet ») puis gros plan de Harper (n°2), 117-110 ; interception et panier en contre-attaque (2:56), puis ralenti de Harper (n°2) balle en main. Commentateur : « Harper, en tir contesté, très loin. Oh yaï yaï yaï » puis « Ballon intercepté, Dylan Harper ». Harper 31 pts, Spurs 129-122 (feuille de match officielle). 1er clip avec la qualité v2 (titre dès la 1re image, bas assombri, Lanczos, CRF 18).",
   "emotion": "adrénaline + revanche (le n°2 de la draft bat le n°1)"
+ },
+ {
+  "n": 9,
+  "date": "2026-12-09",
+  "heure": "19:45",
+  "match": "New York Knicks vs. Miami Heat (NBA Cup, phase de groupes, Est groupe B, 105-108)",
+  "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/f7f4690d-7857-4ef6-a028-014f2c2a8219.mp4",
+  "segments": [
+   [
+    187.4,
+    193.2
+   ],
+   [
+    339.4,
+    343.3
+   ],
+   [
+    597.9,
+    600.2
+   ]
+  ],
+  "titre": "Giannis avec le Heat : 23 rebonds 🤯",
+  "fichier": "videos/nba/nba-09-giannis-heat-knicks.mp4",
+  "buffer_id": null,
+  "tiktok": null,
+  "mode": "buffer",
+  "note": "Soirée spéciale du 09/12 (choix de Hugo) : remplace le quiz de 19h45 (même nombre de vidéos, limite TikTok). Giannis porte le n°7 au Heat (échange des Bucks, juillet 2026, vérifié sur le web). Dunk (2e QT, 2:46, 54-34 puis 56-34, passe de Klay Thompson) avec « ANTETOKOUNMPO » lisible sur le maillot, puis gros plan du n°7 ; panier en force (3e QT, 4:51, 73-65 puis 75-65), commentateur : « Andrew Wiggins qui peut trouver le bulldozer » ; fin du match (FINAL 108-105 à l'écran) et gros plan du n°7 ballon en main. Feuille de match officielle : Giannis 22 pts, 23 rebonds ; Heat 108-105 au Madison Square Garden (NBA Cup, nuit du 27 au 28/11, heure de Paris). Version verticale décalée (599 s contre 606 s) : voff [1.3, 0.63, -7.23] mesurés sur le son ; title_s 2,2 s pour voir le dunk. Rejetés : « Plus la faute » (2e QT, joueur pas lisible) et le panier à 95-94 (Bam Adebayo, n°13, pas Giannis malgré la transcription).",
+  "emotion": "choc + rivalité (Giannis sous le maillot du Heat, victoire au Madison Square Garden)"
  }
 ]

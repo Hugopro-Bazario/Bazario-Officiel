@@ -292,7 +292,7 @@ def plan(n, cuts, mot, terms, keys, pro=None):
 
 
 _MODEL = None
-def analyze(src, a, b, keys=None, log=None, vsrc=None):
+def analyze(src, a, b, keys=None, log=None, vsrc=None, voff=0.0):
     global _MODEL
     if _MODEL is None:
         _MODEL = Yolox()
@@ -312,7 +312,7 @@ def analyze(src, a, b, keys=None, log=None, vsrc=None):
         prev = sx if sx is not None else prev
         terms[i] = W_BALL * ball + W_SUBJ * subj + W_PLAY * play
         info[i] = (hb, hs, bx)
-    pro = pro_path(vsrc, a, b - a, g) if vsrc else None
+    pro = pro_path(vsrc, a + voff, b - a, g) if vsrc else None  # voff : version verticale décalée (build.py)
     xs = plan(n, cuts, mot, terms, keys, pro)
     # contrôle : ballon bien visible détecté HORS du cadre gardé ?
     out_of_frame = []
