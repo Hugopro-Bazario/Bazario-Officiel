@@ -1,13 +1,15 @@
 """Calques PNG transparents 1080x1920 pour un clip NBA vertical PLEIN ÉCRAN.
 Usage : python3 ovl.py ovl.json dossier
 ovl.json : {"badge": str, "title1": str, "title2": str, "labels": [str, ...]}
+           "subs" (facultatif) : [[début s, fin s, "mots exacts du commentateur"], ...] en temps du clip final ;
+           **mot** = en jaune. Écrit sub0.png… + subs.json (lu par build.py). Sous-titres pour ceux qui regardent sans le son.
            "cta" (facultatif, vide par défaut depuis le 08/12/2026 : Prime Video reste dans la légende)
 Écrit :
   base.png   « Publicité » (toute la vidéo, obligatoire) + léger dégradé en bas (lisibilité de la légende TikTok)
   title.png  dégradé du haut + badge + titre 2 lignes (accroche : visible ~3 s au début, puis s'efface)
   lab0.png, lab1.png ...  une étiquette par segment (bas de l'écran, hors des icônes TikTok à droite)
 """
-import json, os, sys, html
+import json, os, re, sys, html
 if os.path.isdir("/opt/pw-browsers"):
     os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", "/opt/pw-browsers")
 from playwright.sync_api import sync_playwright
@@ -37,6 +39,9 @@ body{font-family:'Montserrat','Noto Color Emoji',sans-serif;color:#fff}
 .lab{position:absolute;left:44px;top:1262px;max-width:820px;font:800 40px 'Montserrat','Noto Color Emoji';
  background:rgba(0,0,0,.74);border-left:10px solid #FFD60A;border-radius:10px;padding:12px 22px 12px 20px;
  box-shadow:0 6px 22px rgba(0,0,0,.45)}
+.sub{position:absolute;left:56px;right:56px;bottom:700px;text-align:center;font:900 54px 'Montserrat','Noto Color Emoji';
+ line-height:1.14;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:0 6px 20px rgba(0,0,0,.85)}
+.sub .y{color:#FFD60A}
 .cta{position:absolute;left:44px;top:1362px;max-width:820px;font:700 34px 'Montserrat','Noto Color Emoji';
  color:rgba(255,255,255,.95);text-shadow:0 3px 10px rgba(0,0,0,.9)}
 """
@@ -61,5 +66,11 @@ with sync_playwright() as p:
     shot(title, "title.png")
     for i, l in enumerate(spec["labels"]):
         shot(f"<div class='lab'>{E(l)}</div>", f"lab{i}.png")
+    subs = []
+    for k, (t0, t1, txt) in enumerate(spec.get("subs", [])):
+        h = re.sub(r"\*\*(.+?)\*\*", r"<span class='y'>\1</span>", E(txt))
+        shot(f"<div class='sub'>🎙️ « {h} »</div>", f"sub{k}.png")
+        subs.append([float(t0), float(t1)])
+    json.dump(subs, open(f"{out}/subs.json", "w"))
     b.close()
 print("ok", out)

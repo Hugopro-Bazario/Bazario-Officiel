@@ -60,6 +60,9 @@ base_i = 2 * n
 args += ["-i", f"{ovl}/base.png", "-loop", "1", "-t", f"{total:.3f}", "-i", f"{ovl}/title.png"]
 for i in range(n):
     args += ["-i", f"{ovl}/lab{i}.png"]
+SUBS = json.load(open(f"{ovl}/subs.json")) if os.path.exists(f"{ovl}/subs.json") else []
+for k in range(len(SUBS)):
+    args += ["-i", f"{ovl}/sub{k}.png"]
 
 f = []
 for i, d in enumerate(durs):
@@ -88,6 +91,10 @@ for i, d in enumerate(durs):
     xe = f"-W*pow(1-min(1\\,(t-{t0:.3f})/0.25)\\,3)" if FX else "0"  # l'étiquette glisse depuis la gauche
     f.append(f"[{cur}][{base_i + 2 + i}:v]overlay=x='{xe}':y=0:enable='between(t,{t0:.3f},{t1:.3f})'[{nxt}]")
     cur, t0 = nxt, t1
+for k, (s0, s1) in enumerate(SUBS):   # mots du commentateur (sous-titres), au-dessus de l'étiquette
+    nxt = f"s{k}"
+    f.append(f"[{cur}][{base_i + 2 + n + k}:v]overlay=0:0:enable='between(t,{s0:.3f},{s1:.3f})'[{nxt}]")
+    cur = nxt
 
 if times:
     sel = "+".join(f"eq(n\\,{round(t * rf.FPS)})" for t in times)
