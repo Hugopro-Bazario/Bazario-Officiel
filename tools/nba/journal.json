@@ -104,5 +104,86 @@
   "tiktok": null,
   "mode": "metricool",
   "note": "v5 du 08/12/2026 (17h45) : PLEIN ÉCRAN, cadre qui suit l'action (reframe.py), titre d'accroche 3 s puis étiquettes, « Publicité » en petit ; publié à 22h30."
+ },
+ {
+  "n": 5,
+  "date": "2026-12-09",
+  "heure": "10:30",
+  "match": "Detroit Pistons vs. Boston Celtics (NBA Cup, quart de finale, 103-117)",
+  "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/cbd0e215-d617-466c-bd4a-8cd720ffb010.mp4",
+  "segments": [
+   [
+    528.0,
+    537.5
+   ],
+   [
+    587.4,
+    590.7
+   ]
+  ],
+  "titre": "Jayson Tatum : shoot énorme 🤯",
+  "fichier": "videos/nba/nba-05-tatum-shoot-celtics-v2.mp4",
+  "metricool_id": 460432616,
+  "tiktok": null,
+  "mode": "metricool",
+  "note": "Tâche du matin (09/12) : v1 programmée à 8h27 (post 460422420) ; une autre session l'a refaite en v2 (panier marqué visible, demande de Hugo) et a remplacé la vidéo du post Metricool (nouvel ID 460432616)."
+ },
+ {
+  "n": 6,
+  "date": "2026-12-09",
+  "heure": "16:00",
+  "match": "Dallas Mavericks vs. San Antonio Spurs (NBA Cup, quart de finale, 122-129)",
+  "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/aa044d19-8caa-428a-a601-c1ec6c91a9d2.mp4",
+  "segments": [
+   [
+    121.8,
+    132.4
+   ],
+   [
+    177.3,
+    180.9
+   ],
+   [
+    381.9,
+    385.6
+   ],
+   [
+    391.2,
+    393.6
+   ]
+  ],
+  "titre": "Wemby 🆚 Flagg : le duel 🔥",
+  "fichier": "videos/nba/nba-06-wemby-flagg-duel.mp4",
+  "metricool_id": 460440487,
+  "tiktok": null,
+  "mode": "metricool",
+  "note": "Autre action du même match que le clip 1 (segments différents) : buzzer-beater et dunk de Cooper Flagg, dunk de Wemby, 31 pts. Cadre guidé par la version verticale (vsrc), panier visible au moment où il est marqué."
+ },
+ {
+  "n": 7,
+  "date": "2026-12-09",
+  "heure": "22:30",
+  "match": "Portland Trail Blazers vs. Memphis Grizzlies (NBA Cup, quart de finale, 88-102)",
+  "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/8d99b5cb-7790-48a7-9bf0-0cb64eb7f41d.mp4",
+  "segments": [
+   [
+    68.9,
+    73.4
+   ],
+   [
+    78.8,
+    81.25
+   ],
+   [
+    81.5,
+    86.8
+   ]
+  ],
+  "titre": "Ja Morant : il reste en l'air 😳",
+  "fichier": "videos/nba/nba-07-ja-morant-en-l-air.mp4",
+  "metricool_id": 460444123,
+  "tiktok": null,
+  "mode": "metricool",
+  "note": "Ja Morant (maillot Portland n°1 « MORANT ») : drive, sourire, ralenti « regardez combien de temps il reste en l'air ». Cadre guidé par la version verticale (vsrc), panier visible."
  }
 ]
