@@ -42,6 +42,10 @@ out = pathlib.Path(sys.argv[2])
 FMT = sys.argv[3] if len(sys.argv) > 3 else "nuit"
 assert FMT in ("nuit", "joueur", "francais", "cesoir"), "format inconnu"
 data.setdefault("signature", "@cosmozoom.tv")
+if FMT == "nuit":
+    # réglages propres à la vidéo de 8h30 (ex. "tonight" = la finale de vendredi quand il n'y a pas de match ce soir,
+    # "durations" = durées des scènes) : les formats courts gardent les clés normales.
+    data.update(data.get("nuit") or {})
 
 for g in data["games"]:
     for side in ("away", "home"):
@@ -69,14 +73,23 @@ def add(name, d, typ, idx=-1):
 if FMT == "nuit":
     # Durées des scènes : plus d'une minute au total, toujours.
     # le joueur de la nuit en grand juste après l'accroche (si son match est dans la liste)
+    FIX = dict(FIXED, fact=4.0, game=0.0)
+    FIX.update(data.get("durations") or {})          # facultatif (clé "nuit") : {"game": 7, "top": 6, "fact": 4, ...}
     top1 = (data.get("top") or [{}])[0].get("name")
     star_i = next((i for i, g in enumerate(data["games"]) if g.get("star", {}).get("name") == top1), None)
+    data["star_gi"] = star_i if star_i is not None else -1
+    n = len(data["games"])
+    # petite nuit (3 matchs ou moins) : chaque star a aussi sa scène en grand, juste après son match (rythme)
+    extra = [i for i, g in enumerate(data["games"]) if n <= 3 and i != star_i and g.get("star")]
+    # "facts" (facultatif) : [{"label": "🤯 LE CHIFFRE FOU", "big": "20 > 19", "small": "...", "small2": "...",
+    #   "after": "star" | n° du match (0, 1...) | "top" | "french"}] ; sans "after" : avant le top
+    facts = data.get("facts") or []
     parts = ["intro"] + (["star"] if star_i is not None else []) + (["top"] if data.get("top") else []) \
         + (["french"] if data.get("french") else []) + (["tonight"] if tn.get("games") else []) + ["outro"]
-    dur = {k: FIXED[k] for k in parts}
-    n = len(data["games"])
-    g_dur = max(5.5, min(10.0, round(((TARGET - sum(dur.values())) / max(n, 1)) * 2) / 2))
-    total = sum(dur.values()) + n * g_dur
+    dur = {k: FIX[k] for k in parts}
+    fixed = sum(dur.values()) + FIX["star"] * len(extra) + FIX["fact"] * len(facts)
+    g_dur = FIX["game"] or max(5.5, min(10.0, round(((TARGET - fixed) / max(n, 1)) * 2) / 2))
+    total = fixed + n * g_dur
     for k in ("top", "french", "tonight", "outro", "intro"):
         if total >= MIN_TOTAL:
             break
@@ -84,14 +97,27 @@ if FMT == "nuit":
             add_s = min(3.0, MIN_TOTAL - total + 0.5)
             dur[k] += add_s
             total += add_s
+    done = set()
+    def add_facts(where):
+        for fi, f in enumerate(facts):
+            if fi not in done and (where is None or f.get("after", "fin") == where):
+                done.add(fi)
+                add(f"s{len(timeline):02d}_fact", FIX["fact"], "fact", fi)
     add("s00_intro", dur["intro"], "intro")
     if star_i is not None:
         add("s01_star", dur["star"], "star", star_i)
+        add_facts("star")
     for i in range(n):
         add(f"s{len(timeline):02d}_match", g_dur, "game", i)
+        add_facts(i)
+        if i in extra:
+            add(f"s{len(timeline):02d}_star", FIX["star"], "star", i)
+    add_facts("fin")
     for k in ("top", "french", "tonight"):
         if k in dur:
             add(f"s{len(timeline):02d}_{k}", dur[k], k)
+            add_facts(k)
+    add_facts(None)   # un fait mal placé passe quand même, avant la fin
     add(f"s{len(timeline):02d}_outro", dur["outro"], "outro")
     assert timeline[-1][2] > 60.0, "la vidéo doit durer plus d'une minute"
 else:

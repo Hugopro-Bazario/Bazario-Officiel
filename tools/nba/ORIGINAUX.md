@@ -30,6 +30,10 @@ Joueurs français à chercher (noms sans accents dans les données) : Wembanyama
 - `hook` : la stat la plus folle (ex. `"big": "54 PTS"`, `"small": "Scottie Barnes a mis le feu 🤯"`). La petite phrase porte **une émotion** (voir STRATEGIE.md, section « Émotions ») : fierté, admiration, suspense, débat.
 - `games` : au plus 8, dans l'ordre du plus spectaculaire au moins spectaculaire. `note` : écart de 3 points ou moins → « Victoire d'1 point 😱 » (ou « de N points ») ; écart de 25 ou plus → « Les X gagnent de N points ». `tag` : « NBA Cup » si c'est un match de la NBA Cup.
 - `outro` : « On se retrouve demain à 8h30 ☕🏀 » (le rituel du matin).
+- Petite nuit (3 matchs ou moins, depuis le 09/12/2026) : chaque star a aussi sa scène en grand après son match (`"emotion"` dans sa `star` = sa phrase en jaune), et des faits forts en grand, ~4 s chacun :
+  `"facts": [{"label": "🤯 LE CHIFFRE FOU", "big": "20 > 19", "count": false, "small": "…", "small2": "…", "after": "star" | n° du match | "french"}]`.
+- Du nouveau pendant les scènes longues : `note2` dans un match (remplace `note` à 4,4 s), `top_note`, `french_note` (petites phrases qui arrivent après 2-3 s).
+- Clé `"nuit"` : réglages pour la vidéo de 8h30 seulement (ex. `"tonight"` = la finale de vendredi, avec `"label": "🏆 LA FINALE"` et `"notes"` ; `"durations"`). Le `"tonight"` normal reste les vrais matchs de ce soir (liste vide s'il n'y en a pas) : les formats courts s'en servent.
 
 ## Fabrication (dossier `tools/`, polices dans `tools/node_modules`)
 ```bash

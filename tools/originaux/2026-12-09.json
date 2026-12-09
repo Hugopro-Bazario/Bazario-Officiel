@@ -1,0 +1,143 @@
+{
+ "date_label": "Nuit du 8 au 9 déc.",
+ "hook": {
+  "big": "35 PTS",
+  "small": "Wemby envoie les Spurs en finale 🇫🇷🔥"
+ },
+ "emotion": "La fierté française 🇫🇷",
+ "games": [
+  {
+   "away": {
+    "abbr": "SAS",
+    "score": 109
+   },
+   "home": {
+    "abbr": "MEM",
+    "score": 91
+   },
+   "tag": "NBA Cup · demi-finale",
+   "star": {
+    "name": "Victor Wembanyama",
+    "line": "35 pts · 14 rbds · 3 contres",
+    "extra": "11 tirs réussis sur 24"
+   },
+   "note": "Les Spurs filent en finale 🏆",
+   "note2": "Castle 20 pts · Vassell 16 pts"
+  },
+  {
+   "away": {
+    "abbr": "BOS",
+    "score": 111
+   },
+   "home": {
+    "abbr": "ATL",
+    "score": 97
+   },
+   "tag": "NBA Cup · demi-finale",
+   "star": {
+    "name": "Jayson Tatum",
+    "line": "33 pts · 10 rbds · 7 paniers à 3 pts",
+    "extra": "7 sur 11 de loin",
+    "emotion": "1re équipe wild card en finale ☘️"
+   },
+   "note": "1re finale de NBA Cup pour Boston ☘️",
+   "note2": "Tatum de très loin à la mi-temps 😳"
+  }
+ ],
+ "top": [
+  {
+   "name": "Victor Wembanyama",
+   "abbr": "SAS",
+   "pts": 35
+  },
+  {
+   "name": "Jayson Tatum",
+   "abbr": "BOS",
+   "pts": 33
+  }
+ ],
+ "top_note": "Et ils se retrouvent en finale 🔥",
+ "french": [
+  {
+   "name": "Victor Wembanyama",
+   "abbr": "SAS",
+   "line": "35 pts · 14 rbds"
+  }
+ ],
+ "tonight": {
+  "games": [],
+  "info": "Aucun match NBA dans la nuit du 9 au 10 déc. (calendrier CBS Sports : rien le mercredi 9). Prochain rendez-vous : finale de la NBA Cup Spurs-Celtics, vendredi 11 déc. à 20h00 ET = samedi 12 déc. à 2h00 (Paris), Hinkle Fieldhouse, Indianapolis."
+ },
+ "facts": [
+  {
+   "label": "🤯 LE CHIFFRE FOU",
+   "big": "20 > 19",
+   "count": false,
+   "small": "Wemby au 1er quart-temps…",
+   "small2": "…plus que tous les Grizzlies !",
+   "after": "star"
+  },
+  {
+   "label": "😱 LE SUSPENSE",
+   "big": "38 PTS",
+   "small": "Le 3e quart-temps fou des Hawks…",
+   "small2": "…mais Boston tient bon 😤",
+   "after": 1
+  },
+  {
+   "label": "🏆 ENCORE EN FINALE",
+   "big": "2E FINALE",
+   "count": false,
+   "small": "de suite pour les Spurs",
+   "small2": "Battus par les Knicks l'an dernier 😤",
+   "after": "french"
+  }
+ ],
+ "outro": "On se retrouve demain à 8h30 ☕🏀",
+ "nuit": {
+  "tonight": {
+   "label": "🏆 LA FINALE",
+   "title": "NBA Cup · nuit de vendredi à samedi",
+   "games": [
+    {
+     "time": "2h00",
+     "away": "SAS",
+     "home": "BOS",
+     "fav": "à Indianapolis"
+    }
+   ],
+   "notes": [
+    "Team Wemby ou team Tatum ? 👇",
+    "Enregistre pour ne rien rater ⏰"
+   ]
+  },
+  "durations": {
+   "intro": 4.0,
+   "star": 5.5,
+   "fact": 4.0,
+   "game": 7.0,
+   "top": 6.0,
+   "french": 4.5,
+   "tonight": 8.0,
+   "outro": 3.0
+  }
+ },
+ "shorts": {
+  "joueur": {
+   "emotion": "20 pts au 1er quart, Memphis 19 🤯"
+  }
+ },
+ "sources": [
+  "https://nerdsports.com/2026/12/08/spurs-grizzlies-wembanyama-nba-cup-recap/",
+  "https://www.dazn.com/en-US/news/basketball/spurs-grizzlies-nba-cup-semifinal-ty-jerome-victor-wembanyama/1l5qs1mf60df91mnmdsyqb5dng",
+  "https://bleacherreport.com/articles/25543225-wemby-spurs-eliminate-grizzlies-nba-cup-box-score-stats-highlights-fox-top-players",
+  "https://bleacherreport.com/articles/25543202-celtics-eliminate-hawks-nba-cup-box-score-stats-highlights-tatum-george-top-players",
+  "https://www.espn.com/nba/game?gameId=401937079",
+  "https://www.wcvb.com/article/celtics-beat-hawks-dec-8-2026/74645519",
+  "https://www.wjcl.com/article/atlanta-hawks-nba-cup-loss-celtics-semifinals/74646489",
+  "https://sports.yahoo.com/nba/articles/nba-announces-historic-celtics-feat-054730081.html",
+  "https://www.espn.com.sg/nba/story/_/id/49577473/2026-nba-season-tournament-cup-semifinal-highlights-updates",
+  "https://www.cbssports.com/nba/schedule"
+ ],
+ "french_note": "Notre Wemby en finale vendredi 🇫🇷🔥"
+}

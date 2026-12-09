@@ -59,6 +59,7 @@ TL.forEach((s, i) => {
   if (s[3] === 'intro') IMPACTS.push([s[1] + 0.7, 13]);
   if (s[3] === 'game') IMPACTS.push([s[1] + 1.45, 8]);
   if (s[3] === 'star') IMPACTS.push([s[1] + 1.05, 8]);
+  if (s[3] === 'fact') IMPACTS.push([s[1] + 0.7, 11]);
 });
 function shake(t) {
   let x = 0, y = 0;
@@ -230,9 +231,10 @@ function drawGame(lt, d, i, t) {
     if (g.star.extra) txt(g.star.extra, 104, 1175 + y0, font(500, 38, 'S'), GREY, 'left', 800, kk);
   }
   if (g.note && lt > 2.3) {
-    const k2 = back((lt - 2.3) / .35);
+    const sw = g.note2 && lt > 4.4, k2 = back((lt - (sw ? 4.4 : 2.3)) / .35);
     ctx.save(); ctx.translate(W / 2, 1310); ctx.scale(clamp(k2, 0, 1.2), clamp(k2, 0, 1.2));
-    rr(-440, -50, 880, 100, 26, 'rgba(255,255,255,0.10)', 1); txt(g.note, 0, 15, font(700, 44, 'S'), WHITE, 'center', 820);
+    rr(-440, -50, 880, 100, 26, sw ? 'rgba(255,214,10,0.16)' : 'rgba(255,255,255,0.10)', 1);
+    txt(sw ? g.note2 : g.note, 0, 15, font(700, 44, 'S'), WHITE, 'center', 820);
     ctx.restore();
   }
   ctx.restore();
@@ -268,10 +270,11 @@ function drawStar(lt, d, t, gi = 0) {
     ctx.restore();
   });
   if (s.extra) txt(s.extra, W / 2, 1010, font(600, 48, 'S'), WHITE, 'center', 940, eo((lt - 1.3) / .4));
-  if (D.emotion) {
+  const emo = s.emotion != null ? s.emotion : ((D.star_gi == null || D.star_gi === gi) ? D.emotion : '');
+  if (emo) {
     const k = back((lt - 1.8) / .4);
     ctx.save(); ctx.translate(W / 2, 1120); ctx.scale(clamp(k, 0, 1.2), clamp(k, 0, 1.2));
-    txt(D.emotion, 0, 0, font(700, 54, 'S'), YEL, 'center', 960, 1, 18, 'rgba(255,214,10,0.6)');
+    txt(emo, 0, 0, font(700, 54, 'S'), YEL, 'center', 960, 1, 18, 'rgba(255,214,10,0.6)');
     ctx.restore();
   }
   ctx.restore();
@@ -296,6 +299,12 @@ function drawTop(lt, d, t) {
     if (pr > 0 && pr < 1) rr(60 + Math.max(bw, 1) - 40, y + 130, 40, 70, 20, 'rgba(255,255,255,0.35)', k);
     txt(`${Math.round(p.pts * pr)} pts`, 80 + Math.max(bw, 1), y + 186, font(400, 64, 'A'), YEL, 'left', 0, k, j === 0 ? 20 : 0);
   });
+  if (D.top_note && lt > 2.6) {
+    const k3 = back((lt - 2.6) / .35), y3 = 520 + D.top.length * 250 + 90;
+    ctx.save(); ctx.translate(W / 2, y3); ctx.scale(clamp(k3, 0, 1.2), clamp(k3, 0, 1.2));
+    rr(-440, -55, 880, 110, 26, 'rgba(255,214,10,0.14)', 1); txt(D.top_note, 0, 17, font(700, 46, 'S'), WHITE, 'center', 820);
+    ctx.restore();
+  }
   ctx.restore();
 }
 
@@ -308,17 +317,24 @@ function drawFrench(lt, d, t) {
     rr(60 + off, y, 880, 160, 28, j === 0 ? 'rgba(255,214,10,0.12)' : 'rgba(255,255,255,0.07)', k);
     if (j === 0) rrStroke(60 + off, y, 880, 160, 28, YEL, 3, k * (0.4 + 0.5 * pulse(t)), 20);
     rr(60 + off, y, 14, 160, 7, '#0055A4', k); rr(74 + off, y, 14, 160, 0, '#FFFFFF', k); rr(88 + off, y, 14, 160, 7, '#EF4135', k);
-    txt(p.name, 126 + off, y + 72, font(400, 62, 'A'), WHITE, 'left', 480, k);
+    ctx.font = font(700, 46, 'S'); const lw = Math.min(360, ctx.measureText(p.line).width);   // le nom ne touche jamais les stats
+    txt(p.name, 126 + off, y + 72, font(400, 62, 'A'), WHITE, 'left', Math.min(480, 900 - lw - 40 - 126), k);
     txt(p.team, 128 + off, y + 126, font(600, 34, 'S'), GREY, 'left', 0, k);
     txt(p.line, 900 + off, y + 100, font(700, 46, 'S'), YEL, 'right', 360, k, j === 0 ? 16 : 0, 'rgba(255,214,10,0.6)');
   });
+  if (D.french_note && lt > 1.6) {   // petite phrase de fierté sous la liste (facultative)
+    const k3 = back((lt - 1.6) / .35), y3 = 500 + D.french.length * 190 + 90;
+    ctx.save(); ctx.translate(W / 2, y3); ctx.scale(clamp(k3, 0, 1.2), clamp(k3, 0, 1.2));
+    rr(-440, -55, 880, 110, 26, 'rgba(255,214,10,0.14)', 1); txt(D.french_note, 0, 17, font(700, 46, 'S'), WHITE, 'center', 820);
+    ctx.restore();
+  }
   ctx.restore();
 }
 
 function drawTonight(lt, d, t) {
   const T = D.tonight, a = sceneAlpha(lt, d);
   ctx.save(); ctx.globalAlpha = a;
-  slam('⏰ CE SOIR', W / 2, 420, font(400, 120, 'A'), WHITE, lt, 0, 960, 0);
+  slam(T.label || '⏰ CE SOIR', W / 2, 420, font(400, 120, 'A'), WHITE, lt, 0, 960, 0);
   if (T.title) txt(T.title, W / 2, 500, font(700, 46, 'S'), YEL, 'center', 900, eo((lt - .25) / .4), 14, 'rgba(255,214,10,0.5)');
   T.games.forEach((g, j) => {
     const y = 560 + j * 230, k = eo((lt - .35 - j * .28) / .42), off = (1 - k) * 260 * (j % 2 ? 1 : -1);
@@ -331,6 +347,43 @@ function drawTonight(lt, d, t) {
     txt(g.home, 900 + off, y + 160, font(400, 66, 'A'), WHITE, 'right', 330, k);
     if (g.fav) txt(g.fav, 900 + off, y + 72, font(700, 38, 'S'), YEL, 'right', 480, k);
   });
+  (T.notes || []).forEach((s, j) => {
+    const tj = 2.2 + j * 2.4;
+    if (lt <= tj) return;
+    const k4 = back((lt - tj) / .35), y4 = 560 + T.games.length * 230 + 110 + j * 140;
+    ctx.save(); ctx.translate(W / 2, y4); ctx.scale(clamp(k4, 0, 1.2), clamp(k4, 0, 1.2));
+    rr(-440, -55, 880, 110, 26, j === 0 ? 'rgba(255,214,10,0.16)' : 'rgba(255,255,255,0.10)', 1);
+    if (j === 0) rrStroke(-440, -55, 880, 110, 26, YEL, 3, 0.4 + 0.5 * pulse(t), 18);
+    txt(s, 0, 17, font(700, 46, 'S'), WHITE, 'center', 820);
+    ctx.restore();
+  });
+  ctx.restore();
+}
+
+// un fait fort, en grand (clé "facts") : titre, gros chiffre qui compte puis claque, 2 lignes qui arrivent l'une après l'autre
+function drawFact(lt, d, t, i) {
+  const f = (D.facts || [])[i] || {}, a = sceneAlpha(lt, d);
+  ctx.save(); ctx.globalAlpha = a;
+  slam(f.label || '🤯 LE CHIFFRE FOU', W / 2, 440, font(400, 104, 'A'), WHITE, lt, 0, 960, 0);
+  const k = back((lt - .15) / .45), kk = clamp(k, 0, 1), y0 = (1 - kk) * 90;
+  if (lt > .15) {
+    rr(60, 560 + y0, W - 120, 640, 36, 'rgba(255,255,255,0.07)', kk);
+    rrStroke(60, 560 + y0, W - 120, 640, 36, YEL, 4, kk * (0.35 + 0.5 * pulse(t)), 26);
+    const big = String(f.big || ''), m = big.match(/^(\d+)(.*)$/);
+    let shown = big, sc = 1;
+    if (m && f.count !== false) { const p = clamp((lt - .25) / .45, 0, 1); shown = Math.round(parseInt(m[1], 10) * eo(p)) + m[2]; }
+    const q = lt - .7; if (q >= 0 && q < .3) sc = 1 + 0.22 * Math.exp(-q / .07);
+    ctx.save(); ctx.translate(W / 2, 850 + y0); ctx.scale(sc, sc);
+    txt(shown, 0, 0, font(400, 220, 'A'), YEL, 'center', 900, kk, 36, 'rgba(255,214,10,0.8)');
+    ctx.restore();
+    if (f.small) txt(f.small, W / 2, 990 + y0, font(600, 52, 'S'), WHITE, 'center', 900, eo((lt - .5) / .4));
+    if (f.small2) {
+      const k2 = back((lt - 1.6) / .4);
+      ctx.save(); ctx.translate(W / 2, 1100 + y0); ctx.scale(clamp(k2, 0, 1.15), clamp(k2, 0, 1.15));
+      txt(f.small2, 0, 0, font(700, 54, 'S'), YEL, 'center', 920, 1, 18, 'rgba(255,214,10,0.6)');
+      ctx.restore();
+    }
+  }
   ctx.restore();
 }
 
@@ -366,6 +419,7 @@ window.renderAt = function (t) {
   else if (type === 'top') drawTop(lt, d, t);
   else if (type === 'french') drawFrench(lt, d, t);
   else if (type === 'tonight') drawTonight(lt, d, t);
+  else if (type === 'fact') drawFact(lt, d, t, sc[4]);
   else if (type === 'outro') drawOutro(lt, d, t);
   ctx.restore();
   header(t);
