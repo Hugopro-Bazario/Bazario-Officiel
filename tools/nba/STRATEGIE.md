@@ -42,7 +42,7 @@ Mise à jour chaque lundi par le bilan (stats Metricool). Les sessions de fabric
 ## Contrôle qualité avant de publier (toutes les vidéos, obligatoire)
 Regarder au moins 5 images d'aperçu (début, milieu, fin) et tout vérifier. Un seul « non » → corriger, sinon ne pas publier.
 - **Accroche** : à 0,5 s, on comprend pourquoi rester (chiffre fou, nom du joueur, enjeu), en gros et lisible.
-- **Émotion** : une émotion claire et vraie (fierté, admiration, suspense, débat, humain) dans le titre et la 1re ligne de légende.
+- **Émotion** : à 1 s, on sent déjà l'émotion choisie (adrénaline, choc, suspense, fierté, admiration, débat, revanche, joie) ; le pic arrive avant la fin et la fin le montre (réaction). Une vidéo qui ne fait rien ressentir est refaite.
 - **Rythme** : du nouveau à l'écran au moins toutes les 3 s ; pas de long écran fixe ; fin courte.
 - **Lisible sur téléphone** : aucun texte coupé, qui déborde ou trop petit ; emojis bien affichés ; rien d'important sous les icônes TikTok (bord droit) ni tout en bas (légende TikTok).
 - **Image** : nette et plein écran ; clips : l'action (ballon, joueur) toujours dans le cadre, et **le panier visible au moment où il est marqué** (dunk, tir, contre) : planches `work/sheet<i>.jpg` et alertes « HORS CADRE » de build.py (demande de Hugo, 09/12/2026).
@@ -54,6 +54,7 @@ Regarder au moins 5 images d'aperçu (début, milieu, fin) et tout vérifier. Un
 ## Tester et garder ce qui marche
 - On compare **une seule chose à la fois** (l'accroche, OU le joueur, OU l'heure).
 - On juge d'abord : **abonnés gagnés** et **partages** par vidéo, puis la durée regardée, puis les vues.
+- On compare aussi **les émotions** (champ `emotion` du journal, rapports) : l'émotion qui gagne le plus d'abonnés passe en priorité.
 - Une accroche ou un angle qui gagne → on le refait plus souvent. Un format en bas du classement 7 jours de suite → on change son accroche ou son angle (le bilan le note ici).
 
 ## Accroches à tester (confirmer avec les stats)
@@ -62,18 +63,24 @@ Regarder au moins 5 images d'aperçu (début, milieu, fin) et tout vérifier. Un
 - Événement : « DEMI-FINALES », « FINALE NBA CUP »
 - Toujours une question en légende pour les commentaires (« Qui fait mieux cette saison ? 👇 »).
 
-## Émotions (pour que les gens s'attachent, regardent jusqu'au bout et s'abonnent)
-Chaque vidéo doit faire **ressentir** quelque chose, pas juste donner un score.
-- **Une mini-histoire** dans chaque vidéo : la situation → la tension → le dénouement (« Menés de 15 à la mi-temps… et puis 😱 »).
-- **Les émotions qui marchent** (en choisir une par vidéo, la plus forte du jour) :
-  - **Fierté** : les Français, Wemby 🇫🇷 (« Notre Wemby », « fierté française »).
-  - **Admiration** : l'exploit fou, le record, « il a 41 ans et… ».
-  - **Suspense** : match serré, dernière seconde, prolongation.
-  - **Débat** : « Qui est le meilleur ? », Wemby contre Flagg, LeBron contre Jordan… (pousse à commenter).
-  - **Humain** : retour de blessure, rookie qui explose, vétéran, joueur décisif pour son équipe.
-  - **Complicité** : les fans français qui veillent la nuit pour la NBA (« Toi aussi tu as mis ton réveil ? »).
+## Émotions (le cœur du compte : pas d'émotion = pas d'abonné)
+Demande de Hugo (09/12/2026) : chaque vidéo doit faire **ressentir** quelque chose de fort, toutes les émotions possibles, l'**adrénaline** en tête. C'est l'émotion qui fait regarder jusqu'au bout, partager et s'abonner.
+- **Règle** : 1 émotion principale par vidéo (+ 1 secondaire au plus), choisie **avant** le montage. Titre à l'écran, 1re ligne de légende et fin vont dans le même sens. Clips : la noter dans `journal.json` (champ `emotion`) ; toutes les vidéos : la dire dans le rapport (pour voir avec les stats laquelle marche le mieux).
+- **Les émotions et comment les créer** :
+  - **Adrénaline / frissons** (dunk, contre, buzzer-beater, fin serrée) : la tension monte (score serré, chrono, « 3 secondes à jouer… ») → explosion (impact, flash, cri du commentateur et de la foule bien forts) → **on revoit le geste** (ralenti ou 2e angle) → réaction.
+  - **Choc / « il a fait quoi ?! »** (geste impossible, chiffre fou) : annoncer sans tout montrer (« Regarde bien sa main gauche 👀 »), puis révéler.
+  - **Suspense** : poser la question au début (« Il met le dernier tir ? »), la réponse seulement à la fin.
+  - **Fierté 🇫🇷** : Wemby et les Français (« Notre Wemby », « fierté française »).
+  - **Admiration** : record, exploit, « il a 41 ans et… ».
+  - **Rivalité / débat** : duel de stars, « Team Wemby ou team Flagg ? », « Qui est le meilleur ? » (pousse à commenter).
+  - **Revanche / humain** : face à son ancienne équipe, retour de blessure, rookie qui explose, vétéran, joueur décisif.
+  - **Joie / fun** : banc qui explose, célébration, réaction drôle (jamais de moquerie).
+  - **Complicité** : les fans français qui veillent la nuit (« Toi aussi t'as mis ton réveil ? »).
+- **Une mini-histoire** dans chaque vidéo : situation → tension → explosion → réaction (« Menés de 15 à la mi-temps… et puis 😱 »).
+- **Mots qui font ressentir** (seulement si c'est vrai) : « frissons », « la salle explose », « personne n'y croyait », « il a osé », « regarde bien… » ; emojis 😱🔥🤯🥶🇫🇷.
+- **La fin** = le pic d'émotion ou la réaction (visage, banc, foule), puis une question sur ce qu'on a ressenti ou un choix (« Frissons ou pas ? 🥶 », « Team A ou team B ? 👇 »).
 - **Parler au spectateur** : tutoiement, « nous, les fans de NBA en France », une question qui demande **son avis** à chaque vidéo.
-- **Des rituels** pour créer l'habitude : même rendez-vous chaque jour, même phrase de fin (« On se retrouve demain à 8h30 ☕🏀 »), la « team NBA FR 🇫🇷 ».
+- **Des rituels** pour créer l'habitude : même rendez-vous chaque jour, même phrase de fin (« On se retrouve demain à 8h30 ☕🏀 »), la « team NBA FR 🇫🇷 ». 1 vidéo sur 3 : « Abonne-toi pour vivre chaque nuit NBA avec nous 🇫🇷 ».
 - **Suivre des personnages comme une série** : la saison de Wemby et des Français, jour après jour.
 - **Toujours vrai** : l'émotion vient des vrais faits. Jamais de fausse info ni de titre mensonger, pas de moquerie sur un joueur ni sur une blessure.
 
@@ -94,3 +101,4 @@ TikTok lit la légende, le titre, les hashtags **et le texte à l'écran** pour 
 - 08/12/2026 (15h45) : vidéos v2 plus dynamiques (fond animé, transitions, chiffres qui claquent, secousses) et nouvelle musique « hype » 140 BPM calée sur les scènes ; clips avec zoom à chaque coupe, flash et étiquettes qui glissent.
 - 08/12/2026 (16h20) : ajout de la section « Émotions » (mini-histoire, fierté, suspense, débat, rituels) à la demande de Hugo.
 - 08/12/2026 (17h45) : clips en **plein écran** (cadre qui suit l'action) ; le clip Wemby de 22h30 refait ainsi. Ajout « Rétention », « Envies à toucher » et « Tester et garder ce qui marche » (Hugo veut une stratégie poussée qui touche les gens et s'adapte).
+- 09/12/2026 (9h30) : **Émotions** renforcées à la demande de Hugo (adrénaline, choc, suspense, revanche, joie ; une émotion choisie avant le montage). Label TikTok « Collaboration commerciale » retiré des clips (choix de Hugo).
