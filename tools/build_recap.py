@@ -11,6 +11,8 @@ Usage : python3 build_recap.py data.json sortie.html [format]
                          "rows": [["POINTS", "40", "33"], ...] (3 ou 4 lignes), "low": [false, ...], "question": "…"}]}}
 Écrit aussi sortie.timeline.json (scènes, pour la musique).
 Signature « @cosmozoom.tv » sur toutes les images (clé "signature" pour la changer).
+Voix off : tools/voix.py ajoute "voix_durs" (durée mini de chaque scène) et "voix_on" (la signature ne reste
+que pendant l'accroche : les sous-titres prennent sa place).
 Réglages facultatifs par format : "shorts": {"cesoir": {"hook": {...}, "title1": "...", "title2": "...", "header": "...", "outro": "...", "date_label": "..."}}
 
 Accroche v3 (09/12/2026) : "hook": {"title", "big", "small", "twist"} — tout est lisible dès la 1re image.
@@ -227,6 +229,16 @@ else:
         add("s01_tonight", min(9.0, 6.0 + 0.7 * n), "tonight")
     add(f"s{len(timeline):02d}_outro", 2.5, "outro")
     assert 12.0 <= timeline[-1][2] <= 45.0, "format court : entre 12 et 45 s"
+# Voix off (tools/voix.py) : chaque scène dure au moins le temps de sa voix.
+# "voix_durs": {"intro": 3.9, "game0": 6.2, "top": 7.0, ...} (clé = type + numéro de la scène, sans numéro si -1)
+_vd = data.get("voix_durs") or {}
+if _vd:
+    _tt = 0.0
+    for _e in timeline:
+        _k = _e[3] if _e[4] is None or _e[4] < 0 else f"{_e[3]}{_e[4]}"
+        _d = max(_e[2] - _e[1], float(_vd.get(_k, 0)))
+        _e[1], _e[2] = round(_tt, 3), round(_tt + _d, 3)
+        _tt += _d
 if not (data.get("hook") or {}).get("title"):
     print("⚠️  accroche sans hook.title : le grand titre sera la rubrique (title1 + title2). "
           "Ajoute \"title\" (nom du joueur ou phrase choc) dans l'accroche, voir ORIGINAUX.md « Accroche v3 ».")

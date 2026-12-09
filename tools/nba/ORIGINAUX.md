@@ -2,7 +2,8 @@
 
 Depuis le 10/12/2026 (choix de Hugo du 09/12 : **7 vidéos par jour qui couvrent toutes les niches NBA**) : 1 vidéo de plus d'une minute à 8h30 (avec le joueur de la nuit), 2 vidéos courtes à 12h30 et 21h00, et **2 niches NBA** à 16h00 et 18h30 (format `special`, tâche « Sujets NBA TikTok » à 11h20, grille plus bas). Les 2 clips de vraies images (10h30, 22h30) sont dans README.md.
 Style de Hugo sur toutes : fond bleu nuit, jaune, titres Anton, signature « 🏀 @cosmozoom.tv » en bas (et en grand à la fin), ajoutée automatiquement par `recap.js`.
-Jamais d'étiquette IA : ce ne sont pas des images IA (texte, chiffres et formes dessinés par notre code).
+**Depuis le 10/12/2026 : voix off naturelle + sous-titres mot par mot sur toutes les vidéos originales** (section « Voix off » ; la signature ne reste alors que pendant l'accroche, les sous-titres prennent sa place).
+Jamais d'étiquette IA : ce ne sont pas des images IA (texte, chiffres et formes dessinés par notre code), et la voix est une voix de synthèse générique qui n'imite personne.
 
 ## « La nuit NBA en 1 minute » (chaque jour à 8h30)
 
@@ -13,7 +14,7 @@ Jamais d'images de match, jamais « Publicité » ni `#ad`, jamais de mention Pr
 ## Règles
 - Aucune image de match, aucun logo (NBA, équipes), aucune photo de joueur : seulement du texte, des chiffres et des formes dessinées par `recap.js`.
 - Seulement des faits sûrs (scores, stats) tirés des données du jour ; dans le doute, ne pas l'écrire. Pas de paris, pas de cotes : `fav` vient de la probabilité de victoire des données, écrite « Favori : Équipe NN % ».
-- Durée **toujours plus de 60 s** (`build_recap.py` refuse sinon). Musique originale (`audio_recap.py`), pas de voix.
+- Durée **toujours plus de 60 s** (`build_recap.py` refuse sinon). Musique originale (`audio_recap.py`) et voix off naturelle (section « Voix off »).
 - Publication avec **Buffer** (pas de limite par mois, 10 posts en attente au plus) ; Metricool seulement si Buffer refuse (20 publications par mois civil).
 
 ## Accroche v3 (depuis le 09/12/2026, choix de Hugo) — toutes les vidéos originales
@@ -59,6 +60,32 @@ ffmpeg -i jour/render/video_muette.mp4 -i jour/music.wav -map 0:v -map 1:a -c:v 
 ```
 Contrôles : durée > 60 s, 1080x1920, son présent, images lisibles (rien ne sort du cadre, emoji bien affichés).
 Ranger aussi `data.json` dans `tools/originaux/AAAA-MM-JJ.json`. Commit + push sur `tiktok-media`.
+**Avec la voix (normal depuis le 10/12/2026)** : après l'aperçu, `tools/voix.py` remplace `render.py full` + `audio_recap.py` + ffmpeg (section « Voix off »).
+
+## Voix off (depuis le 10/12/2026, choix de Hugo : voix naturelle gratuite) — toutes les vidéos originales
+Sur les vidéos de 8h30 (`nuit`), 12h30 (`francais` ou `joueur`), 16h00 et 18h30 (`special`), 21h00 (`cesoir`). **Jamais sur les clips** (campagne : pas de voix IA).
+- **Voix** : Kyutai Pocket TTS (labo français), voix « estelle », gratuite, usage commercial OK (poids CC BY 4.0, voix CC0). TikTok : `isAiGenerated: false` reste (voix de synthèse générique, n'imite personne).
+- **Installation** (session neuve, ~3 min, ~1 Go avec les modèles) :
+  `pip install --break-system-packages pocket-tts faster-whisper num2words piper-tts==1.9.0 --extra-index-url https://download.pytorch.org/whl/cpu`
+  (piper-tts sert seulement au contrôle : les sons du français)
+- **Texte** : clé `voix`, une ou deux phrases courtes **par scène**. Vidéo de 8h30 : `"nuit": {"voix": {...}}` ; formats courts : `"shorts": {"<format>": {"voix": {...}}}`.
+  Clés = les scènes (type + numéro, comme dans `page.html.timeline.json`) : `intro`, `star` (1re scène « joueur en grand »), `star1`…, `game0`, `game1`…, `fact0`…, `top`, `french`, `tonight`, `duel0`…, `outro`. Une scène sans texte reste sans voix.
+  ```json
+  "voix": {"intro": "Cooper Flagg. 38 points face au n°2 de la draft… et pourtant !",
+           "duel0": "En quart de NBA Cup, Flagg domine le duel : 38 points, 8 passes, 7 rebonds. Mais qui a gagné ?",
+           "outro": "Team Flagg ou team Harper ? Dis-le en commentaire !"}
+  ```
+- **Écrire la voix** : comme un commentateur qui raconte, phrases courtes, une info par phrase ; dire ce qu'on voit à l'écran (mêmes chiffres), seulement des faits vrais. `intro` = l'accroche dite (nom + chiffre + relance), `outro` = l'appel à l'action (« Abonne-toi… » ou une question).
+  Texte normal : chiffres en chiffres, noms anglais tels quels. L'outil dit 38 « trente-huit », n°2 « numéro deux », 129-122 « cent vingt-neuf à cent vingt-deux », 46% « quarante-six pour cent », 1er « premier », 2h00 « deux heures », NBA « N B A » ; les emojis sont ignorés. Si un nom sort mal : `"_prononcer": {"Giannis": "Yannis"}` dans `voix`.
+  Longueur : ~2,5 mots par seconde de scène. La scène s'allonge si la voix est plus longue (format court : 45 s au plus au total, sinon refus → raccourcir).
+- **Fabrication** (après `build_recap.py` + `render.py preview` pour vérifier l'image) :
+  `python3 tools/voix.py data.json videos/originaux/<format>-AAAA-MM-JJ.mp4 <format> --work jour/voix-<format>`
+  Il fait tout : voix, contrôle, durées des scènes, image (`render.py full`), musique, mixage (la musique baisse quand la voix parle), sous-titres, volume TikTok. ~3 à 6 min.
+- **Contrôle automatique** : chaque scène est réécoutée par reconnaissance vocale (faster-whisper) et comparée **sur les sons** (« quart-temps » entendu « carton » = OK) ; un nombre pas entendu exactement ou un mot pas compris → la scène est régénérée (4 essais, le meilleur est gardé). Rapport JSON sur la dernière ligne :
+  `voix_ok: true` → publier. `false` → relancer `voix.py` une fois ; encore `false`, ou installation / `voix.py` en échec → **publier la version sans voix** (fabrication normale) et l'écrire dans le journal. Jamais de vidéo avec un chiffre faux dans la voix.
+  `douteux` (mots mal compris à la réécoute, par scène) : si un mot important y est, le remplacer par un mot plus simple (ex. « les Spurs filent en finale » → « les Spurs vont en finale ») et relancer une fois ; garder la meilleure version.
+- **Sous-titres** : mot par mot (3 mots au plus, le mot dit en jaune), à la place de la signature. Pas sur l'accroche (déjà écrite en grand), ni sur une scène trop remplie en bas (`sans_sous_titres` dans le rapport : la voix reste).
+- **Regarder** 2 images de la vidéo finale (`ffmpeg -ss <t> -i video.mp4 -frames:v 1 img.jpg`) : sous-titres lisibles, rien ne se chevauche.
 
 ## Publication (Buffer)
 `create_post` : chaîne TikTok `6b17de255ead0a865d57137b`, `schedulingType "automatic"`, `mode "customScheduled"`, `dueAt "AAAA-MM-JJT08:30:00+01:00"` (+02:00 l'été),
@@ -87,7 +114,7 @@ Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mi
 - Vidéo de 8h30 : juste après l'accroche, **le joueur de la nuit en grand** (1er de `top`, son match doit être dans `games`). Clé facultative `"emotion"` (au premier niveau de data.json) : un fait vrai qui fait réagir, affiché sous ses chiffres.
 - `joueur` : mettre aussi `"shorts": {"joueur": {"emotion": "…"}}`, **un fait vrai qui fait réagir**, calculé avec les vrais chiffres (ex. « 46 % des points des Raptors à lui seul 🤯 » pour 54 points sur 117). Affiché en jaune sous ses chiffres.
 - Depuis le 08/12/2026 (18h) : l'accroche arrive **dès la 1re image** (depuis le 09/12 : « Accroche v3 », le nom ou la phrase choc en énorme), chaque scène avance doucement (rien n'est figé), et la fin « Abonne-toi » est **courte** (2,5 s ; 3 s pour la vidéo de 8h30, qui reste au-dessus de 60 s).
-- Fabrication et contrôles : comme plus haut (`render.py preview` → regarder, `render.py full`, `audio_recap.py`, ffmpeg). Durée 12 à 45 s, 1080x1920, son, signature visible.
+- Fabrication et contrôles : comme plus haut (`render.py preview` → regarder, puis `voix.py` avec la clé `shorts.<format>.voix` ; sans voix : `render.py full`, `audio_recap.py`, ffmpeg). Durée 12 à 45 s, 1080x1920, son, sous-titres lisibles (signature visible pendant l'accroche).
 - Fichier : `videos/originaux/<format>-AAAA-MM-JJ.mp4`.
 
 ## Toutes les niches NBA : format `special` (choix de Hugo, 09/12/2026)

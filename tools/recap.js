@@ -135,7 +135,9 @@ function header(t) {
 }
 function signature(t, type) {
   if (!D.signature || type === 'outro') return;
-  const a = clamp(t / .4, 0, 1) * .92;
+  // voix off (voix.py) : après l'accroche, les sous-titres prennent la place de la signature
+  if (D.voix_on && type !== 'intro') return;
+  const a = clamp(t / .4, 0, 1) * .92 * (D.voix_on ? clamp((TL[0][2] - t) / .25, 0, 1) : 1);
   ctx.save(); ctx.globalAlpha = a; ctx.font = font(700, 38, 'S');
   const label = '🏀 ' + D.signature, w = ctx.measureText(label).width + 64;
   ctx.restore();
