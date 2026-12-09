@@ -7,7 +7,9 @@ spec : {"src": chemin, "segs": [[a, b], ...], "ovl": dossier (base.png, title.pn
         "fx": true (coup de zoom, flash, étiquettes qui glissent),
         "keys": {"<i>": [[t, x], ...]}  (facultatif : repère manuel pour le segment i, t en s depuis le début
                                           du segment, x de 0 = bord gauche à 1 = bord droit de l'image TV),
-        "title_s": 3.2 (durée du titre d'accroche avant qu'il s'efface)}
+        "title_s": 3.2 (durée du titre d'accroche avant qu'il s'efface),
+        "vsrc": chemin de la version VERTICALE 608x1080 du même match fournie par la campagne (fortement conseillé :
+                son cadrage de monteur guide le suivi ; le ballon et l'anticipation restent prioritaires)}
 Le recadrage qui suit l'action est dans reframe.py (ballon, joueurs, gros plans, mouvement).
 """
 import hashlib, json, os, subprocess, sys
@@ -20,6 +22,7 @@ out = sys.argv[2]
 times = [float(t) for t in sys.argv[3].split(",")] if len(sys.argv) > 3 else None
 segs, src, ovl = spec["segs"], spec["src"], spec["ovl"]
 FX = spec.get("fx", True)
+VSRC = spec.get("vsrc")
 TITLE_S = float(spec.get("title_s", 3.2))
 work = spec.get("work") or os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "work")
 os.makedirs(work, exist_ok=True)
@@ -28,11 +31,11 @@ os.makedirs(work, exist_ok=True)
 vsegs = []
 for i, (a, b) in enumerate(segs):
     keys = spec.get("keys", {}).get(str(i))
-    sig = hashlib.md5(json.dumps([os.path.abspath(src), a, b, keys, FX, 4]).encode()).hexdigest()[:12]
+    sig = hashlib.md5(json.dumps([os.path.abspath(src), a, b, keys, FX, VSRC, 5]).encode()).hexdigest()[:12]
     vp, tp = f"{work}/v{i}_{sig}.mp4", f"{work}/v{i}_{sig}.json"
     if not (os.path.exists(vp) and os.path.exists(tp)):
         log = {}
-        xs, cuts = rf.analyze(src, a, b, keys=keys, log=log)
+        xs, cuts = rf.analyze(src, a, b, keys=keys, log=log, vsrc=VSRC)
         rf.sheet(src, a, b, xs, cuts, f"{work}/sheet{i}.jpg", log=log)
         tmp = vp[:-4] + ".part.mp4"
         nfr = rf.render(src, a, b, xs, tmp, punch=FX)

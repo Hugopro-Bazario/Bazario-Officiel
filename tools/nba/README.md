@@ -45,7 +45,7 @@ fc-list | grep -i -E "anton|montserrat|color emoji"   # polices nécessaires aux
 Polices manquantes : les télécharger depuis github.com/google/fonts (Anton, Montserrat) et fonts-noto-color-emoji, puis `fc-cache -f`.
 
 ## Méthode pour 1 clip
-1. `python3 assets.py assets.json` → garder les versions **1920x1080**, les plus récentes, pas encore dans `journal.json`.
+1. `python3 assets.py assets.json` → choisir les matchs les plus récents pas encore dans `journal.json`, et télécharger **les 2 versions** de chaque match : **1920x1080** (`src/<nom>.mp4`, l'image) **et 608x1080** (`src/<nom>_vertical.mp4`, la version verticale de la campagne : son cadrage de monteur guide le plein écran).
 2. Télécharger : `curl -sL -o src/<nom>.mp4 <url>` ; son : `ffmpeg -i src/<nom>.mp4 -ac 1 -ar 16000 aud/<nom>.wav` ; texte : `python3 asr.py <nom>`.
 3. Chercher dans le texte les moments forts : joueurs (voir STRATEGIE.md), cris du commentateur (« oh ! », « c'est quoi ce… », « monstrueux »), contres, dunks, alley-oops, buzzer-beaters, tirs décisifs, score final.
 4. Planches d'images pour caler les coupes (2 à 4 images/s avec l'heure écrite) :
@@ -53,7 +53,7 @@ Polices manquantes : les télécharger depuis github.com/google/fonts (Anton, Mo
    Vérifier **qui** fait l'action (maillot, numéro) et **le score** sur l'image. Les ralentis et gros plans de la diffusion sont les meilleurs moments.
 5. Segments : 2 ou 3 morceaux **dans l'ordre du match** (action → ralenti/réaction de la diffusion → score final), **12 à 25 s** au total, meilleure action visible avant 3 s.
 6. `ovl.json` : `badge` « NBA Cup · Équipe 🆚 Équipe » (ou « NBA · … »), `title1` + `title2` (ligne 2 en jaune, emoji à la fin), `labels` (1 par segment, ≤ 35 caractères). **Pas de `cta`** (plus de ligne Prime Video à l'écran).
-   `spec.json` : `{"src": "src/<nom>.mp4", "segs": [[a, b], …], "ovl": "dossier"}` (+ `"keys"` si besoin, voir 7).
+   `spec.json` : `{"src": "src/<nom>.mp4", "vsrc": "src/<nom>_vertical.mp4", "segs": [[a, b], …], "ovl": "dossier"}` (+ `"keys"` si besoin, voir 7). Toujours mettre `vsrc` quand la campagne fournit la version 608x1080 du match.
 7. `python3 ovl.py …` puis aperçu `python3 build.py spec.json prev.png 0.5,3.5,…` (≈ 2 à 3 min par clip : détection + rendu) → **regarder** les images d'aperçu **et** les planches `work/sheet<i>.jpg` (en haut l'image TV avec la fenêtre gardée en jaune, en bas le rendu vertical) :
    - l'action (ballon, joueur qui fait l'action, panier au moment du dunk ou du contre) doit être **dans le cadre** ; le titre ne doit pas cacher la tête du joueur ;
    - **au moment où le panier est marqué (ou le contre), on doit voir le ballon ET le panier** : c'est le moment que les gens attendent. Le cadre anticipe l'action de 0,3 s (reframe.py), et build.py écrit « ⚠️ ballon HORS DU CADRE à … s » quand le ballon détecté sort du cadre : regarder ces moments sur la planche (marqués HORS CADRE en rouge) ; un vrai raté → repère `keys` et relancer ; un faux ballon (objet, public) → on peut ignorer ;

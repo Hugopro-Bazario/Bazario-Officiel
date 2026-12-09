@@ -33,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL = os.path.join(HERE, "models", "yolox_s.onnx")
 MODEL_URL = ("https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/"
              "object_detection_yolox/object_detection_yolox_2022nov.onnx")
-W_BALL, W_SUBJ, W_PLAY, W_MOT, W_MID, W_KEY = 2.4, 1.3, 0.6, 0.5, 0.25, 3.0
+W_BALL, W_SUBJ, W_PLAY, W_MOT, W_MID, W_KEY, W_PRO = 2.4, 1.3, 0.6, 0.5, 0.25, 3.0, 1.8
 
 
 # ---------------------------------------------------------------- lecture
@@ -50,6 +50,23 @@ def read_gray(src, a, d):
     p.wait()
     n = len(buf) // (AW * AH)
     return np.frombuffer(buf[:n * AW * AH], np.uint8).reshape(n, AH, AW)
+
+
+def pro_path(vsrc, a, d, g):
+    """Version VERTICALE fournie par la campagne (608x1080) = un recadrage de l'image TV.
+    On retrouve, image par image, où elle cadre (centre en px source) : c'est l'avis d'un monteur."""
+    vw, vh = 152, 270
+    p = _frames(vsrc, a, d, vw, vh, "gray")
+    buf = p.stdout.read(); p.wait()
+    n = min(len(buf) // (vw * vh), len(g))
+    v = np.frombuffer(buf[:n * vw * vh], np.uint8).reshape(n, vh, vw)
+    xs = np.full(len(g), np.nan)
+    for t in range(n):
+        r = cv2.matchTemplate(g[t], v[t], cv2.TM_CCOEFF_NORMED)
+        _, mx, _, loc = cv2.minMaxLoc(r)
+        if mx >= 0.80:
+            xs[t] = (loc[0] + vw / 2) * K
+    return xs
 
 
 def iter_full(src, a, d):
@@ -77,7 +94,8 @@ def find_cuts(g):
         d1 = bh(i - 1, i)
         if d1 < 0.18:
             continue
-        lasting = bh(max(0, i - 2), min(n - 1, i + 1)) > 0.18 and bh(i - 1, min(n - 1, i + 2)) > 0.18
+        # vraie coupe = le changement dure (on compare au-delà d'un flash de photographe, jusqu'à 4 images)
+        lasting = bh(max(0, i - 2), min(n - 1, i + 4)) > 0.18 and bh(i - 1, min(n - 1, i + 6)) > 0.18
         if lasting:
             if not cuts or i - cuts[-1] > 6:
                 cuts.append(i)
@@ -225,7 +243,7 @@ def det_terms(dets, prev_subj=None):
 
 
 # ---------------------------------------------------------------- trajet
-def plan(n, cuts, mot, terms, keys):
+def plan(n, cuts, mot, terms, keys, pro=None):
     bounds = [0] + cuts + [n]
     m = len(CENTERS)
     D = np.zeros((n, m), np.float32)
@@ -239,6 +257,9 @@ def plan(n, cuts, mot, terms, keys):
             f = 0 if hi == lo else (t - lo) / (hi - lo)
             D[t] = (1 - f) * terms[lo] + f * terms[hi]
     score = D + W_MOT * mot + W_MID * np.exp(-0.5 * ((CENTERS - SW / 2) / (SW * 0.22)) ** 2)[None, :]
+    if pro is not None:                              # cadrage du monteur de la campagne (version verticale)
+        ok = ~np.isnan(pro)
+        score[ok] += W_PRO * np.exp(-0.5 * ((CENTERS[None, :] - pro[ok][:, None]) / (CW * 0.18)) ** 2)
     for (tk, xk) in keys or []:                     # repères manuels (secondes depuis le début du segment, 0..1)
         t0 = int(round(tk * FPS))
         for t in range(max(0, t0 - 12), min(n, t0 + 13)):
@@ -271,7 +292,7 @@ def plan(n, cuts, mot, terms, keys):
 
 
 _MODEL = None
-def analyze(src, a, b, keys=None, log=None):
+def analyze(src, a, b, keys=None, log=None, vsrc=None):
     global _MODEL
     if _MODEL is None:
         _MODEL = Yolox()
@@ -291,7 +312,8 @@ def analyze(src, a, b, keys=None, log=None):
         prev = sx if sx is not None else prev
         terms[i] = W_BALL * ball + W_SUBJ * subj + W_PLAY * play
         info[i] = (hb, hs, bx)
-    xs = plan(n, cuts, mot, terms, keys)
+    pro = pro_path(vsrc, a, b - a, g) if vsrc else None
+    xs = plan(n, cuts, mot, terms, keys, pro)
     # contrôle : ballon bien visible détecté HORS du cadre gardé ?
     out_of_frame = []
     for i, (hb, hs, bx) in sorted(info.items()):
@@ -305,7 +327,8 @@ def analyze(src, a, b, keys=None, log=None):
     if log is not None:
         log.update(cuts=cuts, flash=sorted(flash), ball=[i for i, v in info.items() if v[0]],
                    close=[i for i, v in info.items() if v[1]], out=out_of_frame,
-                   balls={i: v[2] for i, v in info.items() if v[2] is not None})
+                   balls={i: v[2] for i, v in info.items() if v[2] is not None},
+                   pro=(int(np.sum(~np.isnan(pro))) if pro is not None else 0))
     return xs, cuts
 
 
@@ -374,9 +397,10 @@ def sheet(src, a, b, xs, cuts, path, cols=8, log=None):
 
 if __name__ == "__main__":
     src, a, b, out = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
+    vsrc = sys.argv[6] if len(sys.argv) > 6 else None
     log = {}
-    xs, cuts = analyze(src, a, b, log=log)
-    print({k: [round(a + i / FPS, 2) for i in v] for k, v in log.items() if k != "balls"})
+    xs, cuts = analyze(src, a, b, log=log, vsrc=vsrc)
+    print({k: [round(a + i / FPS, 2) for i in v] for k, v in log.items() if k not in ("balls", "pro")}, "| images calées sur la version verticale :", log.get("pro"))
     print("x:", np.round(xs[::15]).astype(int).tolist())
     if len(sys.argv) > 5:
         sheet(src, a, b, xs, cuts, sys.argv[5], log=log)
