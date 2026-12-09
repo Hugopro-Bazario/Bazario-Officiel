@@ -66,7 +66,7 @@
  ],
  "tonight": {
   "games": [],
-  "info": "Aucun match NBA dans la nuit du 9 au 10 déc. (calendrier CBS Sports : rien le mercredi 9). Prochain rendez-vous : finale de la NBA Cup Spurs-Celtics, vendredi 11 déc. à 20h00 ET = samedi 12 déc. à 2h00 (Paris), Hinkle Fieldhouse, Indianapolis."
+  "info": "Aucun match NBA dans la nuit du 9 au 10 déc. (mercredi 9 sans match ; jeudi 10 : 13 matchs de saison régulière). Prochain grand rendez-vous : finale de la NBA Cup Spurs-Celtics, vendredi 11 déc. à 20h00 ET (NBA.com) = samedi 12 déc. à 2h00 (Paris), Hinkle Fieldhouse, Indianapolis. Le format 21h00 se sert de shorts.cesoir.tonight."
  },
  "facts": [
   {
@@ -123,8 +123,53 @@
   }
  },
  "shorts": {
+  "francais": {
+   "hook": {
+    "big": "35 PTS",
+    "small": "Notre Wemby a régalé cette nuit 🇫🇷",
+    "count": false
+   },
+   "french_note": "Il envoie les Spurs en finale 🏆",
+   "french_note2": "Finale samedi à 2h contre Boston 🔥",
+   "outro": "Pour vivre chaque nuit NBA avec nous 🇫🇷",
+   "emotion_choisie": "fierté 🇫🇷"
+  },
   "joueur": {
-   "emotion": "20 pts au 1er quart, Memphis 19 🤯"
+   "hook": {
+    "big": "20 PTS",
+    "small": "Wemby au 1er quart… Memphis : 19 🤯",
+    "count": false
+   },
+   "emotion": "2e finale de suite : la revanche ? 😤",
+   "emotion_choisie": "choc 🤯 (+ revanche)"
+  },
+  "cesoir": {
+   "title1": "LA FINALE",
+   "title2": "WEMBY 🆚 TATUM",
+   "header": "⏰ À NE PAS RATER",
+   "date_label": "NBA Cup 🏆",
+   "hook": {
+    "big": "SAMEDI 2H00",
+    "small": "Dans la nuit de vendredi à samedi ⏰"
+   },
+   "outro": "Team Wemby ou team Tatum ? 👇",
+   "tonight": {
+    "label": "🏆 LA FINALE",
+    "title": "NBA Cup · nuit de vendredi à samedi",
+    "games": [
+     {
+      "time": "2h00",
+      "away": "SAS",
+      "home": "BOS",
+      "fav": "à Indianapolis"
+     }
+    ],
+    "notes": [
+     "Wemby : 40 pts en quart, 35 en demie 🇫🇷",
+     "Tatum : 33 pts, 7 paniers à 3 🎯"
+    ]
+   },
+   "emotion_choisie": "suspense + rivalité"
   }
  },
  "sources": [
@@ -137,7 +182,12 @@
   "https://www.wjcl.com/article/atlanta-hawks-nba-cup-loss-celtics-semifinals/74646489",
   "https://sports.yahoo.com/nba/articles/nba-announces-historic-celtics-feat-054730081.html",
   "https://www.espn.com.sg/nba/story/_/id/49577473/2026-nba-season-tournament-cup-semifinal-highlights-updates",
-  "https://www.cbssports.com/nba/schedule"
+  "https://www.cbssports.com/nba/schedule",
+  "https://nba.com/news/emirates-nba-cup-key-dates-schedule",
+  "https://www.sportbusy.com/games/nba/14746280-chicago-bulls-at-orlando-magic-2026-12-10/",
+  "https://www.legz.com.au/nba/matches?date=2026-12-10",
+  "https://www.statmuse.com/nba/ask/ricasher-last-4-games",
+  "https://bleacherreport.com/articles/25448505-2026-nba-cup-championship-game-location-date-announced-after-move-las-vegas"
  ],
  "french_note": "Notre Wemby en finale vendredi 🇫🇷🔥"
 }

@@ -46,6 +46,13 @@ if FMT == "nuit":
     # réglages propres à la vidéo de 8h30 (ex. "tonight" = la finale de vendredi quand il n'y a pas de match ce soir,
     # "durations" = durées des scènes) : les formats courts gardent les clés normales.
     data.update(data.get("nuit") or {})
+else:
+    # réglages propres à un format court (clé "shorts") : remplacent les clés normales pour ce format seulement
+    # (ex. "shorts": {"cesoir": {"tonight": <le prochain grand match>}} un soir sans match ; "french_note2" ; "top_note")
+    _sh = (data.get("shorts") or {}).get(FMT) or {}
+    for _k in ("tonight", "french_note", "french_note2", "top_note"):
+        if _k in _sh:
+            data[_k] = _sh[_k]
 
 for g in data["games"]:
     for side in ("away", "home"):

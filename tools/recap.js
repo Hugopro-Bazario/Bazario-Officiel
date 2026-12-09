@@ -174,7 +174,9 @@ function drawIntro(lt, d, t) {
     // gros chiffre qui compte puis claque
     const big = String(D.hook.big), m = big.match(/^(\d+)(.*)$/);
     let shown = big, sc = 1;
-    if (m) {
+    // "count": false dans l'accroche : le vrai chiffre dès la 1re image (pas de « 19 PTS » qui compte vers 20)
+    if (m && D.hook.count === false) { const q = lt - .7; if (q >= 0 && q < .3) sc = 1 + 0.22 * Math.exp(-q / .07); }
+    else if (m) {
       const p = clamp((lt - .25) / .45, 0, 1); shown = Math.round(parseInt(m[1], 10) * eo(p)) + m[2];
       const q = lt - .7; if (q >= 0 && q < .3) sc = 1 + 0.22 * Math.exp(-q / .07);
     }
@@ -329,6 +331,13 @@ function drawFrench(lt, d, t) {
     const k3 = back((lt - 1.6) / .35), y3 = 500 + D.french.length * 190 + 90;
     ctx.save(); ctx.translate(W / 2, y3); ctx.scale(clamp(k3, 0, 1.2), clamp(k3, 0, 1.2));
     rr(-440, -55, 880, 110, 26, 'rgba(255,214,10,0.14)', 1); txt(D.french_note, 0, 17, font(700, 46, 'S'), WHITE, 'center', 820);
+    ctx.restore();
+  }
+  if (D.french_note2 && lt > 4.0) {  // 2e phrase en dessous (facultative) : du nouveau à l'écran quand il y a peu de Français
+    const k5 = back((lt - 4.0) / .35), y5 = 500 + D.french.length * 190 + 90 + 140;
+    ctx.save(); ctx.translate(W / 2, y5); ctx.scale(clamp(k5, 0, 1.2), clamp(k5, 0, 1.2));
+    rr(-440, -55, 880, 110, 26, 'rgba(255,255,255,0.10)', 1); rrStroke(-440, -55, 880, 110, 26, YEL, 3, 0.4 + 0.5 * pulse(t), 18);
+    txt(D.french_note2, 0, 17, font(700, 46, 'S'), WHITE, 'center', 820);
     ctx.restore();
   }
   ctx.restore();
