@@ -23,3 +23,6 @@ Le bilan du lundi transforme les leçons confirmées en règles (README.md, ORIG
 - 09/12 (toutes) : nuit du 9 au 10 sans match (pause avant la finale de la NBA Cup) → règle « Soir ou nuit sans match » → appliqué dans ORIGINAUX.md.
 - 09/12 (clips) : un clip d'un match d'il y a 4 jours marche mieux s'il est relié à l'actu du jour (ex. Tatum : « et cette nuit, 33 points pour aller en finale ») → dans la légende, relier le clip à la dernière nouvelle vraie du joueur.
 - 09/12 (clips) : modifier un post Metricool change son ID → mettre à jour `metricool_id` dans journal.json à chaque modification.
+- 09/12 (courts 12h30-21h00) : l'exemple « VENDREDI 2H00 » était faux (finale vendredi 20h00 ET = samedi 2h00 à Paris) → toujours convertir l'heure ET → Paris et écrire « samedi 2h00 » / « nuit de vendredi à samedi » → appliqué dans ORIGINAUX.md.
+- 09/12 (courts) : 1 seul Français dans la nuit → scène des Français presque vide ; 1re image à « 19 PTS » (le chiffre compte) à côté de « Memphis : 19 » → `french_note2` et `"count": false` dans l'accroche → appliqué dans recap.js et ORIGINAUX.md.
+- 09/12 (courts) : `fetch_sports_data` absent → sources sûres : NBA.com « key dates » (heure de la finale), Bleacher Report et NerdSports (stats) ; legz.com.au range par date US mais affiche l'heure UTC (ne pas s'y fier pour l'heure). Risacher joue à Dallas en 2026-27.
