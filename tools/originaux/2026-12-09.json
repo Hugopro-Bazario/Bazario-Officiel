@@ -136,9 +136,11 @@
   },
   "joueur": {
    "hook": {
+    "title": "Wembanyama",
     "big": "20 PTS",
-    "small": "Wemby au 1er quart… Memphis : 19 🤯",
-    "count": false
+    "count": false,
+    "small": "au 1er quart-temps 🤯",
+    "twist": "Les Grizzlies, eux : 19 😳"
    },
    "emotion": "2e finale de suite : la revanche ? 😤",
    "emotion_choisie": "choc 🤯 (+ revanche)"
@@ -149,8 +151,11 @@
    "header": "⏰ À NE PAS RATER",
    "date_label": "NBA Cup 🏆",
    "hook": {
+    "title": "Wemby 🆚 Tatum",
     "big": "SAMEDI 2H00",
-    "small": "Dans la nuit de vendredi à samedi ⏰"
+    "count": false,
+    "small": "Dans la nuit de vendredi à samedi ⏰",
+    "twist": "la finale de la NBA Cup 🏆"
    },
    "outro": "Team Wemby ou team Tatum ? 👇",
    "tonight": {

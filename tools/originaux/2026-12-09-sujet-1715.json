@@ -5,18 +5,68 @@
   "Feuille de match officielle (SportRadar) : Mavericks 122-129 Spurs, quart de finale NBA Cup, 4 déc. 2026 (heure US) : Flagg 38 pts 7 rbds 8 pds, Harper 31 pts 3 rbds 4 pds",
   "Feuille de match officielle : Grizzlies 91-109 Spurs, demi-finale NBA Cup, 8 déc. 2026 (heure US) : les Spurs en finale"
  ],
- "shorts": {"special": {
-   "title1": "LE DÉBAT", "title2": "N°1 🆚 N°2 🔥", "header": "🔥 LE DÉBAT DU JOUR",
-   "hook": {"big": "N°1 🆚 N°2", "small": "Flagg ou Harper : qui sera le meilleur ? 🔥", "count": false},
+ "shorts": {
+  "special": {
+   "title1": "LE DÉBAT",
+   "title2": "N°1 🆚 N°2 🔥",
+   "header": "🔥 LE DÉBAT DU JOUR",
+   "hook": {
+    "title": "Cooper Flagg",
+    "big": "38 PTS",
+    "count": false,
+    "small": "face au n°2 de la draft, Dylan Harper",
+    "twist": "…et pourtant 😤"
+   },
    "outro": "Team Flagg ou team Harper ? 👇",
    "emotion_choisie": "rivalité + débat, avec un retournement (38 pts… et perdu)",
    "scenes": [
-     {"type": "fact", "label": "📜 DRAFT 2025", "big": "N°1", "count": false,
-      "small": "Cooper Flagg, choisi par Dallas", "small2": "Juste derrière, n°2 : Dylan Harper (Spurs)"},
-     {"type": "duel", "label": "🔥 FACE À FACE EN QUART", "a": {"name": "Flagg", "abbr": "DAL"}, "b": {"name": "Harper", "abbr": "SAS"},
-      "rows": [["POINTS", "38", "31"], ["PASSES", "8", "4"], ["REBONDS", "7", "3"]],
-      "question": "Mais qui a gagné ? 👀"},
-     {"type": "fact", "label": "😤 ET POURTANT…", "big": "129-122", "count": false,
-      "small": "C'est Harper et les Spurs qui gagnent", "small2": "Et ils jouent la finale de la NBA Cup 🏆"}
-   ]}}
+    {
+     "type": "fact",
+     "label": "📜 DRAFT 2025",
+     "big": "N°1",
+     "count": false,
+     "small": "Cooper Flagg, choisi par Dallas",
+     "small2": "Juste derrière, n°2 : Dylan Harper (Spurs)"
+    },
+    {
+     "type": "duel",
+     "label": "🔥 FACE À FACE EN QUART",
+     "a": {
+      "name": "Flagg",
+      "abbr": "DAL"
+     },
+     "b": {
+      "name": "Harper",
+      "abbr": "SAS"
+     },
+     "rows": [
+      [
+       "POINTS",
+       "38",
+       "31"
+      ],
+      [
+       "PASSES",
+       "8",
+       "4"
+      ],
+      [
+       "REBONDS",
+       "7",
+       "3"
+      ]
+     ],
+     "question": "Mais qui a gagné ? 👀"
+    },
+    {
+     "type": "fact",
+     "label": "😤 ET POURTANT…",
+     "big": "129-122",
+     "count": false,
+     "small": "C'est Harper et les Spurs qui gagnent",
+     "small2": "Et ils jouent la finale de la NBA Cup 🏆"
+    }
+   ]
+  }
+ }
 }
