@@ -22,7 +22,7 @@ Lire aussi **STRATEGIE.md** (ce qui marche, mis à jour chaque lundi) et **journ
 - **Interdit** : bots ou vues achetées ; doublons ou spam ; autres sources ; changer score, ordre ou contexte ; paris ; insultes ou haine ; bagarres ou blessures mises en avant ; image, voix ou commentaire générés par IA ; musique ajoutée (garder le son d'origine) ; tags manquants.
 - Mention **« Publicité »** visible toute la vidéo (loi 2023-451) : déjà dans le calque `ovl.py`, **en petit** (22 px, en haut à gauche) mais lisible. Ne pas la rendre plus petite ni l'enlever.
 - **Pas de ligne Prime Video à l'écran** (choix de Hugo, 08/12/2026) : `ovl.json` **sans `cta`**. L'appel à l'action « Retrouvez la NBA sur Prime Video. » reste **dans la légende** (obligatoire).
-- TikTok : contenu de marque → `commercialContentThirdParty: true` (label « Collaboration commerciale »), `isAigc: false`. **Gardé** (choix de Hugo, 08/12/2026 17h, après vérif) : pour TikTok, une pub = argent **ou tout autre avantage** (ici les images gratuites) ; sans label, la vidéo peut sortir du Pour Toi ; avec label, aucune perte de vues. Ne pas l'enlever.
+- TikTok : label « Collaboration commerciale » **désactivé** → `commercialContentThirdParty: false`, `isAigc: false`. Choix de Hugo le 09/12/2026, après avoir été prévenu : pour TikTok, une pub = argent **ou tout autre avantage** (ici les images gratuites) et une vidéo de marque sans label peut être moins diffusée (Pour Toi). **Restent obligatoires** : « Publicité » à l'écran et tous les tags de la légende (dont #ad).
 
 ## Outils (ce dossier)
 | Fichier | Rôle |
@@ -63,7 +63,7 @@ Polices manquantes : les télécharger depuis github.com/google/fonts (Anton, Mo
    URL publique : `https://raw.githubusercontent.com/Hugopro-Bazario/bazario-officiel/tiktok-media/videos/nba/<fichier>`
 
 ## Publication
-- Metricool `createScheduledPost` : `blogId 8656557`, `providers [{"network":"tiktok"}]`, `media [URL raw]`, `text` = légende, `publicationDate {dateTime, timezone "Europe/Paris"}`, `videoCoverMilliseconds` (1200 : image avec le titre, la plus efficace sur la grille du profil), `tiktokData {title, privacyOption "PUBLIC_TO_EVERYONE", commercialContentThirdParty true, commercialContentOwnBrand false, autoAddMusic false, isAigc false}`.
+- Metricool `createScheduledPost` : `blogId 8656557`, `providers [{"network":"tiktok"}]`, `media [URL raw]`, `text` = légende, `publicationDate {dateTime, timezone "Europe/Paris"}`, `videoCoverMilliseconds` (1200 : image avec le titre, la plus efficace sur la grille du profil), `tiktokData {title, privacyOption "PUBLIC_TO_EVERYONE", commercialContentThirdParty false, commercialContentOwnBrand false, autoAddMusic false, isAigc false}`.
 - **Quota gratuit Metricool : 20 posts publiés par mois civil.** Compter les posts non brouillons du mois (`getScheduledPosts` du 1er au dernier jour du mois, en comptant aussi ceux déjà programmés). Metricool d'abord (il met l'étiquette TikTok « contenu de marque »).
 - **Quand Metricool est plein → Buffer** (offre gratuite, pas de limite par mois, 10 posts en attente max par chaîne) :
   - `get_account` → organisation « My organization » (`6b17dc58b5fac3d0ee6a861e`), fuseau Europe/Paris ; `list_channels` → la chaîne TikTok de Hugo (ne jamais deviner l'ID ; le 08/12/2026 : « cosmozoom.tv », `6b17de255ead0a865d57137b`, publication automatique par défaut).
