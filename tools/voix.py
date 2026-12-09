@@ -232,18 +232,19 @@ def sons(s):
         except Exception:
             _PH = False
     t = re.sub(r"[.,;:!?…«»\"“”()\[\]]", " ", norm(s))   # la ponctuation n'est pas un son
-    if t.strip().lower() == "y":
-        t = "i"                     # seul, « y » serait lu « i grec »
     if _PH:
         try:
             seq = []
-            for sent in _PH.phonemize("fr", t):
-                for c in sent:
-                    if c in "ˈˌː- '":
-                        continue
-                    if c == "\u0303" and seq:
-                        seq[-1] += c; continue
-                    seq.append(c)
+            for w in t.split():     # mot par mot, des deux côtés : pas de liaison (« deux‿heures ») d'un seul côté
+                if w.lower() == "y":
+                    w = "i"         # seul, « y » serait lu « i grec »
+                for sent in _PH.phonemize("fr", w):
+                    for c in sent:
+                        if c in "ˈˌː- '":
+                            continue
+                        if c == "\u0303" and seq:
+                            seq[-1] += c; continue
+                        seq.append(c)
             # sons proches confondus (voyelles ouvertes/fermées, semi-voyelles) : seules les vraies différences comptent
             return [NASALES.get(c, c) if c.endswith("\u0303") else PROCHES.get(c, c) for c in seq]
         except Exception:
