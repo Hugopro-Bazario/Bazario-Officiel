@@ -64,12 +64,12 @@ Polices manquantes : les télécharger depuis github.com/google/fonts (Anton, Mo
 
 ## Publication
 - Metricool `createScheduledPost` : `blogId 8656557`, `providers [{"network":"tiktok"}]`, `media [URL raw]`, `text` = légende, `publicationDate {dateTime, timezone "Europe/Paris"}`, `videoCoverMilliseconds` (1200 : image avec le titre, la plus efficace sur la grille du profil), `tiktokData {title, privacyOption "PUBLIC_TO_EVERYONE", commercialContentThirdParty false, commercialContentOwnBrand false, autoAddMusic false, isAigc false}`.
-- **Quota gratuit Metricool : 20 posts publiés par mois civil.** Compter les posts non brouillons du mois (`getScheduledPosts` du 1er au dernier jour du mois, en comptant aussi ceux déjà programmés). Metricool d'abord (il met l'étiquette TikTok « contenu de marque »).
+- **Quota gratuit Metricool : 20 posts publiés par mois civil.** Compter les posts non brouillons du mois (`getScheduledPosts` du 1er au dernier jour du mois, en comptant aussi ceux déjà programmés). Metricool d'abord.
 - **Quand Metricool est plein → Buffer** (offre gratuite, pas de limite par mois, 10 posts en attente max par chaîne) :
   - `get_account` → organisation « My organization » (`6b17dc58b5fac3d0ee6a861e`), fuseau Europe/Paris ; `list_channels` → la chaîne TikTok de Hugo (ne jamais deviner l'ID ; le 08/12/2026 : « cosmozoom.tv », `6b17de255ead0a865d57137b`, publication automatique par défaut).
   - Le vrai @ TikTok de Hugo est **@cosmozoom.tv** (les liens Metricool affichent @CosmoZoom).
   - `create_post` : `channelId`, `schedulingType "automatic"`, `mode "customScheduled"`, `dueAt` (ex. `2026-12-12T21:00:00+01:00`), `text` = légende, `assets [{"video": {"url": URL raw, "metadata": {"thumbnailOffset": ms}}}]`, `metadata {"tiktok": {"title": …, "isAiGenerated": false}}`.
-  - Buffer ne met pas l'étiquette TikTok « contenu de marque » : la vidéo garde « Publicité » à l'écran et `#ad` dans la légende (obligatoire).
+  - Ni Metricool ni Buffer ne mettent l'étiquette TikTok (choix de Hugo, 09/12/2026) : la vidéo garde « Publicité » à l'écran et `#ad` dans la légende (obligatoire).
 - Si ni Metricool ni Buffer ne peuvent publier → **mode manuel** : ne rien programmer, donner à Hugo le lien de téléchargement, la légende et l'heure.
 - **Pas de soumission** sur Content Rewards et **pas de rappels** (décision de Hugo, 08/12/2026). Personne ne se connecte à son compte Content Rewards.
 
