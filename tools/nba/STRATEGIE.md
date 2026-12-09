@@ -9,6 +9,12 @@ Mise à jour chaque lundi par le bilan (stats Metricool). Les sessions de fabric
 - **Clips (vraies images)** depuis le 08/12/2026 14h45 : vidéos de la campagne Prime Video, « Publicité » en petit, rien de Prime Video à l'écran, tags de la campagne dans la légende (voir README.md). Pas de soumission.
 - Objectif : **100 000 abonnés**. Étape 1 : 10 000 abonnés et 100 000 vues sur 30 jours → Programme de récompenses TikTok (seulement les vidéos originales de plus d'une minute).
 
+## Ce qui marche (mis à jour chaque matin)
+- **09/12/2026 : Pas encore assez de stats : on garde la stratégie actuelle.**
+- Metricool n'a qu'**1 jour** de stats (08/12) et **une seule vidéo NBA** : le clip « Le regard de Wemby » (08/12) : 192 vues, 7 likes, 0 commentaire, 0 partage. Les 3 vidéos originales et les 2 autres clips d'hier ne sont pas encore remontés.
+- Durée regardée, taux de fin et abonnés gagnés par vidéo : pas encore donnés par Metricool. Compte : 60 abonnés (07/12).
+- Vidéos du jour : rien ne change, on applique « Rétention », « Envies à toucher » et « Émotions ». Premier classement dès 3 jours de stats.
+
 ## Qui mettre en avant (ordre de priorité)
 1. **Wembanyama** (Spurs) : contres, dunks, tirs, gestes et regards en gros plan.
 2. Autres Français : Risacher, Sarr, Coulibaly, Gobert, Fofana, Salaün…
