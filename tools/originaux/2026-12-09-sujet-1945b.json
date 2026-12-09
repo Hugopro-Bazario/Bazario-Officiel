@@ -1,0 +1,35 @@
+{
+ "niche": "❓ Quiz « Devine le joueur »",
+ "date_label": "Devine le joueur",
+ "sources": [
+  "NBA.com (fiche joueur) : LeBron James né le 30/12/1984, choisi n°1 de la draft 2003, 41 ans",
+  "NBA.com (76ers, 2026-27) : 4 titres (Heat 2012 et 2013, Cavaliers 2016, Lakers 2020), meilleur marqueur de l'histoire de la NBA, signe aux 76ers pour 2026-27",
+  "NBA.com (patch 24e saison) : 1er joueur de l'histoire à jouer 24 saisons",
+  "StatMuse : 4 fois MVP, 4 titres, 4 fois MVP des Finales"
+ ],
+ "games": [],
+ "shorts": {
+  "special": {
+   "header": "❓ QUIZ NBA",
+   "hook": {
+    "title": "Devine le joueur 🧠",
+    "big": "3 INDICES",
+    "count": false,
+    "small": "du plus dur au plus facile",
+    "twist": "Réponse à la fin 👀"
+   },
+   "outro": "Tu l'avais trouvé ? 👇",
+   "emotion_choisie": "suspense + jeu (trouver avant la réponse), puis admiration",
+   "scenes": [
+    {"type": "fact", "label": "❓ INDICE 1", "big": "1984", "count": false,
+     "small": "Né dans l'Ohio, aux États-Unis", "small2": "Choisi n°1 de la draft à 18 ans"},
+    {"type": "fact", "label": "❓ INDICE 2", "big": "4 TITRES", "count": false,
+     "small": "avec 3 équipes différentes", "small2": "et 4 fois MVP de la saison"},
+    {"type": "fact", "label": "❓ INDICE 3", "big": "24E SAISON", "count": false,
+     "small": "Personne n'a joué aussi longtemps en NBA", "small2": "à 41 ans, avec les Sixers 🔔"},
+    {"type": "fact", "label": "✅ C'ÉTAIT…", "big": "LEBRON", "count": false,
+     "small": "LeBron James", "small2": "Le meilleur marqueur de l'histoire 👑"}
+   ]
+  }
+ }
+}
