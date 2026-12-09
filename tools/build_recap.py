@@ -262,6 +262,9 @@ if FMT == "nuit":
 else:
     assert 12.0 <= timeline[-1][2] <= 45.0, "format court : entre 12 et 45 s"
 data["timeline"] = timeline
+# č, š, ž… (Dončić, Şengün) : nos polices ne les ont pas → sans accent À L'ÉCRAN seulement (voir lettres.py, 09/12/2026)
+from lettres import latin
+data = latin(data)
 
 fonts = [
     ("Anton", 400, "node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2"),

@@ -13,6 +13,7 @@ Jamais d'images de match, jamais « Publicité » ni `#ad`, jamais de mention Pr
 
 ## Règles
 - Aucune image de match, aucun logo (NBA, équipes), aucune photo de joueur : seulement du texte, des chiffres et des formes dessinées par `recap.js`.
+- Noms avec č, ć, š, ž, Ş… (Dončić, Jokić, Şengün) : les écrire normalement dans data.json ; nos polices ne les ont pas, donc build_recap.py, les sous-titres de voix.py et carrousel.py les affichent sans accent (Doncic), comme la presse française (`tools/lettres.py`, depuis le 09/12/2026). Dans `voix`, garder le vrai nom.
 - Seulement des faits sûrs (scores, stats) tirés des données du jour ; dans le doute, ne pas l'écrire. Pas de paris, pas de cotes : `fav` vient de la probabilité de victoire des données, écrite « Favori : Équipe NN % ».
 - Durée **toujours plus de 60 s** (`build_recap.py` refuse sinon). Musique originale (`audio_recap.py`) et voix off naturelle (section « Voix off »).
 - Publication avec **Buffer** (pas de limite par mois, 10 posts en attente au plus) ; Metricool seulement si Buffer refuse (20 publications par mois civil).

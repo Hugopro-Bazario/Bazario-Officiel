@@ -27,7 +27,7 @@ data.json :
 Conseillé : 5 à 7 images (cover, tables, 1 ou 2 fact, end). Une idée par image, textes courts.
 Les couleurs et les surnoms des équipes viennent de TEAMS dans build_recap.py.
 """
-import ast, base64, glob, json, math, os, pathlib, sys, unicodedata
+import ast, base64, glob, json, math, os, pathlib, sys
 
 from PIL import Image
 
@@ -44,24 +44,9 @@ def teams():
     raise SystemExit("TEAMS introuvable dans build_recap.py")
 
 
-KEEP, EXTRA = set("ıŒœ"), {"Ł": "L", "ł": "l", "Đ": "D", "đ": "d", "Ħ": "H", "ħ": "h"}
+from lettres import latin   # č, ć, š… : sans accent (Dončić → Doncic), voir lettres.py
+
 CHANGED = {}
-
-
-def latin(x):
-    """Les polices (Anton, Space Grotesk) n'ont que les lettres du français : č, ć, š, ž… seraient mal dessinées.
-    On les écrit sans accent (Dončić → Doncic, Jokić → Jokic), comme dans la presse française."""
-    if isinstance(x, dict):
-        return {k: latin(v) for k, v in x.items()}
-    if isinstance(x, list):
-        return [latin(v) for v in x]
-    if not isinstance(x, str):
-        return x
-    out = "".join(c if not ("\u0100" <= c <= "\u024f") or c in KEEP else
-                  EXTRA.get(c) or "".join(k for k in unicodedata.normalize("NFD", c) if not unicodedata.combining(k)) for c in x)
-    if out != x:
-        CHANGED[x] = out
-    return out
 
 
 def check(data, T):
@@ -278,7 +263,7 @@ def browser(pw):
 def main():
     if len(sys.argv) < 3:
         raise SystemExit(__doc__)
-    data = latin(json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")))
+    data = latin(json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")), CHANGED)
     out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
     T = teams()
     errs = check(data, T)

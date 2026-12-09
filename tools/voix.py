@@ -44,6 +44,7 @@ mot plus simple (ex. « filent » → « vont ») et relancer une fois.
 """
 import argparse, difflib, json, os, re, subprocess, sys, tempfile, unicodedata, wave
 import numpy as np
+from lettres import latin   # sous-titres : lettres absentes de la police Anton (lettres.py)
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 SR = 24000
@@ -380,7 +381,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             e = g[wi + 1][1] if wi + 1 < len(g) else end_g
             words = []
             for wj, (d2, _, _) in enumerate(g):
-                d2 = d2.upper().replace("{", "(").replace("}", ")")
+                d2 = latin(d2).upper().replace("{", "(").replace("}", ")")   # č, š… : sans accent à l'écran (lettres.py)
                 words.append(r"{\c&H0AD6FF&\fscx112\fscy112}" + d2 + r"{\c&HFFFFFF&\fscx100\fscy100}" if wj == wi else d2)
             lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(e)},Sub,,0,0,0,,"
                          + r"{\an5\pos(540," + str(SUB_Y) + r")}" + " ".join(words))
