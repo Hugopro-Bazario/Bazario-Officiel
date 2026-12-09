@@ -1,0 +1,25 @@
+# Leçons des tâches TikTok (auto-amélioration)
+
+Demande de Hugo (09/12/2026) : à chaque fois, s'améliorer dans tout, selon les situations.
+**Toutes les tâches TikTok lisent ce fichier au début et l'appliquent.** À la fin de chaque tâche, l'auto-bilan ajoute les vraies leçons ici.
+Le bilan du lundi transforme les leçons confirmées en règles (README.md, ORIGINAUX.md, STRATEGIE.md) et range ce fichier (60 lignes au plus).
+
+## Comment écrire une leçon
+- Une ligne : `- JJ/MM (tâche) : situation → règle pour la prochaine fois` (+ « → appliqué dans X » si déjà mis dans un guide).
+- Seulement du vécu vérifié : une erreur, un raté évité de justesse, une correction, une situation nouvelle, ou quelque chose qui a très bien marché (avec les chiffres).
+- 1 à 3 leçons par tâche au plus. Pas de doublon : si la leçon existe déjà, ajoute « (encore le JJ/MM) » à sa ligne.
+- Jamais : changer les horaires, le nombre de vidéos, les règles de la campagne ou ce que Hugo a accepté. Code des outils : seulement une petite correction testée (aperçu regardé, contrôles OK) ; sinon, l'écrire ici comme proposition.
+
+## Auto-bilan (fin de chaque tâche, 3 questions)
+1. Qu'est-ce qui a raté ou failli rater ?
+2. Qu'est-ce que j'ai dû corriger (fait, cadrage, texte, son, publication) ?
+3. Quelle situation nouvelle ai-je rencontrée, et qu'ai-je décidé ?
+
+## Leçons
+- 08/12 (clips) : le cadre rate le ballon au moment du panier → cadre guidé par la version verticale de la campagne (`vsrc`), anticipation 0,3 s, alertes « HORS CADRE » → appliqué dans README.md.
+- 09/12 (clips) : un point rouge « HORS CADRE » sur le logo au centre du terrain = faux ballon → on peut l'ignorer après avoir regardé la planche.
+- 09/12 (clips) : « 31 points pour le Français » écrit d'après l'incrustation TV du 3e quart-temps ; Wemby a fini à 40 → toujours vérifier les stats finales (`game_stats`) avant d'écrire un chiffre → appliqué dans README.md (clip 6 refait).
+- 09/12 (originaux) : la 1re image des vidéos était vide (l'accroche arrivait après 0,2 s) → accroche déjà à l'écran à la 1re image (recap.js, HOOK0) ; toujours regarder l'aperçu à 0 s → appliqué.
+- 09/12 (toutes) : nuit du 9 au 10 sans match (pause avant la finale de la NBA Cup) → règle « Soir ou nuit sans match » → appliqué dans ORIGINAUX.md.
+- 09/12 (clips) : un clip d'un match d'il y a 4 jours marche mieux s'il est relié à l'actu du jour (ex. Tatum : « et cette nuit, 33 points pour aller en finale ») → dans la légende, relier le clip à la dernière nouvelle vraie du joueur.
+- 09/12 (clips) : modifier un post Metricool change son ID → mettre à jour `metricool_id` dans journal.json à chaque modification.

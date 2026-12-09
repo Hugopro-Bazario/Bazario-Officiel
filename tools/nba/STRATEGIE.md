@@ -1,6 +1,7 @@
 # Stratégie TikTok NBA en français
 
 Mise à jour chaque lundi par le bilan (stats Metricool). Les sessions de fabrication lisent ce fichier avant de choisir les actions.
+Auto-amélioration : toutes les tâches lisent aussi **LECONS.md** (leçons des tâches précédentes) et y ajoutent leurs leçons à la fin ; le bilan du lundi les transforme en règles ici.
 
 ## Cap (depuis le 08/12/2026 midi)
 - Compte **100 % NBA en français** (toute la NBA : les stars, Wemby et les Français). Vidéos originales sans pub (ORIGINAUX.md) + 3 clips de vraies images (README.md).
@@ -20,6 +21,17 @@ Mise à jour chaque lundi par le bilan (stats Metricool). Les sessions de fabric
 2. Autres Français : Risacher, Sarr, Coulibaly, Gobert, Fofana, Salaün…
 3. Superstars : LeBron, Curry, Dončić, Gilgeous-Alexander, Jokić, Antetokounmpo, Cooper Flagg.
 4. Fins de match serrées, buzzer-beaters, gros contres, alley-oops.
+
+## Situations (que faire quand…) — à adapter à chaque fois
+- **Grand événement à venir** (finale, Noël NBA, All-Star, playoffs) : la veille à 21h00 « À ne pas rater » (suspense), le jour même « Ce soir », le lendemain 8h30 le résultat en accroche.
+- **Nuit sans match** : ORIGINAUX.md, « Soir ou nuit sans match ». Jamais de créneau vide si on a du vrai à dire.
+- **Exploit historique** (50 points ou plus, record, fin de match folle) : en accroche partout ce jour-là (8h30, 18h30, et un clip si la campagne a les images).
+- **Wemby ou un Français brille** : priorité (fierté 🇫🇷), même si un autre joueur a un peu plus de points.
+- **Blessure d'une star** : seulement si c'est officiel, avec respect ; jamais d'image de blessure, jamais de moquerie.
+- **Transfert ou grosse nouvelle** : seulement si c'est sûr (source officielle), dans la vidéo de 8h30 ; jamais de rumeur.
+- **Vidéo qui marche très fort** (2 fois plus de vues ou d'abonnés que la moyenne) : refaire le même angle ou la même émotion le lendemain, sur un autre fait (« Ce qui marche »).
+- **Outil en panne ou compte déconnecté** : publier ce qui est prêt et sûr, puis dire à Hugo quoi reconnecter (1 ligne).
+- **Situation nouvelle** : décider le plus raisonnable et vrai, puis l'écrire dans LECONS.md pour la prochaine fois.
 
 ## Montage
 - Accroche en grand dès la 1re seconde (le chiffre le plus fou, ou Wemby / un Français).
@@ -102,3 +114,4 @@ TikTok lit la légende, le titre, les hashtags **et le texte à l'écran** pour 
 - 08/12/2026 (16h20) : ajout de la section « Émotions » (mini-histoire, fierté, suspense, débat, rituels) à la demande de Hugo.
 - 08/12/2026 (17h45) : clips en **plein écran** (cadre qui suit l'action) ; le clip Wemby de 22h30 refait ainsi. Ajout « Rétention », « Envies à toucher » et « Tester et garder ce qui marche » (Hugo veut une stratégie poussée qui touche les gens et s'adapte).
 - 09/12/2026 (9h30) : **Émotions** renforcées à la demande de Hugo (adrénaline, choc, suspense, revanche, joie ; une émotion choisie avant le montage). Label TikTok « Collaboration commerciale » retiré des clips (choix de Hugo).
+- 09/12/2026 (9h50) : **auto-amélioration** mise en place à la demande de Hugo (LECONS.md lu et complété par chaque tâche, rangé par le bilan du lundi) + section « Situations ».
