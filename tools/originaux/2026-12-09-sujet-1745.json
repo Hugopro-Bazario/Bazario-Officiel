@@ -1,0 +1,38 @@
+{
+ "niche": "📖 Histoire d'un joueur",
+ "date_label": "Légende 🇫🇷",
+ "sources": [
+  "NBA.com (Spurs, 11/11/2019) : Parker choisi 28e en 2001 à 19 ans, 4 titres avec les Spurs, MVP des Finales 2007, 1er Européen à le gagner, n°9 retiré",
+  "NBA.com Spurs « Tony Parker Hall of Fame » : 4 titres (2003, 2005, 2007, 2014)",
+  "ESPN (11/11/2019) : 4 titres avec Duncan et Ginóbili, 1er Européen MVP des Finales en 2007",
+  "Hall of Fame : intronisé le 13/08/2023 (heure US)",
+  "Finale de la NBA Cup Spurs-Celtics : vendredi 11/12 20h00 ET = samedi 12/12 2h00 à Paris (NBA.com, déjà vérifié le 09/12)"
+ ],
+ "games": [],
+ "shorts": {
+  "special": {
+   "header": "📖 L'HISTOIRE D'UN JOUEUR",
+   "hook": {
+    "title": "Tony Parker",
+    "big": "28E CHOIX",
+    "count": false,
+    "small": "de la draft 2001, à 19 ans 🇫🇷",
+    "twist": "…puis 4 titres NBA 🏆"
+   },
+   "outro": "Le plus grand Français de la NBA ? 👇",
+   "emotion_choisie": "fierté 🇫🇷 + admiration (de 28e choix à la légende)",
+   "scenes": [
+    {"type": "fact", "label": "📜 DRAFT 2001", "big": "28E", "count": false,
+     "small": "27 joueurs choisis avant lui", "small2": "Les Spurs le prennent à 19 ans 🇫🇷"},
+    {"type": "fact", "label": "🏆 CHAMPION NBA", "big": "4 TITRES", "count": false,
+     "small": "2003, 2005, 2007 et 2014", "small2": "avec Tim Duncan et Manu Ginóbili"},
+    {"type": "fact", "label": "🥇 FINALES 2007", "big": "MVP", "count": false,
+     "small": "Meilleur joueur des Finales NBA", "small2": "Le 1er Européen de l'histoire 🇪🇺"},
+    {"type": "fact", "label": "🐐 LÉGENDE", "big": "N°9", "count": false,
+     "small": "Son maillot retiré par les Spurs (2019)", "small2": "Hall of Fame en 2023 🏆"},
+    {"type": "fact", "label": "🇫🇷 ET MAINTENANT", "big": "WEMBY", "count": false,
+     "small": "Un autre Français fait rêver les Spurs", "small2": "Finale de la NBA Cup : samedi 2h00 🏆"}
+   ]
+  }
+ }
+}
