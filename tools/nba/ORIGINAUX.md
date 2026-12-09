@@ -65,7 +65,7 @@ Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mi
 |---|---|---|---|
 | 12h30 | `francais` | Les Français de la nuit (5 au plus, le meilleur en accroche), ~12-14 s | aucun Français n'a joué → `joueur` avec le 2e meilleur joueur |
 | 18h30 | `joueur` | Le joueur de la nuit : son match, puis **lui en grand** (ses chiffres un par un + l'émotion), puis le top 3 des marqueurs, ~21 s | — |
-| 21h00 | `cesoir` | Les matchs de ce soir et de cette nuit, heure de Paris, favoris, ~12-14 s | aucun match → pas de vidéo, le dire |
+| 21h00 | `cesoir` | Les matchs de ce soir et de cette nuit, heure de Paris, favoris, ~12-14 s | aucun match ce soir → **le prochain grand match** (voir « Soir ou nuit sans match ») ; rien d'important à venir → pas de vidéo, le dire |
 
 - `joueur` prend le 1er de `top` (pour un autre joueur : le mettre en premier dans `top`, son match doit être dans `games` avec sa `star`).
 - Accroche : clé facultative `"shorts": {"cesoir": {"hook": {"big": "DEMI-FINALES", "small": "Wemby et les Spurs à 3h30 🔥"}}}` (aussi `title1`, `title2`, `header`, `outro`, `date_label`). Mettre en avant Wembanyama et les Français quand ils jouent.
@@ -74,6 +74,13 @@ Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mi
 - Depuis le 08/12/2026 (18h) : l'accroche (le gros chiffre) arrive **dès la 1re seconde**, chaque scène avance doucement (rien n'est figé), et la fin « Abonne-toi » est **courte** (2,5 s ; 3 s pour la vidéo de 8h30, qui reste au-dessus de 60 s).
 - Fabrication et contrôles : comme plus haut (`render.py preview` → regarder, `render.py full`, `audio_recap.py`, ffmpeg). Durée 12 à 45 s, 1080x1920, son, signature visible.
 - Fichier : `videos/originaux/<format>-AAAA-MM-JJ.mp4`.
+
+## Soir ou nuit sans match (ex. 9 → 10 déc. 2026 : pause avant la finale de la NBA Cup)
+On ne laisse pas un créneau vide si on peut faire une vraie vidéo, **toujours vraie** : dire clairement « cette semaine », « vendredi »… et ne **jamais** faire passer un ancien match pour un match de la nuit.
+- **21h00 `cesoir`, aucun match ce soir** → le prochain grand match (ex. la finale) : `tonight.games` = ce match (`time` = heure de Paris, ex. « 2h00 », et le jour dans `title`), `tonight.label` « 🏆 LA FINALE », `tonight.title` « NBA Cup · nuit de vendredi à samedi », `tonight.notes` = 1 ou 2 faits vrais qui donnent envie (ex. « Wemby 40 pts en quart, 35 en demie 🇫🇷 ») ; accroche `shorts.cesoir.hook` (ex. big « VENDREDI 2H00 », small « Wemby 🆚 Tatum : la finale 🔥 »), `shorts.cesoir.header` « ⏰ À NE PAS RATER ». Émotion : suspense + rivalité (« Team Wemby ou team Tatum ? 👇 », « Enregistre pour ne rien rater ⏰ »).
+- **8h30, aucun match terminé cette nuit** → « La NBA en 1 minute » spéciale, plus de 60 s comme d'habitude : `title1` « LA NBA », `title2` « EN 1 MINUTE ⏱️ », `date_label` honnête (ex. « Avant la finale »), accroche = l'événement qui arrive ; `games` = les derniers grands matchs (ex. les 2 demi-finales) avec un `tag` qui dit quand (« Mardi · demi-finale ») ; `facts` = 2 ou 3 chiffres fous des derniers jours (avec le jour) ; `top` = meilleurs marqueurs des derniers jours ; `tonight` = le prochain grand match. Légende : « La NBA en 1 minute ⏱️🏀 » puis l'événement qui arrive.
+- **12h30 `francais` / 18h30 `joueur`, aucun match la nuit d'avant** → mêmes formats sur **les derniers jours** : `date_label` « Cette semaine », `header` « 🇫🇷 LES FRANÇAIS CETTE SEMAINE » / « 🔥 LE JOUEUR DE LA SEMAINE » (le plus gros match des derniers jours, avec son jour).
+- S'il n'y a vraiment rien de neuf et de vrai à dire : pas de vidéo, et le dire dans le rapport.
 
 Légendes types (vérifier chaque chiffre ; référencement et émotions dans STRATEGIE.md : 1re ligne = mot-clé cherché, puis l'émotion du jour, tutoiement, une question qui demande l'avis ; 3 à 5 hashtags) :
 ```
