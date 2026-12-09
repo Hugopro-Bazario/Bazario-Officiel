@@ -3,6 +3,12 @@
 Usage : python3 build_recap.py data.json sortie.html [format]
   format = nuit (défaut : « La nuit NBA en 1 minute », plus de 60 s)
          | joueur (le joueur de la nuit, ~21 s) | francais (les Français cette nuit, ~12-14 s) | cesoir (les matchs de ce soir, ~12-14 s)
+         | special (sujets NBA en plus : record, histoire, classement, débat ; scènes au choix, 12-45 s) :
+           "shorts": {"special": {"title1", "title2", "header", "hook", "outro", "date_label",
+             "scenes": [{"type": "fact", "label", "big", "small", "small2", "count"},
+                        {"type": "top", "title": "🏆 …", "unit": "pts", "list": [{"name", "abbr", "pts"}], "note"},
+                        {"type": "duel", "label": "🔥 LE DUEL", "a": {"name", "abbr"}, "b": {...},
+                         "rows": [["POINTS", "40", "33"], ...] (3 ou 4 lignes), "low": [false, ...], "question": "…"}]}}
 Écrit aussi sortie.timeline.json (scènes, pour la musique).
 Signature « @cosmozoom.tv » sur toutes les images (clé "signature" pour la changer).
 Réglages facultatifs par format : "shorts": {"cesoir": {"hook": {...}, "title1": "...", "title2": "...", "header": "...", "outro": "...", "date_label": "..."}}
@@ -40,7 +46,7 @@ tools = pathlib.Path(__file__).resolve().parent
 data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 out = pathlib.Path(sys.argv[2])
 FMT = sys.argv[3] if len(sys.argv) > 3 else "nuit"
-assert FMT in ("nuit", "joueur", "francais", "cesoir"), "format inconnu"
+assert FMT in ("nuit", "joueur", "francais", "cesoir", "special"), "format inconnu"
 data.setdefault("signature", "@cosmozoom.tv")
 if FMT == "nuit":
     # réglages propres à la vidéo de 8h30 (ex. "tonight" = la finale de vendredi quand il n'y a pas de match ce soir,
@@ -54,6 +60,7 @@ else:
         if _k in _sh:
             data[_k] = _sh[_k]
 
+data.setdefault("games", [])
 for g in data["games"]:
     for side in ("away", "home"):
         t = g[side]
@@ -133,6 +140,7 @@ else:
         "joueur": {"title1": "LE JOUEUR", "title2": "DE LA NUIT 🔥", "header": "🔥 LE JOUEUR DE LA NUIT"},
         "francais": {"title1": "LES FRANÇAIS", "title2": "CETTE NUIT 🇫🇷", "header": "🇫🇷 LES FRANÇAIS EN NBA"},
         "cesoir": {"title1": "CE SOIR", "title2": "EN NBA ⏰", "header": "⏰ CE SOIR EN NBA", "date_label": "Ce soir"},
+        "special": {"title1": "LE DÉBAT", "title2": "DU JOUR 🔥", "header": "🔥 NBA EN FRANÇAIS"},
     }
     conf = dict(SHORT[FMT])
     conf.update((data.get("shorts") or {}).get(FMT) or {})
@@ -162,6 +170,35 @@ else:
         data["games"] = []
         add("s00_intro", 3.0, "intro")
         add("s01_french", max(7.0, min(8.0, 5.0 + 0.6 * len(data["french"]))), "french")
+    elif FMT == "special":
+        scenes = conf.get("scenes") or []
+        assert scenes, "special : il faut au moins une scène (fact, top ou duel)"
+        data["hook"] = conf.get("hook") or data.get("hook")
+        assert data.get("hook"), "special : il faut une accroche (hook)"
+        data["games"], data["facts"], data["duels"] = [], [], []
+        add("s00_intro", 3.0, "intro")
+        for sc in scenes:
+            typ = sc.get("type")
+            if typ == "fact":
+                data["facts"].append(sc)
+                add(f"s{len(timeline):02d}_fact", float(sc.get("dur", 4.0)), "fact", len(data["facts"]) - 1)
+            elif typ == "top":
+                for p in sc["list"]:
+                    p.setdefault("team", TEAMS[p["abbr"]][0]); p.setdefault("color", TEAMS[p["abbr"]][1])
+                data["top"], data["top_title"], data["top_unit"] = sc["list"][:4], sc.get("title"), sc.get("unit", "pts")
+                if sc.get("note"):
+                    data["top_note"] = sc["note"]
+                add(f"s{len(timeline):02d}_top", float(sc.get("dur", 6.5)), "top")
+            elif typ == "duel":
+                for side in ("a", "b"):
+                    pl = sc[side]
+                    if pl.get("abbr") in TEAMS:
+                        pl.setdefault("team", TEAMS[pl["abbr"]][0]); pl.setdefault("color", TEAMS[pl["abbr"]][1])
+                assert 1 <= len(sc.get("rows", [])) <= 4, "duel : 1 à 4 lignes de stats"
+                data["duels"].append(sc)
+                add(f"s{len(timeline):02d}_duel{len(sc['rows'])}", float(sc.get("dur", 4.2 + 0.5 * len(sc["rows"]))), "duel", len(data["duels"]) - 1)
+            else:
+                raise SystemExit(f"special : type de scène inconnu {typ!r} (fact, top, duel)")
     else:  # cesoir
         assert tn.get("games"), "aucun match ce soir"
         n = len(tn["games"])

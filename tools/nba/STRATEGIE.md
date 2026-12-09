@@ -22,6 +22,10 @@ Auto-amélioration : toutes les tâches lisent aussi **LECONS.md** (leçons des 
 3. Superstars : LeBron, Curry, Dončić, Gilgeous-Alexander, Jokić, Antetokounmpo, Cooper Flagg.
 4. Fins de match serrées, buzzer-beaters, gros contres, alley-oops.
 
+## Une seule niche : la NBA (choix de Hugo, 09/12/2026)
+- Plusieurs niches sur le même compte font baisser les vues : TikTok classe chaque compte et montre ses vidéos aux gens intéressés par ce sujet. **@cosmozoom.tv reste 100 % NBA.**
+- Pour toucher plus de monde, on élargit **dans la NBA** : records, histoire, classements, débats (format `special` de ORIGINAUX.md), en plus des matchs. Jamais d'autre sport ni d'autre sujet.
+
 ## Situations (que faire quand…) — à adapter à chaque fois
 - **Grand événement à venir** (finale, Noël NBA, All-Star, playoffs) : la veille à 21h00 « À ne pas rater » (suspense), le jour même « Ce soir », le lendemain 8h30 le résultat en accroche.
 - **Nuit sans match** : ORIGINAUX.md, « Soir ou nuit sans match ». Jamais de créneau vide si on a du vrai à dire.
@@ -133,3 +137,4 @@ TikTok lit la légende, le titre, les hashtags **et le texte à l'écran** pour 
 - 09/12/2026 (9h30) : **Émotions** renforcées à la demande de Hugo (adrénaline, choc, suspense, revanche, joie ; une émotion choisie avant le montage). Label TikTok « Collaboration commerciale » retiré des clips (choix de Hugo).
 - 09/12/2026 (9h50) : **auto-amélioration** mise en place à la demande de Hugo (LECONS.md lu et complété par chaque tâche, rangé par le bilan du lundi) + section « Situations ».
 - 09/12/2026 (10h25) : on copie **les gros comptes** (section dédiée) : 1re image en mouvement, accroches « tu » / histoire / choc, enjeu tout de suite, **sous-titres du commentateur** sur les clips (clip 6 v3 en test à 16h00).
+- 09/12/2026 (14h40) : **une seule niche (NBA)** confirmée par Hugo ; nouveaux sujets NBA en plus (records, histoire, classements, débats) avec le format `special` (scène « duel »).

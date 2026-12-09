@@ -63,6 +63,7 @@ TL.forEach((s, i) => {
   if (s[3] === 'game') IMPACTS.push([s[1] + 1.45, 8]);
   if (s[3] === 'star') IMPACTS.push([s[1] + 1.05, 8]);
   if (s[3] === 'fact') IMPACTS.push([s[1] + 0.7, 11]);
+  if (s[3] === 'duel') ((D.duels || [])[s[4]] || {rows: []}).rows.forEach((r, j) => IMPACTS.push([s[1] + 0.6 + 0.5 * j, 9]));
 });
 function shake(t) {
   let x = 0, y = 0;
@@ -288,7 +289,7 @@ function drawStar(lt, d, t, gi = 0) {
 function drawTop(lt, d, t) {
   const a = sceneAlpha(lt, d);
   ctx.save(); ctx.globalAlpha = a;
-  slam('🔥 LE TOP DE LA NUIT', W / 2, 420, font(400, 96, 'A'), WHITE, lt, 0, 960, 0);
+  slam(D.top_title || '🔥 LE TOP DE LA NUIT', W / 2, 420, font(400, 96, 'A'), WHITE, lt, 0, 960, 0);
   const mx = Math.max(...D.top.map(p => p.pts));
   D.top.forEach((p, j) => {
     const y = 520 + j * 250, k = eo((lt - .3 - j * .3) / .45), off = (1 - k) * 200;
@@ -302,7 +303,7 @@ function drawTop(lt, d, t) {
     const pr = eo((lt - .5 - j * .3) / .9), bw = 560 * (p.pts / mx) * pr;
     rr(60, y + 130, Math.max(bw, 1), 70, 20, p.color || YEL, k, j === 0 ? 24 : 0);
     if (pr > 0 && pr < 1) rr(60 + Math.max(bw, 1) - 40, y + 130, 40, 70, 20, 'rgba(255,255,255,0.35)', k);
-    txt(`${Math.round(p.pts * pr)} pts`, 80 + Math.max(bw, 1), y + 186, font(400, 64, 'A'), YEL, 'left', 0, k, j === 0 ? 20 : 0);
+    txt(`${Math.round(p.pts * pr)} ${D.top_unit || 'pts'}`, 80 + Math.max(bw, 1), y + 186, font(400, 64, 'A'), YEL, 'left', 0, k, j === 0 ? 20 : 0);
   });
   if (D.top_note && lt > 2.6) {
     const k3 = back((lt - 2.6) / .35), y3 = 520 + D.top.length * 250 + 90;
@@ -399,6 +400,49 @@ function drawFact(lt, d, t, i) {
   ctx.restore();
 }
 
+// deux joueurs face à face (clé "duels", format « special ») : lignes de stats qui claquent une par une,
+// le meilleur chiffre de chaque ligne en jaune, puis la question du débat
+function drawDuel(lt, d, t, i) {
+  const f = (D.duels || [])[i] || {}, a = sceneAlpha(lt, d), A = f.a || {}, B = f.b || {}, rows = f.rows || [];
+  ctx.save(); ctx.globalAlpha = a;
+  slam(f.label || '🔥 LE DUEL', W / 2, 420, font(400, 104, 'A'), WHITE, lt, 0, 960, 0);
+  const kn = eo((lt - .2) / .4), vs = 1 + 0.16 * pulse(t);
+  [[A, W / 4, -1], [B, 3 * W / 4, 1]].forEach(([P, x, side]) => {
+    const off = (1 - kn) * 240 * side;
+    txt(String(P.name || '').toUpperCase(), x + off, 560, font(400, 70, 'A'), WHITE, 'center', 450, kn);
+    txt(P.team || '', x + off, 610, font(600, 34, 'S'), GREY, 'center', 450, kn);
+    rr(x - 150 + off, 632, 300, 10, 5, P.color || YEL, kn, 12, P.color || YEL);
+  });
+  ctx.save(); ctx.translate(W / 2, 560); ctx.scale(vs, vs); txt('🆚', 0, 0, font(400, 64, 'A'), WHITE, 'center', 0, kn); ctx.restore();
+  const num = v => parseFloat(String(v).replace(',', '.').replace(/[^\d.\-]/g, ''));
+  rows.forEach((r, j) => {
+    const [lab, va, vb] = r, tj = .45 + j * .5, k = back((lt - tj) / .35), kk = clamp(k, 0, 1), y = 760 + j * 150;
+    if (lt < tj) return;
+    const na = num(va), nb = num(vb), low = !!(f.low || [])[j];
+    const win = (isNaN(na) || isNaN(nb) || na === nb) ? 0 : ((na > nb) !== low ? -1 : 1);
+    rr(60, y - 70, W - 120, 124, 26, 'rgba(255,255,255,0.06)', kk);
+    txt(String(lab).toUpperCase(), W / 2, y + 12, font(700, 32, 'S'), GREY, 'center', 300, kk);
+    const q = lt - (tj + .15), sc = (q >= 0 && q < .3) ? 1 + 0.22 * Math.exp(-q / .07) : 1;
+    [[va, W / 4, -1], [vb, 3 * W / 4, 1]].forEach(([v, x, side]) => {
+      const best = win === side;
+      ctx.save(); ctx.translate(x, y + 30); ctx.scale(best ? sc : 1, best ? sc : 1);
+      txt(String(v), 0, 0, font(400, 96, 'A'), best ? YEL : WHITE, 'center', 380, best || !win ? kk : kk * 0.55, best ? 26 : 0, 'rgba(255,214,10,0.75)');
+      ctx.restore();
+    });
+  });
+  if (f.question) {
+    const tq = .45 + rows.length * .5 + .4;
+    if (lt > tq) {
+      const k3 = back((lt - tq) / .35), y3 = 760 + rows.length * 150 + 40;
+      ctx.save(); ctx.translate(W / 2, y3); ctx.scale(clamp(k3, 0, 1.2), clamp(k3, 0, 1.2));
+      rr(-440, -60, 880, 120, 30, 'rgba(255,214,10,0.16)', 1); rrStroke(-440, -60, 880, 120, 30, YEL, 3, 0.4 + 0.5 * pulse(t), 22);
+      txt(f.question, 0, 18, font(700, 50, 'S'), WHITE, 'center', 820);
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
 function drawOutro(lt, d, t) {
   const a = clamp(lt / .2, 0, 1), s = back(lt / .45) * (1 + 0.06 * pulse(t));
   ctx.save(); ctx.globalAlpha = a;
@@ -432,6 +476,7 @@ window.renderAt = function (t) {
   else if (type === 'french') drawFrench(lt, d, t);
   else if (type === 'tonight') drawTonight(lt, d, t);
   else if (type === 'fact') drawFact(lt, d, t, sc[4]);
+  else if (type === 'duel') drawDuel(lt, d, t, sc[4]);
   else if (type === 'outro') drawOutro(lt, d, t);
   ctx.restore();
   header(t);

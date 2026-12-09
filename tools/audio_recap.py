@@ -191,6 +191,10 @@ for s in tl:
     if s[3] == 'star':
         for j in range(3):
             put(fx, impact(False), s[1] + 1.05 + 0.22 * j, 0.45)
+    if s[3] == 'duel':   # une ligne de stats qui claque (recap.js, drawDuel) ; nombre de lignes dans le nom « sNN_duelR »
+        nr = int(s[0].rsplit('duel', 1)[1] or 3)
+        for j in range(nr):
+            put(fx, impact(False), s[1] + 0.6 + 0.5 * j, 0.5)
 
 # ---------- mixage ----------
 duck = np.ones(N)  # la musique s'efface un peu à chaque grosse caisse (pompe)

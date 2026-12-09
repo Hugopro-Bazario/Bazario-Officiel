@@ -76,6 +76,23 @@ Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mi
 - Fabrication et contrôles : comme plus haut (`render.py preview` → regarder, `render.py full`, `audio_recap.py`, ffmpeg). Durée 12 à 45 s, 1080x1920, son, signature visible.
 - Fichier : `videos/originaux/<format>-AAAA-MM-JJ.mp4`.
 
+## Sujets NBA en plus : format `special` (choix de Hugo, 09/12/2026)
+Pour toucher plus de monde **sans quitter la NBA** : records, histoire, classements, débats. Format court (12 à 45 s), scènes au choix :
+`python3 tools/build_recap.py data.json page.html special`, avec dans data.json :
+```
+"shorts": {"special": {"title1": "LA FINALE", "title2": "LE DUEL 🔥", "header": "🏆 FINALE NBA CUP",
+  "hook": {"big": "FINALE", "small": "Wemby 🆚 Tatum : qui gagne ? 🔥"}, "date_label": "Avant la finale",
+  "scenes": [
+    {"type": "fact", "label": "🏆 LE RECORD", "big": "54", "small": "…", "small2": "…"},
+    {"type": "duel", "label": "🔥 EN DEMI-FINALE", "a": {"name": "Wembanyama", "abbr": "SAS"}, "b": {"name": "Tatum", "abbr": "BOS"},
+     "rows": [["POINTS", "35", "33"], ["REBONDS", "14", "10"], ["PANIERS À 3 PTS", "4", "7"]], "question": "Team Wemby ou team Tatum ? 👇"},
+    {"type": "top", "title": "🏆 LE TOP DE LA SEMAINE", "unit": "pts", "list": [{"name": "…", "abbr": "SAS", "pts": 40}]}]}}
+```
+- **Débat** (`duel`) : 2 joueurs, 3 ou 4 lignes de stats du **même** match ou de la **même** période (le dire dans `label`) ; le meilleur chiffre de chaque ligne passe en jaune tout seul (`"low": [false, true…]` si le plus petit est le meilleur) ; finir par la question.
+- **Record / histoire** (`fact`) : `label` « 🏆 LE RECORD » ou « 📜 L'HISTOIRE », avec la date ; seulement avec une source sûre (NBA.com, ESPN, AP, Basketball-Reference) vérifiée ce jour-là.
+- **Classement** (`top`) : 3 ou 4 joueurs, `title` et `unit` au choix (pts, rebonds, contres…), période claire (« de la semaine », « de la NBA Cup »).
+- Quand : à **21h00** quand le soir est pauvre (aucun match, ou rien d'important) ; à **12h30** quand aucun Français n'a joué ; ou quand c'est clairement plus fort que le format normal. Légende : 1re ligne = les noms des joueurs + le sujet (« Wembanyama 🆚 Tatum : le duel avant la finale »), question pour commenter.
+
 ## Soir ou nuit sans match (ex. 9 → 10 déc. 2026 : pause avant la finale de la NBA Cup)
 On ne laisse pas un créneau vide si on peut faire une vraie vidéo, **toujours vraie** : dire clairement « cette semaine », « vendredi »… et ne **jamais** faire passer un ancien match pour un match de la nuit.
 - **21h00 `cesoir`, aucun match ce soir** → le prochain grand match (ex. la finale) dans `shorts.cesoir.tonight` (le `tonight` normal reste la liste vide) : `games` = ce match (`time` = heure de Paris, ex. « 2h00 », et le jour dans `title`), `label` « 🏆 LA FINALE », `title` « NBA Cup · nuit de vendredi à samedi », `notes` = 2 faits vrais qui donnent envie (ex. « Wemby : 40 pts en quart, 35 en demie 🇫🇷 ») ; `shorts.cesoir` : `title1` « LA FINALE », `title2` « WEMBY 🆚 TATUM », `hook` (ex. big « SAMEDI 2H00 », small « Dans la nuit de vendredi à samedi ⏰ » : 20h00 ET le vendredi = **samedi 2h00** à Paris, jamais « vendredi 2h00 »), `header` « ⏰ À NE PAS RATER », `date_label` (jamais « Ce soir »), `outro` « Team Wemby ou team Tatum ? 👇 ». Émotion : suspense + rivalité (« Enregistre pour ne rien rater ⏰ » en légende).
