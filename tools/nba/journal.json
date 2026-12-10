@@ -244,5 +244,61 @@
   "mode": "buffer",
   "note": "Soirée spéciale du 09/12 (choix de Hugo) : remplace le quiz de 19h45 (même nombre de vidéos, limite TikTok). Giannis porte le n°7 au Heat (échange des Bucks, juillet 2026, vérifié sur le web). Dunk (2e QT, 2:46, 54-34 puis 56-34, passe de Klay Thompson) avec « ANTETOKOUNMPO » lisible sur le maillot, puis gros plan du n°7 ; panier en force (3e QT, 4:51, 73-65 puis 75-65), commentateur : « Andrew Wiggins qui peut trouver le bulldozer » ; fin du match (FINAL 108-105 à l'écran) et gros plan du n°7 ballon en main. Feuille de match officielle : Giannis 22 pts, 23 rebonds ; Heat 108-105 au Madison Square Garden (NBA Cup, nuit du 27 au 28/11, heure de Paris). Version verticale décalée (599 s contre 606 s) : voff [1.3, 0.63, -7.23] mesurés sur le son ; title_s 2,2 s pour voir le dunk. Rejetés : « Plus la faute » (2e QT, joueur pas lisible) et le panier à 95-94 (Bam Adebayo, n°13, pas Giannis malgré la transcription).",
   "emotion": "choc + rivalité (Giannis sous le maillot du Heat, victoire au Madison Square Garden)"
+ },
+ {
+  "n": 10,
+  "date": "2026-12-10",
+  "heure": "10:30",
+  "match": "Memphis Grizzlies vs. San Antonio Spurs (NBA Cup, demi-finale, 91-109)",
+  "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/63d00ec8-10a0-4659-89b0-21b3494de2dc.mp4",
+  "segments": [
+   [
+    152.4,
+    158.4
+   ],
+   [
+    169.2,
+    176.4
+   ],
+   [
+    158.45,
+    163.3
+   ]
+  ],
+  "titre": "Wembanyama : regarde ce spin 😳",
+  "fichier": "videos/nba/nba-10-wemby-spin-grizzlies.mp4",
+  "metricool_id": 461989760,
+  "tiktok": null,
+  "mode": "metricool",
+  "note": "Demi-finale du mardi 8/12 au FedExForum (bandeau « SEMIFINALS » à l'image). 2e quart-temps, 30-23 puis 32-23 : Wemby (n°1) part du fond, spin dans la raquette et dunk sur Cedric Coward (n°23, « COWARD » sur le maillot) ; ralenti de la télé (angle bas) ; réaction du banc des Spurs (n°10 les mains sur la tête) puis gros plan de Wemby. Mots du commentateur (faster-whisper medium) : « Mais c'est quoi cette action ? », « Qu'est-ce que la domination ? », « C'est ça la domination ». Stats AP : Wemby 35 pts, 14 rebonds ; Spurs 109-91 (FINAL à l'écran). Finale : 11/12 à 20h00 ET (NBA.com) = samedi 2h00 à Paris. title_s 2,3 s (dunk à 2,8 s) ; keys pour la passe du début, le ballon du ralenti, le banc et le gros plan final. HORS CADRE restant à 171,5-171,7 s : ballon tenu bas pendant le ralenti (pas le moment du panier).",
+  "emotion": "adrénaline + fierté 🇫🇷 (2 jours avant la finale)"
+ },
+ {
+  "n": 11,
+  "date": "2026-12-10",
+  "heure": "22:30",
+  "match": "Atlanta Hawks vs. Boston Celtics (NBA Cup, demi-finale, 97-111)",
+  "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/adf987ac-33a5-4c1c-a1bf-30313fbcdb9d.mp4",
+  "segments": [
+   [
+    261.6,
+    267.5
+   ],
+   [
+    274.4,
+    278.6
+   ],
+   [
+    267.6,
+    271.8
+   ]
+  ],
+  "titre": "Jayson Tatum : 3 secondes… 👀",
+  "fichier": "videos/nba/nba-11-tatum-buzzer-mi-temps.mp4",
+  "metricool_id": 461998398,
+  "tiktok": null,
+  "mode": "metricool",
+  "note": "Demi-finale du mardi 8/12 à la State Farm Arena (bandeau « SEMIFINALS »). Fin du 2e quart-temps, 3,2 s à jouer, 59-45 : Tatum (n°0) tire de presque mi-terrain (commentateur : « depuis le milieu du terrain ou un peu moins » ; AP : « from near midcourt ») et marque au buzzer : 62-45 à la mi-temps (AP). Puis ralenti de la télé (caméra derrière : tir en bas, panier en haut), puis fête des Celtics (Tatum, Scheierman n°55). Sous-titre : « Et il va déclencher… » (au moment du tir dans le ralenti). Stats AP : Tatum 33 pts dont 7 paniers à 3 pts (record de sa saison), 10 rebonds ; Celtics 111-97. title_s 3,1 s ; keys pour garder le tireur dans le cadre jusqu'au tir puis suivre le ballon vers le panier. HORS CADRE à 265,8-267,2 s : faux ballon (le vrai est déjà passé dans le panier vers 265,3 s).",
+  "emotion": "adrénaline + rivalité (Tatum face à Wemby en finale)"
  }
 ]
