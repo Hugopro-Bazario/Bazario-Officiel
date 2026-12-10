@@ -292,7 +292,8 @@ function drawStar(lt, d, t, gi = 0) {
   const tp = (D.top || []).find(p => p.name === s.name);
   slam(s.name.toUpperCase(), W / 2, 470, font(400, 118, 'A'), WHITE, lt, 0, 960, 0);
   const [w1, w2] = g.away.score > g.home.score ? [g.away, g.home] : [g.home, g.away];
-  const sub = `${w1.name} ${w1.score}-${w2.score} ${w2.name}` + (tp && tp.team !== w1.name && tp.team !== w2.name ? ` · ${tp.team}` : '');
+  // une équipe « Spurs · quart contre Dallas » (top des plus gros matchs, un joueur 2 fois) décrit un autre match : pas sous ce score
+  const sub = `${w1.name} ${w1.score}-${w2.score} ${w2.name}` + (tp && tp.team !== w1.name && tp.team !== w2.name && !String(tp.team).includes('·') ? ` · ${tp.team}` : '');
   txt(sub, W / 2, 548, font(600, 40, 'S'), GREY, 'center', 940, eo((lt - .2) / .35));
   const items = String(s.line || '').split(/[·•|,]/).map(x => x.trim()).filter(Boolean).slice(0, 3);
   const tw = 290, gap = 25, x0 = (W - (items.length * tw + (items.length - 1) * gap)) / 2;

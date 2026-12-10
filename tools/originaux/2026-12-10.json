@@ -1,0 +1,259 @@
+{
+ "title1": "LA NBA",
+ "title2": "EN 1 MINUTE ⏱️",
+ "date_label": "Avant la finale",
+ "hook": {
+  "title": "Wemby 🆚 Tatum",
+  "big": "75 🆚 60",
+  "count": false,
+  "small": "Leurs points en quart + demie 🔥",
+  "twist": "Samedi 2h00 : la finale 🏆"
+ },
+ "emotion": "Dont 20 pts au 1er quart-temps 🤯",
+ "games": [
+  {
+   "away": {
+    "abbr": "SAS",
+    "score": 109
+   },
+   "home": {
+    "abbr": "MEM",
+    "score": 91
+   },
+   "tag": "Mardi · demi-finale",
+   "star": {
+    "name": "Victor Wembanyama",
+    "line": "35 pts · 14 rbds · 3 contres",
+    "extra": "11 tirs réussis sur 24"
+   },
+   "note": "Les Spurs vont en finale 🏆",
+   "note2": "Castle 20 pts · Vassell 16 pts"
+  },
+  {
+   "away": {
+    "abbr": "BOS",
+    "score": 111
+   },
+   "home": {
+    "abbr": "ATL",
+    "score": 97
+   },
+   "tag": "Mardi · demi-finale",
+   "star": {
+    "name": "Jayson Tatum",
+    "line": "33 pts · 10 rbds · 7 paniers à 3 pts",
+    "extra": "7 sur 11 de loin"
+   },
+   "note": "Boston va en finale ☘️",
+   "note2": "Tatum de très loin à la mi-temps 😳"
+  }
+ ],
+ "facts": [
+  {
+   "label": "🤯 LE CHIFFRE FOU",
+   "big": "75 PTS",
+   "count": false,
+   "small": "Wemby en quart + demie…",
+   "small2": "40 contre Dallas, 35 contre Memphis 🇫🇷",
+   "after": 0
+  },
+  {
+   "label": "☘️ UNE PREMIÈRE",
+   "big": "1RE FINALE",
+   "count": false,
+   "small": "de NBA Cup pour les Celtics",
+   "small2": "Avant : un quart de finale (2023)",
+   "after": "fin"
+  },
+  {
+   "label": "😤 LA REVANCHE ?",
+   "big": "2E FINALE",
+   "count": false,
+   "small": "de suite pour les Spurs…",
+   "small2": "Battus par les Knicks l'an dernier",
+   "after": "fin"
+  }
+ ],
+ "top": [
+  {
+   "name": "Victor Wembanyama",
+   "abbr": "SAS",
+   "pts": 40,
+   "team": "Spurs · quart contre Dallas"
+  },
+  {
+   "name": "Cooper Flagg",
+   "abbr": "DAL",
+   "pts": 38,
+   "team": "Mavericks · quart contre San Antonio"
+  },
+  {
+   "name": "Victor Wembanyama",
+   "abbr": "SAS",
+   "pts": 35,
+   "team": "Spurs · demie contre Memphis"
+  },
+  {
+   "name": "Jayson Tatum",
+   "abbr": "BOS",
+   "pts": 33,
+   "team": "Celtics · demie contre Atlanta"
+  }
+ ],
+ "top_title": "🔥 LES PLUS GROS MATCHS",
+ "top_note": "Quarts et demies · NBA Cup 2026",
+ "french": [],
+ "french_info": "Aucun match NBA dans la nuit du 9 au 10 déc. (mercredi 9 sans match, pause avant la finale) : aucun Français n'a joué. Derniers matchs : demi-finales du mardi 8 (Wembanyama 35 pts, 14 rbds), quarts de finale (Wembanyama 40 pts contre Dallas).",
+ "tonight": {
+  "title": "13 matchs cette nuit (heure de Paris)",
+  "games": [
+   {
+    "time": "1h30",
+    "away": "CLE",
+    "home": "MIA"
+   },
+   {
+    "time": "2h00",
+    "away": "POR",
+    "home": "DAL"
+   },
+   {
+    "time": "3h00",
+    "away": "OKC",
+    "home": "PHX"
+   },
+   {
+    "time": "4h00",
+    "away": "DEN",
+    "home": "GSW"
+   }
+  ],
+  "all_games": [
+   {
+    "time": "1h00",
+    "away": "CHI",
+    "home": "ORL"
+   },
+   {
+    "time": "1h00",
+    "away": "NYK",
+    "home": "CHA"
+   },
+   {
+    "time": "1h00",
+    "away": "IND",
+    "home": "WAS"
+   },
+   {
+    "time": "1h00",
+    "away": "DET",
+    "home": "PHI"
+   },
+   {
+    "time": "1h30",
+    "away": "CLE",
+    "home": "MIA"
+   },
+   {
+    "time": "1h30",
+    "away": "NOP",
+    "home": "BKN"
+   },
+   {
+    "time": "2h00",
+    "away": "POR",
+    "home": "DAL"
+   },
+   {
+    "time": "2h00",
+    "away": "TOR",
+    "home": "MIL"
+   },
+   {
+    "time": "3h00",
+    "away": "OKC",
+    "home": "PHX"
+   },
+   {
+    "time": "4h00",
+    "away": "DEN",
+    "home": "GSW"
+   },
+   {
+    "time": "4h00",
+    "away": "UTA",
+    "home": "LAL"
+   },
+   {
+    "time": "4h00",
+    "away": "MIN",
+    "home": "SAC"
+   },
+   {
+    "time": "4h30",
+    "away": "HOU",
+    "home": "LAC"
+   }
+  ],
+  "info": "Jeudi 10 déc. (heure US) : 13 matchs de saison régulière, de 19h00 à 22h30 ET = de 1h00 à 4h30 (Paris), vendredi 11. Pas de match pour les Spurs, Celtics, Hawks et Grizzlies. 'games' = 4 affiches choisies le matin (à revoir à 21h00) ; 'all_games' = les 13. Sources : legz.com.au (heures UTC, rangées par date US) et sport-flash.com (heures ET, 9 matchs télévisés), pages du 09/12 : revérifier avant 21h00. Finale NBA Cup : Spurs-Celtics vendredi 11 déc. 20h00 ET = samedi 12 déc. 2h00 (Paris), Hinkle Fieldhouse, Indianapolis."
+ },
+ "outro": "On se retrouve demain à 8h30 ☕🏀",
+ "nuit": {
+  "tonight": {
+   "label": "🏆 LA FINALE",
+   "title": "NBA Cup · nuit de vendredi à samedi",
+   "games": [
+    {
+     "time": "2h00",
+     "away": "SAS",
+     "home": "BOS",
+     "fav": "à Indianapolis"
+    }
+   ],
+   "notes": [
+    "Ce soir : 13 matchs dès 1h00 ⏰",
+    "Team Wemby ou team Tatum ? 👇"
+   ]
+  },
+  "durations": {
+   "intro": 4.0,
+   "star": 5.0,
+   "fact": 4.0,
+   "game": 7.0,
+   "top": 6.5,
+   "french": 4.5,
+   "tonight": 8.0,
+   "outro": 3.0
+  },
+  "emotion_choisie": "suspense + rivalité (Wemby 🆚 Tatum), avec la revanche des Spurs",
+  "voix": {
+   "intro": "Wemby contre Tatum : 75 points contre 60. Et samedi, la finale !",
+   "star": "Wembanyama : 35 points, 14 rebonds, 3 contres. Dont 20 points au premier quart-temps !",
+   "game0": "En demie, les Spurs battent Memphis 109 à 91 et vont en finale.",
+   "fact0": "Contre Dallas, il avait mis 40 points. 75 en deux matchs !",
+   "game1": "De l'autre côté, Boston bat Atlanta 111 à 97.",
+   "star1": "Jayson Tatum : 33 points, 10 rebonds, et 7 paniers à 3 points !",
+   "fact1": "C'est la toute première finale de NBA Cup pour les Celtics.",
+   "fact2": "Les Spurs, eux, ont perdu la finale l'an dernier contre les Knicks. La revanche ?",
+   "top": "Les plus gros matchs : Wemby 40, Cooper Flagg 38, Wemby 35, Tatum 33.",
+   "tonight": "La finale, c'est dans la nuit de vendredi à samedi, à 2h00. Et ce soir, 13 matchs dès 1h00 du matin ! Team Wemby ou team Tatum ?",
+   "outro": "On se retrouve demain à 8h30 !",
+   "_prononcer": {
+    "Knicks": "Nix"
+   }
+  },
+  "voix_rapport": {
+   "voix_ok": true,
+   "essais": "3 fabrications : 1) « les Knicks » mal dit, 2) « quart » douteux, 3) gardée (toutes les scènes 1.0)",
+   "duree_s": 63.0
+  }
+ },
+ "sources": [
+  "Pas de match le mercredi 9 déc. (heure US) : legz.com.au/nba/matches?date=2026-12-10 (aucune journée le 9) et sport-flash.com (calendrier US, aucun match le 9) ; confirmé par la recherche du 09/12 (tools/originaux/2026-12-09.json)",
+  "Matchs du jeudi 10 déc. : https://www.legz.com.au/nba/matches?date=2026-12-10 (13 matchs) ; https://www.sport-flash.com/sports/basketball/us/calendar/2026-12-10 (heures ET)",
+  "Finale vendredi 11 déc. 20h00 ET, Hinkle Fieldhouse (Indianapolis), Celtics et Spurs ; quarts et demies : https://www.si.com/nba/official-2026-nba-cup-bracket-full-schedule ; https://news.ssbcrack.com/nba-cup-2026-semifinals-schedule-how-to-watch/",
+  "1re finale de NBA Cup de l'histoire des Celtics (SI) ; meilleur résultat avant : quart de finale 2023 ; Spurs battus en finale 2025 par les Knicks : https://www.ajc.com/news/2026/12/nba-cup-semifinal-preview-capsules-celtics-hawks-spurs-grizzlies/ et SSBCrack",
+  "Wembanyama 40 pts en quart contre Dallas, Flagg 38, Tatum 27 en quart (Pistons 103-117 Celtics) : feuilles de match (tools/originaux/2026-12-09-sujet-1945.json) et SSBCrack",
+  "Demi-finales du mardi 8 déc. (Spurs 109-91 Grizzlies, Wembanyama 35 pts 14 rbds 3 contres, 20 pts au 1er quart-temps ; Celtics 111-97 Hawks, Tatum 33 pts 10 rbds 7 paniers à 3 pts) : sources de tools/originaux/2026-12-09.json et SI"
+ ]
+}

@@ -77,7 +77,7 @@ Sur les vidéos de 8h30 (`nuit`), 12h30 (`francais` ou `joueur`), 16h00 et 18h30
            "outro": "Team Flagg ou team Harper ? Dis-le en commentaire !"}
   ```
 - **Écrire la voix** : comme un commentateur qui raconte, phrases courtes, une info par phrase ; dire ce qu'on voit à l'écran (mêmes chiffres), seulement des faits vrais. `intro` = l'accroche dite (nom + chiffre + relance), `outro` = l'appel à l'action (« Abonne-toi… » ou une question).
-  Texte normal : chiffres en chiffres, noms anglais tels quels. L'outil dit 38 « trente-huit », n°2 « numéro deux », 129-122 « cent vingt-neuf à cent vingt-deux », 46% « quarante-six pour cent », 1er « premier », 2h00 « deux heures », NBA « N B A » ; les emojis sont ignorés. Si un nom sort mal : `"_prononcer": {"Giannis": "Yannis"}` dans `voix`.
+  Texte normal : chiffres en chiffres, noms anglais tels quels. L'outil dit 38 « trente-huit », n°2 « numéro deux », 129-122 « cent vingt-neuf à cent vingt-deux », 46% « quarante-six pour cent », 1er « premier », 2h00 « deux heures », NBA « N B A » ; les emojis sont ignorés. Si un nom sort mal : `"_prononcer": {"Giannis": "Yannis"}` dans `voix`. **Knicks** : toujours `"_prononcer": {"Knicks": "Nix"}` (sinon la voix dit le K, testé le 10/12).
   Longueur : ~2,5 mots par seconde de scène. La scène s'allonge si la voix est plus longue (format court : 45 s au plus au total, sinon refus → raccourcir).
 - **Fabrication** (après `build_recap.py` + `render.py preview` pour vérifier l'image) :
   `python3 tools/voix.py data.json videos/originaux/<format>-AAAA-MM-JJ.mp4 <format> --work jour/voix-<format>`
