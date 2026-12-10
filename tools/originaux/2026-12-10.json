@@ -195,7 +195,7 @@
     "home": "LAC"
    }
   ],
-  "info": "Jeudi 10 déc. (heure US) : 13 matchs de saison régulière, de 19h00 à 22h30 ET = de 1h00 à 4h30 (Paris), vendredi 11. Pas de match pour les Spurs, Celtics, Hawks et Grizzlies. 'games' = 4 affiches choisies le matin (à revoir à 21h00) ; 'all_games' = les 13. Sources : legz.com.au (heures UTC, rangées par date US) et sport-flash.com (heures ET, 9 matchs télévisés), pages du 09/12 : revérifier avant 21h00. Finale NBA Cup : Spurs-Celtics vendredi 11 déc. 20h00 ET = samedi 12 déc. 2h00 (Paris), Hinkle Fieldhouse, Indianapolis."
+  "info": "Jeudi 10 déc. (heure US) : 13 matchs de saison régulière, de 19h00 à 22h30 ET = de 1h00 à 4h30 (Paris), dans la nuit du jeudi 10 au vendredi 11. Vérifié le 10/12 à 10h00 : CBS Sports (cbssports.com/nba/schedule/20261210, 13 matchs, heures ET) et legz.com.au (même liste, heures UTC) ; sport-flash.com n'a que les 9 matchs télévisés. Pas de match pour les Spurs, Celtics, Hawks et Grizzlies. Pas de probabilité de victoire trouvée (fetch_sports_data absent) : pas de « Favori ». 'games' = 4 affiches du matin ; le 21h00 utilise shorts.cesoir.tonight. Finale NBA Cup : Spurs-Celtics vendredi 11 déc. 20h00 ET = samedi 12 déc. 2h00 (Paris), Hinkle Fieldhouse, Indianapolis."
  },
  "outro": "On se retrouve demain à 8h30 ☕🏀",
  "nuit": {
@@ -254,6 +254,108 @@
   "Finale vendredi 11 déc. 20h00 ET, Hinkle Fieldhouse (Indianapolis), Celtics et Spurs ; quarts et demies : https://www.si.com/nba/official-2026-nba-cup-bracket-full-schedule ; https://news.ssbcrack.com/nba-cup-2026-semifinals-schedule-how-to-watch/",
   "1re finale de NBA Cup de l'histoire des Celtics (SI) ; meilleur résultat avant : quart de finale 2023 ; Spurs battus en finale 2025 par les Knicks : https://www.ajc.com/news/2026/12/nba-cup-semifinal-preview-capsules-celtics-hawks-spurs-grizzlies/ et SSBCrack",
   "Wembanyama 40 pts en quart contre Dallas, Flagg 38, Tatum 27 en quart (Pistons 103-117 Celtics) : feuilles de match (tools/originaux/2026-12-09-sujet-1945.json) et SSBCrack",
-  "Demi-finales du mardi 8 déc. (Spurs 109-91 Grizzlies, Wembanyama 35 pts 14 rbds 3 contres, 20 pts au 1er quart-temps ; Celtics 111-97 Hawks, Tatum 33 pts 10 rbds 7 paniers à 3 pts) : sources de tools/originaux/2026-12-09.json et SI"
- ]
+  "Demi-finales du mardi 8 déc. (Spurs 109-91 Grizzlies, Wembanyama 35 pts 14 rbds 3 contres, 20 pts au 1er quart-temps ; Celtics 111-97 Hawks, Tatum 33 pts 10 rbds 7 paniers à 3 pts) : sources de tools/originaux/2026-12-09.json et SI",
+  "Matchs du jeudi 10 déc. (13, heures ET) : https://www.cbssports.com/nba/schedule/20261210/ (vérifié le 10/12 à 10h00) et https://www.legz.com.au/nba/matches?date=2026-12-10",
+  "Lundi 7 déc. (4 matchs) : https://www.cbssports.com/nba/schedule/20261207/ ; Hornets-Raptors (Diabaté 19 pts 11 rbds, Salaün 2 pts 2 rbds, Barnes 54) : https://www.cbssports.com/nba/gametracker/NBA_20261207_CHA@TOR/ ; Nets-Bulls (Essengue 6 pts 3 rbds, Traoré absent) : https://www.cbssports.com/nba/gametracker/recap/NBA_20261207_BKN@CHI/ ; Warriors-Pelicans (Curry 47) : https://www.cbssports.com/nba/gametracker/recap/NBA_20261207_GS@NO/"
+ ],
+ "shorts": {
+  "francais": {
+   "header": "🇫🇷 LES FRANÇAIS CETTE SEMAINE",
+   "date_label": "Cette semaine",
+   "hook": {
+    "title": "Wemby et Diabaté",
+    "big": "2 DOUBLE-DOUBLES",
+    "count": false,
+    "small": "Les Français cette semaine 🇫🇷",
+    "twist": "…et l'un d'eux joue la finale 🏆"
+   },
+   "french": [
+    {
+     "name": "Victor Wembanyama",
+     "abbr": "SAS",
+     "team": "Spurs · mardi",
+     "line": "35 pts · 14 rbds"
+    },
+    {
+     "name": "Moussa Diabaté",
+     "abbr": "CHA",
+     "team": "Hornets · lundi",
+     "line": "19 pts · 11 rbds"
+    },
+    {
+     "name": "Noa Essengue",
+     "abbr": "CHI",
+     "team": "Bulls · lundi",
+     "line": "6 pts · 3 rbds"
+    }
+   ],
+   "french_note": "Samedi 2h00 : Wemby en finale 🏆",
+   "french_note2": "Cette nuit 1h00 : Hornets 🆚 Knicks",
+   "outro": "pour suivre les Français chaque jour 🇫🇷",
+   "emotion_choisie": "fierté 🇫🇷 (+ suspense : la finale de samedi)",
+   "info": "Nuit du 9 au 10 sans match : « Les Français cette semaine » (ORIGINAUX.md, « Soir ou nuit sans match »). Lundi 7 déc. (US, 4 matchs) : Diabaté 19 pts 11 rbds, Salaün 2 pts 2 rbds en 4 min (Hornets, battus 117-111 à Toronto) ; Essengue 6 pts 3 rbds en 19 min (Bulls, battus 118-91 par Brooklyn) ; Nolan Traoré n'a pas joué. Mardi 8 déc. (US, demi-finales) : Wembanyama 35 pts 14 rbds 3 contres (Spurs 109-91 Grizzlies). Salaün (4 min) laissé de côté : 3 Français + 2 phrases, pour garder les sous-titres lisibles.",
+   "voix": {
+    "intro": "Wemby et Diabaté : deux double-doubles cette semaine !",
+    "french": "Mardi, en demi-finale, Wemby : 35 points et 14 rebonds. Lundi, Moussa Diabaté : 19 points et 11 rebonds. Et Noa Essengue, 6 points. Samedi à 2h00, Wemby joue la finale !",
+    "outro": "Abonne-toi pour suivre les Français !"
+   },
+   "voix_rapport": {
+    "voix_ok": true,
+    "asr": {
+     "intro": 1.0,
+     "french": 1.0,
+     "outro": 1.0
+    },
+    "essais": "intro : 2 essais (« double-doubles » mal dit au 1er), french et outro : 1 essai",
+    "duree_s": 16.3,
+    "controles": "1080x1920, 30 i/s, -14,1 LUFS, crête -1,5 dBFS, pas d'image noire ni figée ; sous-titres sur toutes les scènes sauf l'accroche"
+   }
+  },
+  "cesoir": {
+   "header": "⏰ CE SOIR EN NBA",
+   "date_label": "Nuit du 10 au 11 déc.",
+   "hook": {
+    "title": "Mets ton réveil ⏰",
+    "big": "13 MATCHS",
+    "count": false,
+    "small": "Cette nuit dès 1h00 (heure de Paris)",
+    "twist": "dernier match à 4h30 😳"
+   },
+   "tonight": {
+    "label": "⏰ CETTE NUIT",
+    "title": "Nos 3 matchs à ne pas rater",
+    "games": [
+     {
+      "time": "1h00",
+      "away": "NYK",
+      "home": "CHA",
+      "fav": "🇫🇷 Diabaté · Salaün"
+     },
+     {
+      "time": "2h00",
+      "away": "POR",
+      "home": "DAL",
+      "fav": "Flagg : 38 pts en quart"
+     },
+     {
+      "time": "4h00",
+      "away": "DEN",
+      "home": "GSW",
+      "fav": "Curry : 47 pts lundi 🔥"
+     }
+    ]
+   },
+   "outro": "Samedi 2h00 : la finale Wemby 🆚 Tatum 🏆",
+   "emotion_choisie": "complicité (les fans qui veillent la nuit) + adrénaline",
+   "info": "Tags vérifiés : Diabaté et Salaün aux Hornets (feuille de match du 7 déc.) ; Flagg 38 pts en quart de NBA Cup (4 déc., feuille officielle) ; Curry 47 pts lundi 7 déc. (Warriors 120-119 Pelicans, AP). Pas de rapport de blessures lisible ce matin (nba.com/players/injury-report en échec) : aucune phrase ne dit qu'un joueur joue.",
+   "voix": {
+    "intro": "Mets ton réveil : 13 matchs cette nuit, dès 1h00 !",
+    "tonight": "À 1h00, les Hornets de Diabaté contre les Knicks. À 2h00, Cooper Flagg contre Portland. Et à 4h00, Curry, 47 points lundi, contre Denver !",
+    "outro": "Samedi à 2h00, la finale ! Abonne-toi !",
+    "_prononcer": {
+     "Knicks": "Nix"
+    }
+   }
+  }
+ }
 }

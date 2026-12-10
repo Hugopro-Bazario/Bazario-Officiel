@@ -63,9 +63,10 @@ if FMT == "nuit":
     data.setdefault("header", f"🏀 {data.get('title1') or 'LA NUIT NBA'} {data.get('title2') or 'EN 1 MINUTE ⏱️'}")
 else:
     # réglages propres à un format court (clé "shorts") : remplacent les clés normales pour ce format seulement
-    # (ex. "shorts": {"cesoir": {"tonight": <le prochain grand match>}} un soir sans match ; "french_note2" ; "top_note")
+    # (ex. "shorts": {"cesoir": {"tonight": <le prochain grand match>}} un soir sans match ; "french_note2" ; "top_note" ;
+    #  "shorts": {"francais": {"french": [...]}} = les Français des derniers jours, une nuit sans match, 10/12/2026)
     _sh = (data.get("shorts") or {}).get(FMT) or {}
-    for _k in ("tonight", "french_note", "french_note2", "top_note"):
+    for _k in ("tonight", "french", "french_note", "french_note2", "top_note"):
         if _k in _sh:
             data[_k] = _sh[_k]
 
