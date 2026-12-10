@@ -350,11 +350,22 @@
    "info": "Tags vérifiés : Diabaté et Salaün aux Hornets (feuille de match du 7 déc.) ; Flagg 38 pts en quart de NBA Cup (4 déc., feuille officielle) ; Curry 47 pts lundi 7 déc. (Warriors 120-119 Pelicans, AP). Pas de rapport de blessures lisible ce matin (nba.com/players/injury-report en échec) : aucune phrase ne dit qu'un joueur joue.",
    "voix": {
     "intro": "Mets ton réveil : 13 matchs cette nuit, dès 1h00 !",
-    "tonight": "À 1h00, les Hornets de Diabaté contre les Knicks. À 2h00, Cooper Flagg contre Portland. Et à 4h00, Curry, 47 points lundi, contre Denver !",
+    "tonight": "À 1h00, les Hornets de Diabaté contre les Knicks. À 2h00, les Mavs de Cooper Flagg contre Portland. Et à 4h00, Denver chez les Warriors de Curry, auteur de 47 points lundi !",
     "outro": "Samedi à 2h00, la finale ! Abonne-toi !",
     "_prononcer": {
      "Knicks": "Nix"
     }
+   },
+   "voix_rapport": {
+    "voix_ok": true,
+    "asr": {
+     "intro": 1.0,
+     "tonight": 1.0,
+     "outro": 1.0
+    },
+    "essais": "2 fabrications : la 1re disait « Cooper Flagg contre Portland » (pas de rapport de blessures : on ne dit pas qu'un joueur joue) → refaite avec « les Mavs de Cooper Flagg », « les Warriors de Curry » ; chaque scène bonne au 1er essai",
+    "duree_s": 15.0,
+    "controles": "1080x1920, 30 i/s, -14,5 LUFS, crête -1,4 dBFS, pas d'image noire ni figée ; sous-titres sur toutes les scènes sauf l'accroche"
    }
   }
  }
