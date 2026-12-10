@@ -4,11 +4,14 @@ Usage : python3 build_recap.py data.json sortie.html [format]
   format = nuit (défaut : « La nuit NBA en 1 minute », plus de 60 s)
          | joueur (le joueur de la nuit, ~21 s) | francais (les Français cette nuit, ~12-14 s) | cesoir (les matchs de ce soir, ~12-14 s)
          | special (sujets NBA en plus : record, histoire, classement, débat ; scènes au choix, 12-45 s) :
-           "shorts": {"special": {"title1", "title2", "header", "hook", "outro", "date_label",
+           "shorts": {"special": {"long", "title1", "title2", "header", "hook", "outro", "date_label",
              "scenes": [{"type": "fact", "label", "big", "small", "small2", "count"},
                         {"type": "top", "title": "🏆 …", "unit": "pts", "list": [{"name", "abbr", "pts"}], "note"},
                         {"type": "duel", "label": "🔥 LE DUEL", "a": {"name", "abbr"}, "b": {...},
                          "rows": [["POINTS", "40", "33"], ...] (3 ou 4 lignes), "low": [false, ...], "question": "…"}]}}
+           "long": true (depuis le 10/12/2026) = niche PAYABLE par TikTok : plus de 60 s obligatoire (vise 65 à 90 s,
+           100 s au plus), avec beaucoup de scènes courtes (du nouveau toutes les 3 à 5 s ; alerte si une scène
+           dépasse 8 s). Voir ORIGINAUX.md « Vidéos payables (plus d'1 min) ».
 Écrit aussi sortie.timeline.json (scènes, pour la musique).
 Signature « @cosmozoom.tv » sur toutes les images (clé "signature" pour la changer).
 Voix off : tools/voix.py ajoute "voix_durs" (durée mini de chaque scène) et "voix_on" (la signature ne reste
@@ -47,13 +50,19 @@ TEAMS = {  # abréviation : (surnom, couleur bien visible sur fond sombre)
     "UTA": ("Jazz", "#F9A01B"), "WAS": ("Wizards", "#E31837"),
 }
 FIXED = {"intro": 4.0, "star": 5.0, "top": 8.0, "french": 7.0, "tonight": 8.0, "outro": 3.0}   # fin courte : on garde les gens jusqu'au bout
-TARGET, MIN_TOTAL, MAX_GAMES = 64.0, 62.0, 8
+TARGET, MIN_TOTAL, MAX_GAMES = 66.0, 65.0, 8   # 10/12/2026 : au moins 1 min 05 (règle « vidéos payables » ; avant : 62 s)
 
 tools = pathlib.Path(__file__).resolve().parent
 data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 out = pathlib.Path(sys.argv[2])
 FMT = sys.argv[3] if len(sys.argv) > 3 else "nuit"
 assert FMT in ("nuit", "joueur", "francais", "cesoir", "special"), "format inconnu"
+# niche longue, payable par TikTok (plus d'1 min) : "shorts": {"special": {"long": true, ...}} (10/12/2026)
+LONG = FMT == "special" and bool(((data.get("shorts") or {}).get("special") or {}).get("long"))
+# Prévu sans la voix : 50 à 95 s. Ensuite, si la vidéo (avec ou sans voix) fait moins de 65,5 s, toutes les scènes
+# du milieu s'allongent un peu (x1,35 au plus) ; au-delà, refus → ajouter des scènes. Fin : 1 min 05 visé, plus de 61 s
+# obligatoire, 100 s au plus.
+LONG_MIN, LONG_MAX, LONG_TARGET, LONG_STRETCH = 50.0, 95.0, 65.5, 1.35
 data.setdefault("signature", "@cosmozoom.tv")
 if FMT == "nuit":
     # réglages propres à la vidéo de 8h30 (ex. "tonight" = la finale de vendredi quand il n'y a pas de match ce soir,
@@ -201,7 +210,7 @@ else:
             typ = sc.get("type")
             if typ == "fact":
                 data["facts"].append(sc)
-                add(f"s{len(timeline):02d}_fact", float(sc.get("dur", 4.0)), "fact", len(data["facts"]) - 1)
+                add(f"s{len(timeline):02d}_fact", float(sc.get("dur", 5.0 if LONG else 4.0)), "fact", len(data["facts"]) - 1)
             elif typ == "top":
                 for p in sc["list"]:
                     p.setdefault("team", TEAMS[p["abbr"]][0]); p.setdefault("color", TEAMS[p["abbr"]][1])
@@ -229,7 +238,12 @@ else:
         add("s00_intro", 3.0, "intro")
         add("s01_tonight", min(9.0, 6.0 + 0.7 * n), "tonight")
     add(f"s{len(timeline):02d}_outro", 2.5, "outro")
-    assert 12.0 <= timeline[-1][2] <= 45.0, "format court : entre 12 et 45 s"
+    if LONG:
+        assert LONG_MIN <= timeline[-1][2] <= LONG_MAX, \
+            f"format long (payable) : {timeline[-1][2]:.1f} s prévues sans la voix, il faut entre {LONG_MIN:.0f} et " \
+            f"{LONG_MAX:.0f} s (vise 65 à 90 s avec la voix) → ajoute ou enlève des scènes courtes (fact 5 s, duel ~6 s)"
+    else:
+        assert 12.0 <= timeline[-1][2] <= 45.0, "format court : entre 12 et 45 s"
 # Voix off (tools/voix.py) : chaque scène dure au moins le temps de sa voix.
 # "voix_durs": {"intro": 3.9, "game0": 6.2, "top": 7.0, ...} (clé = type + numéro de la scène, sans numéro si -1)
 _vd = data.get("voix_durs") or {}
@@ -240,6 +254,17 @@ if _vd:
         _d = max(_e[2] - _e[1], float(_vd.get(_k, 0)))
         _e[1], _e[2] = round(_tt, 3), round(_tt + _d, 3)
         _tt += _d
+if LONG and timeline[-1][2] < LONG_TARGET:
+    # format long trop court (souvent : sans voix) → les scènes du milieu s'allongent toutes un peu, jamais une seule
+    _body = sum(e[2] - e[1] for e in timeline if e[3] not in ("intro", "outro"))
+    _k = (_body + LONG_TARGET - timeline[-1][2]) / max(_body, 0.1)
+    assert _k <= LONG_STRETCH, \
+        f"format long (payable) : seulement {timeline[-1][2]:.1f} s → ajoute des scènes (il faut plus de 60 s)"
+    _tt = 0.0
+    for _e in timeline:
+        _d = (_e[2] - _e[1]) * (1.0 if _e[3] in ("intro", "outro") else _k)
+        _e[1], _e[2] = round(_tt, 3), round(_tt + _d, 3)
+        _tt += _d
 if not (data.get("hook") or {}).get("title"):
     print("⚠️  accroche sans hook.title : le grand titre sera la rubrique (title1 + title2). "
           "Ajoute \"title\" (nom du joueur ou phrase choc) dans l'accroche, voir ORIGINAUX.md « Accroche v3 ».")
@@ -248,9 +273,9 @@ BPM = 140.0
 BEAT = 60.0 / BPM
 data["bpm"] = BPM
 nbs = [max(2, round((b - a) / BEAT)) for (name, a, b, typ, idx) in timeline]
-if FMT == "nuit":   # plus d'une minute : on allonge la scène AVANT la fin (la fin reste courte)
+if FMT == "nuit" or LONG:   # au moins 1 min 05 : on allonge la scène AVANT la fin (la fin reste courte)
     j = max(0, len(nbs) - 2)
-    while round(sum(nbs) * BEAT * 30) / 30 <= 60.0:
+    while round(sum(nbs) * BEAT * 30) / 30 < 65.0:
         nbs[j] += 1
 snapped, tt = [], 0.0
 for (name, a, b, typ, idx), nb in zip(timeline, nbs):
@@ -260,6 +285,13 @@ for (name, a, b, typ, idx), nb in zip(timeline, nbs):
 timeline = snapped
 if FMT == "nuit":
     assert timeline[-1][2] > 60.0, "la vidéo doit durer plus d'une minute"
+elif LONG:
+    assert 61.0 < timeline[-1][2] <= 100.0, \
+        f"format long (payable) : {timeline[-1][2]:.1f} s, il faut plus de 61 s et 100 s au plus → raccourcis la voix ou enlève une scène"
+    _lent = [f"{s[0]} ({s[2] - s[1]:.1f} s)" for s in timeline if s[3] != "intro" and s[2] - s[1] > 8.0]
+    if _lent:
+        print("⚠️  format long : scène de plus de 8 s → coupe-la en 2 ou raccourcis sa voix "
+              "(du nouveau à l'écran toutes les 3 à 5 s) : " + ", ".join(_lent))
 else:
     assert 12.0 <= timeline[-1][2] <= 45.0, "format court : entre 12 et 45 s"
 data["timeline"] = timeline

@@ -1,9 +1,29 @@
 # Vidéos originales NBA de Hugo (@cosmozoom.tv)
 
-Depuis le 10/12/2026 (choix de Hugo du 09/12 : **7 vidéos par jour qui couvrent toutes les niches NBA**) : 1 vidéo de plus d'une minute à 8h30 (avec le joueur de la nuit), 2 vidéos courtes à 12h30 et 21h00, et **2 niches NBA** à 16h00 et 18h30 (format `special`, tâche « Sujets NBA TikTok » à 11h20, grille plus bas). Les 2 clips de vraies images (10h30, 22h30) sont dans README.md.
+**Depuis le 11/12/2026 (choix de Hugo du 10/12) : 7 publications par jour = 4 clips de vraies images + 3 vidéos originales de plus d'1 minute** (qui résument et analysent) :
+- **8h30** « La nuit NBA en 1 minute » (avec le joueur de la nuit, **les Français** et **les matchs de ce soir** : ils ne passent plus ailleurs) ;
+- **16h00** et **18h30** : les **2 niches NBA du jour en format long** (`special` + `"long": true`, section « Niches longues », tâche « Sujets NBA TikTok » à 11h20 ; le dimanche à 16h00 : carrousel photo).
+- Ce sont les **3 vidéos payables** : section « Vidéos payables » juste en dessous. Les **4 clips** (10h30, 12h30, 21h00, 22h30) sont dans README.md.
+- **Plan B** (tâche « Vidéos courtes NBA TikTok », 10h40) : s'il n'y a **pas de clip** à 12h30 ou 21h00 (campagne finie, clip raté), une vidéo courte originale prend la place (12h30 `francais` ou `joueur`, 21h00 `cesoir`) ; sinon elle ne fait rien.
+- (Du 10/12 : 2 clips, 2 vidéos courtes à 12h30 et 21h00, niches de 12 à 45 s.)
 Style de Hugo sur toutes : fond bleu nuit, jaune, titres Anton, signature « 🏀 @cosmozoom.tv » en bas (et en grand à la fin), ajoutée automatiquement par `recap.js`.
 **Depuis le 10/12/2026 : voix off naturelle + sous-titres mot par mot sur toutes les vidéos originales** (section « Voix off » ; la signature ne reste alors que pendant l'accroche, les sous-titres prennent sa place).
 Jamais d'étiquette IA : ce ne sont pas des images IA (texte, chiffres et formes dessinés par notre code), et la voix est une voix de synthèse générique qui n'imite personne.
+
+## Vidéos payables (plus d'1 min) : les 10 règles de Hugo (10/12/2026)
+Hugo a donné le 10/12/2026 un guide « 10 règles d'or pour percer et monétiser sur TikTok (niche NBA) » pour ses **3 vidéos originales de 1 min par jour** (8h30, 16h00, 18h30). Le dimanche à 16h00, le carrousel photo n'est **jamais payé** (TikTok ne paie pas le mode Photo) : ce jour-là, 2 vidéos payables.
+- **Programme de récompenses TikTok** : 18 ans ou plus, **10 000 abonnés**, **100 000 vues sur 30 jours**, compte **Personnel** (Hugo a confirmé le 10/12 : son compte est Personnel ✅). Seules les vidéos de **plus d'1 min**, **originales**, publiées **après l'inscription** sont payées ; TikTok compte l'originalité, la durée regardée, l'intérêt en recherche et l'engagement.
+1. **Durée** : plus de 60 s obligatoire, **viser 1 min 05 à 1 min 30**. `build_recap.py` le fait : 8h30 = 65 s au moins ; niches `"long": true` = 65 à 90 s (100 s au plus).
+2. **Accroche dans les 3 premières secondes** : « Accroche v3 » (nom ou phrase choc en énorme dès la 1re image, chiffre fou, relance vers 1,3 s).
+3. **Jamais d'images de match**, de highlights ni d'interviews (NBA, diffuseurs) : ces images ne vont que dans les clips de la campagne.
+4. **Visuels** : seulement nos graphiques (texte, chiffres, formes de `recap.js`). ⚠️ Le guide de Hugo propose aussi des photos de presse et des captures d'articles : **non**, ce n'est pas libre de droits. Pas de photo de joueur, pas de logo, pas d'image IA.
+5. **Voix** : pour l'instant la voix gratuite de `voix.py` (choix de Hugo du 10/12 : « auto maintenant, ma voix à 10 000 abonnés »). **À 10 000 abonnés**, avant de s'inscrire : la **vraie voix de Hugo** sur ces 3 vidéos (le bilan du lundi le lui rappelle ; on fera alors le système pour qu'il enregistre ses textes).
+6. **Du nouveau à l'écran toutes les 3 à 5 s** (scène, chiffre, phrase, zoom) : en format long, beaucoup de scènes courtes ; `build_recap.py` alerte si une scène dépasse 8 s → la couper en 2.
+7. **Musique** : la nôtre (`audio_recap.py`, 100 % synthèse, libre de droits), qui baisse sous la voix. On ne peut pas choisir un son TikTok en programmant : pas besoin, la nôtre ne risque rien.
+8. **Média de fans indépendant** : aucun logo NBA ni d'équipe ; nom « NBA Zoom VF 🇫🇷 | fan » à partir du 16/12 (Hugo le change lui-même).
+9. **Actu chaude + histoires qui durent** : 8h30 = le récap de la nuit ; 16h00 et 18h30 = des histoires (records, légendes, histoire d'un joueur, salaires, transferts, débats) qu'on cherche encore dans 6 mois → 1re ligne de légende = noms complets + sujet (recherche TikTok).
+10. **Heures fixes** (8h30, 16h00, 18h30). Impôts : micro-entreprise dès les premiers gains réguliers (Hugo, plus tard).
+- **Contrôle avant de publier** (en plus de STRATEGIE.md) : 1080x1920 (9:16), **plus de 60 s** (65 s visé), sous-titres lisibles, 0 image de match, notre musique, `isAiGenerated` false, ni `#ad` ni « Publicité ».
 
 ## « La nuit NBA en 1 minute » (chaque jour à 8h30)
 
@@ -15,7 +35,7 @@ Jamais d'images de match, jamais « Publicité » ni `#ad`, jamais de mention Pr
 - Aucune image de match, aucun logo (NBA, équipes), aucune photo de joueur : seulement du texte, des chiffres et des formes dessinées par `recap.js`.
 - Noms avec č, ć, š, ž, Ş… (Dončić, Jokić, Şengün) : les écrire normalement dans data.json ; nos polices ne les ont pas, donc build_recap.py, les sous-titres de voix.py et carrousel.py les affichent sans accent (Doncic), comme la presse française (`tools/lettres.py`, depuis le 09/12/2026). Dans `voix`, garder le vrai nom.
 - Seulement des faits sûrs (scores, stats) tirés des données du jour ; dans le doute, ne pas l'écrire. Pas de paris, pas de cotes : `fav` vient de la probabilité de victoire des données, écrite « Favori : Équipe NN % ».
-- Durée **toujours plus de 60 s** (`build_recap.py` refuse sinon). Musique originale (`audio_recap.py`) et voix off naturelle (section « Voix off »).
+- Durée **au moins 1 min 05** (`build_recap.py` le fait tout seul depuis le 10/12/2026 ; il refuse sous 60 s). Musique originale (`audio_recap.py`) et voix off naturelle (section « Voix off »).
 - Publication avec **Buffer** (pas de limite par mois, 10 posts en attente au plus) ; Metricool seulement si Buffer refuse (20 publications par mois civil).
 
 ## Accroche v3 (depuis le 09/12/2026, choix de Hugo) — toutes les vidéos originales
@@ -64,7 +84,7 @@ Ranger aussi `data.json` dans `tools/originaux/AAAA-MM-JJ.json`. Commit + push s
 **Avec la voix (normal depuis le 10/12/2026)** : après l'aperçu, `tools/voix.py` remplace `render.py full` + `audio_recap.py` + ffmpeg (section « Voix off »).
 
 ## Voix off (depuis le 10/12/2026, choix de Hugo : voix naturelle gratuite) — toutes les vidéos originales
-Sur les vidéos de 8h30 (`nuit`), 12h30 (`francais` ou `joueur`), 16h00 et 18h30 (`special`), 21h00 (`cesoir`). **Jamais sur les clips** (campagne : pas de voix IA).
+Sur les vidéos de 8h30 (`nuit`), 16h00 et 18h30 (`special` long), et sur celles du plan B (12h30 `francais` ou `joueur`, 21h00 `cesoir`). **Jamais sur les clips** (campagne : pas de voix IA).
 - **Voix** : Kyutai Pocket TTS (labo français), voix « estelle », gratuite, usage commercial OK (poids CC BY 4.0, voix CC0). TikTok : `isAiGenerated: false` reste (voix de synthèse générique, n'imite personne).
 - **Installation** (session neuve, ~3 min, ~1 Go avec les modèles) :
   `pip install --break-system-packages pocket-tts faster-whisper num2words piper-tts==1.9.0 --extra-index-url https://download.pytorch.org/whl/cpu`
@@ -78,7 +98,7 @@ Sur les vidéos de 8h30 (`nuit`), 12h30 (`francais` ou `joueur`), 16h00 et 18h30
   ```
 - **Écrire la voix** : comme un commentateur qui raconte, phrases courtes, une info par phrase ; dire ce qu'on voit à l'écran (mêmes chiffres), seulement des faits vrais. `intro` = l'accroche dite (nom + chiffre + relance), `outro` = l'appel à l'action (« Abonne-toi… » ou une question).
   Texte normal : chiffres en chiffres, noms anglais tels quels. L'outil dit 38 « trente-huit », n°2 « numéro deux », 129-122 « cent vingt-neuf à cent vingt-deux », 46% « quarante-six pour cent », 52,6 « cinquante-deux virgule six » (contrôle OK depuis le 10/12), 1er « premier », 2h00 « deux heures », NBA « N B A » ; les emojis sont ignorés. Si un nom sort mal : `"_prononcer": {"Giannis": "Yannis"}` dans `voix`. **Knicks** : toujours `"_prononcer": {"Knicks": "Nix"}` (sinon la voix dit le K, testé le 10/12).
-  Longueur : ~2,5 mots par seconde de scène. La scène s'allonge si la voix est plus longue (format court : 45 s au plus au total, sinon refus → raccourcir).
+  Longueur : ~2,5 mots par seconde de scène. La scène s'allonge si la voix est plus longue (format court : 45 s au plus au total ; format long : 100 s au plus ; sinon refus → raccourcir). Format long : 1 ou 2 phrases courtes par scène (10 à 14 mots, ~5 s), plutôt plus de scènes que des scènes longues.
 - **Fabrication** (après `build_recap.py` + `render.py preview` pour vérifier l'image) :
   `python3 tools/voix.py data.json videos/originaux/<format>-AAAA-MM-JJ.mp4 <format> --work jour/voix-<format>`
   Il fait tout : voix, contrôle, durées des scènes, image (`render.py full`), musique, mixage (la musique baisse quand la voix parle), sous-titres, volume TikTok. ~3 à 6 min.
@@ -99,15 +119,16 @@ Résumé NBA de la nuit en 1 minute ⏱️🏀
 #NBA #basket #basketball <#NBACup si besoin>
 ```
 
-## Formats courts (4 par jour : 2 + 2 niches NBA) — `build_recap.py data.json page.html <format>`
+## Formats courts (plan B depuis le 11/12/2026) — `build_recap.py data.json page.html <format>`
+Depuis le 11/12/2026, 12h30 et 21h00 sont des **clips**. Les formats courts `francais` / `joueur` / `cesoir` ne servent plus qu'au **plan B** (tâche « Vidéos courtes NBA TikTok ») : seulement s'il n'y a pas de clip à ce créneau. Les niches de 16h00 et 18h30 sont en **format long** (section « Niches longues »).
 Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mis à jour pour « ce soir ».
 
 | Heure | Format | Contenu | Si impossible |
 |---|---|---|---|
 | 12h30 | `francais` | Les Français de la nuit (5 au plus, le meilleur en accroche), ~12-14 s | aucun Français n'a joué → `joueur` (le joueur de la nuit : son match, puis **lui en grand**, puis le top 3 des marqueurs, ~21 s ; le 2e meilleur si le 1er est déjà en accroche à 8h30) |
 | 21h00 | `cesoir` | Les matchs de ce soir et de cette nuit, heure de Paris, favoris, ~12-14 s | aucun match ce soir → **le prochain grand match** (voir « Soir ou nuit sans match ») ; rien d'important à venir → pas de vidéo, le dire |
-| 16h00 | `special` | **Niche du jour n°1** (grille « Toutes les niches NBA »), 12-45 s | pas de source sûre → une autre niche de la grille |
-| 18h30 | `special` | **Niche du jour n°2** (grille « Toutes les niches NBA »), 12-45 s | pas de source sûre → une autre niche de la grille |
+| 16h00 | `special` long | **Niche du jour n°1** (grille « Toutes les niches NBA »), **65-90 s** (section « Niches longues ») | pas de source sûre → une autre niche de la grille |
+| 18h30 | `special` long | **Niche du jour n°2** (grille « Toutes les niches NBA »), **65-90 s** (section « Niches longues ») | pas de source sûre → une autre niche de la grille |
 
 - `joueur` prend le 1er de `top` (pour un autre joueur : le mettre en premier dans `top`, son match doit être dans `games` avec sa `star`).
 - Depuis le 09/12/2026 : `shorts.<format>` peut aussi remplacer `tonight`, `french` (depuis le 10/12), `french_note`, `french_note2` et `top_note` pour ce format seulement (les clés normales restent celles de la vidéo de 8h30). `french_note2` = 2e phrase sous les Français, à 4 s (du nouveau à l'écran quand il n'y a qu'1 ou 2 Français). `"count": false` dans une accroche : le vrai chiffre dès la 1re image (sinon « 19 PTS » s'affiche avant « 20 PTS »).
@@ -120,7 +141,7 @@ Même `data.json` que la vidéo du matin (`tools/originaux/AAAA-MM-JJ.json`), mi
 - Fichier : `videos/originaux/<format>-AAAA-MM-JJ.mp4`.
 
 ## Toutes les niches NBA : format `special` (choix de Hugo, 09/12/2026)
-Pour toucher plus de monde **sans quitter la NBA**, on couvre **toutes les niches NBA**. Format court (12 à 45 s), scènes au choix :
+Pour toucher plus de monde **sans quitter la NBA**, on couvre **toutes les niches NBA**. Depuis le 11/12/2026 : **format long** (65 à 90 s, `"long": true`, section « Niches longues » ; le format court 12 à 45 s ne sert plus qu'au plan B de 21h00). Scènes au choix :
 `python3 tools/build_recap.py data.json page.html special`, avec dans data.json :
 ```
 "shorts": {"special": {"header": "🏆 FINALE NBA CUP",
@@ -152,7 +173,26 @@ Pour toucher plus de monde **sans quitter la NBA**, on couvre **toutes les niche
 - **Transferts** (10/12/2026) : échanges officiels = « offseason trade tracker » / « trade tracker » de NBA.com (seulement l'officiel) + communiqués des équipes sur NBA.com ; date limite = NBA.com « key dates ». Toujours lire la date de la page : les articles « 15 décembre » d'ESPN et CBS de l'an dernier sortent en premier.
 - Jour de grand événement (finale, date limite des transferts, All-Star, playoffs, draft, matchs de Noël) : une des 2 niches peut le traiter. Varier les joueurs (pas que Wemby) ; ne pas refaire le sujet d'une autre vidéo du jour.
 - Données `tools/originaux/AAAA-MM-JJ-sujet-HHMM.json` (avec `"niche"`), vidéo `videos/originaux/sujet-AAAA-MM-JJ-HHMM.mp4`, tâche « Sujets NBA TikTok » (11h20). Le dimanche à 16h00 : carrousel (section « Carrousel du dimanche », images dans `videos/carrousels/`).
-- Aussi : à **21h00** quand le soir est pauvre (aucun match, ou rien d'important), avec une niche qui n'est pas dans les 2 du jour. Légende : 1re ligne = les noms des joueurs + le sujet (« Wembanyama 🆚 Tatum : le duel avant la finale »), question pour commenter.
+- Aussi (plan B seulement, s'il n'y a pas de clip à 21h00) : quand le soir est pauvre (aucun match, ou rien d'important), une niche courte qui n'est pas dans les 2 du jour. Légende : 1re ligne = les noms des joueurs + le sujet (« Wembanyama 🆚 Tatum : le duel avant la finale »), question pour commenter.
+
+## Niches longues (16h00, 18h30) : payables, 65 à 90 s (depuis le 11/12/2026)
+`"shorts": {"special": {"long": true, "header", "hook", "outro", "date_label", "scenes": [...]}}` puis `build_recap.py data.json page.html special` (même méthode, mêmes scènes `fact` / `top` / `duel` que le format court).
+- **10 à 14 scènes** : `fact` = 5 s par défaut, `duel` ~6 s, `top` 6,5 s (une seule scène `top`). Sans la voix, il faut 50 à 95 s prévues (sinon refus) ; si la vidéo fait moins de 65 s, toutes les scènes du milieu s'allongent un peu (x1,35 au plus, sinon refus → ajouter des scènes). Fin : plus de 61 s obligatoire, 100 s au plus. Alerte si une scène dépasse 8 s → la couper en 2.
+- **Une histoire, pas une liste** : accroche (3 s) → montée (les faits dans l'ordre, du moins fort au plus fort) → **relance vers 30 s** (« Et ce n'est pas le plus fou… ») → le moment le plus fort → question de fin. Une émotion choisie avant (section « Émotions » de STRATEGIE.md).
+- **Par niche** (idées, à adapter) :
+  - Histoire d'un joueur, Légendes : 10 à 12 `fact` dans l'ordre (draft → débuts → moment clé → record → aujourd'hui) + 1 `duel` ou `top` pour comparer.
+  - Record : le record, comment il a été fait (3-4 `fact`), les plus proches (`top`), qui peut le battre (`duel`).
+  - Débat : 2 ou 3 `duel` (4 lignes) + 4 à 6 `fact` (arguments des 2 côtés) ; la question en fin.
+  - Quiz « Devine le joueur » : **2 manches** (2 joueurs) × (3 indices + « ✅ C'ÉTAIT… ») + 1 `fact` bonus.
+  - Classement des joueurs, Course au MVP : `top` (4) + 1 `fact` par joueur + 1 ou 2 `duel`.
+  - Salaires et contrats : 8 à 10 `fact` (montants **déjà fixés** seulement) + `top` (les plus gros salaires).
+  - Transferts : 8 à 10 `fact` (officiels seulement) + 1 `duel` (avant / après).
+  - Rookies et draft : `duel` (2 rookies) + `fact` (leur parcours, leurs chiffres) + `top` des rookies.
+  - Le saviez-vous ? : 10 à 12 `fact`, un fait surprenant par scène.
+  - Classement des équipes (en vidéo) : `top` + 1 `fact` par équipe en haut + la course (écart en matchs).
+- **Voix** : 1 ou 2 phrases courtes par scène (10 à 14 mots) ; `intro` = l'accroche dite ; `outro` = la question ou « Abonne-toi ».
+- **Légende** : 1re ligne = noms complets + sujet (ce que les gens cherchent), puis 1 ou 2 phrases, une question, 3 à 5 hashtags.
+- Contrôles : ceux de « Vidéos payables » (plus de 60 s, 65 s visé) + ceux du format court (accroche lisible à 0 s, sous-titres, rien ne se chevauche).
 
 ## Carrousel du dimanche 16h00 (test choisi par Hugo le 09/12/2026)
 Idée reprise du fichier « CLAUDE v3 » : des **photos qu'on fait glisser**, parfaites pour un classement. Chaque dimanche, la niche de 16h00 « 📈 Classement des équipes » est un **carrousel photo au lieu d'une vidéo** (1er le 13/12/2026). Le bilan du lundi le compare aux vidéos niches (vues, engagement) et propose à Hugo de le garder, de l'étendre ou d'arrêter : on ne change pas le nombre de carrousels sans lui.

@@ -2,7 +2,7 @@
 
 > **PLEIN ÉCRAN depuis le 08/12/2026 (17h45)**, demande de Hugo : l'image de match remplit tout l'écran vertical et le cadre suit l'action (`reframe.py`). Plus de bande 16:9 au milieu sur fond flou.
 >
-> **Repris le 08/12/2026 à 14h45** à la demande de Hugo : **3 clips par jour en plus** des 4 vidéos originales (7 vidéos par jour). « Publicité » **en petit** à l'écran (lisible, c'est la loi), **rien de Prime Video à l'écran**, et la légende garde les tags de la campagne (condition pour avoir le droit aux images). Les vidéos originales sont dans **ORIGINAUX.md**.
+> **Repris le 08/12/2026 à 14h45** à la demande de Hugo : **3 clips par jour en plus** des 4 vidéos originales (7 vidéos par jour) — aujourd'hui : voir « Objectif ». « Publicité » **en petit** à l'écran (lisible, c'est la loi), **rien de Prime Video à l'écran**, et la légende garde les tags de la campagne (condition pour avoir le droit aux images). Les vidéos originales sont dans **ORIGINAUX.md**.
 
 Fabrication et publication des TikTok NBA de Hugo, avec les vidéos de la campagne Content Rewards « NBA France » (Prime Video).
 Lire aussi **STRATEGIE.md** (ce qui marche, mis à jour chaque lundi) et **journal.json** (clips déjà faits).
@@ -10,7 +10,8 @@ Lire aussi **STRATEGIE.md** (ce qui marche, mis à jour chaque lundi) et **journ
 > **Qualité v2 (09/12/2026, demande de Hugo)** : titre d'accroche visible **dès la 1re image** (plus de fondu d'entrée), **bas de l'image assombri** (cache le bandeau du score de la télé, coupé et agrandi par le plein écran, et rend la légende TikTok lisible), agrandissement **Lanczos** (plus net) et encodage final **CRF 18 / preset slow** (plus de détails après le réencodage de TikTok). Rien à changer dans la méthode : c'est dans `ovl.py`, `build.py` et `reframe.py`. Un clip pèse ~40 Mo pour 18 s (GitHub accepte jusqu'à 100 Mo).
 
 ## Objectif
-- **2 clips par jour** (depuis le 10/12/2026, choix de Hugo : 7 vidéos par jour qui couvrent toutes les niches NBA) : **10h30 et 22h30** (heure de Paris). Les autres heures (8h30, 12h30, 16h00, 18h30, 21h00) sont aux vidéos originales.
+- **4 clips par jour** (depuis le 11/12/2026, choix de Hugo du 10/12 : **4 clips + 3 vidéos originales de 1 min**) : **10h30, 12h30, 21h00 et 22h30** (heure de Paris). Les autres heures (8h30, 16h00, 18h30) sont aux vidéos originales de plus d'1 min (ORIGINAUX.md). Fabriquer et programmer **un créneau après l'autre**, dans l'ordre (10h30 d'abord), et revérifier juste avant de programmer que le créneau est libre.
+- **Plan B** : s'il n'y a pas de clip à 12h30 ou 21h00 (campagne finie, clip raté), la tâche « Vidéos courtes NBA TikTok » (10h40) y met une vidéo courte originale. (Du 10/12 : 2 clips, 10h30 et 22h30.)
 - Compte TikTok de Hugo, **100 % NBA en français**, publié via **Metricool** (marque `8656557`, fuseau `Europe/Paris`).
 - **Pas de soumission** à la campagne (décision de Hugo, 08/12/2026) : les clips servent à gagner des **abonnés**. Les règles de la campagne restent obligatoires, car les vidéos viennent d'elle.
 - But : vues + abonnés (objectif 100 000).
@@ -84,7 +85,7 @@ Polices manquantes : les télécharger depuis github.com/google/fonts (Anton, Mo
 - Page de la campagne (ClipHaus, NBA x Prime Video, 1 $ / 1 000 vues, 150 $ max) : *pas encore notée — la noter ici dès qu'on la trouve*. Les campagnes NBA de ViralClips ne sont **pas** la sienne (la recherche web tombe sur elles : contentrewards.com/discover/dcb8fc54-… et /b0efa0c0-…, « Paused », 10/12).
 - Dates des matchs fournis (NBA.com, vérifié le 10/12) : quarts 4 et 5/12, demi-finales 8/12 (Celtics-Hawks, Spurs-Grizzlies). Finale le 11/12 à 20h00 ET (samedi 2h00 à Paris).
 - La campagne est **finie** si sa page dit « Paused », « Completed » ou « Submissions closed », ou montre 0 $ restant, **ou** si le match le plus récent fourni a plus de 5 jours alors que la NBA a joué depuis.
-- Campagne finie → **plus aucun clip** avec ses vidéos (sinon : vidéos de Prime Video sans droit → retrait et risque de bannissement du compte). Le dire à Hugo dans le rapport ; la vidéo du matin continue. Le bilan du lundi propose la suite (par ex. des vidéos originales à la place des clips).
+- Campagne finie → **plus aucun clip** avec ses vidéos (sinon : vidéos de Prime Video sans droit → retrait et risque de bannissement du compte). Le dire à Hugo dans le rapport ; les 3 vidéos originales de 1 min continuent, et le **plan B** remplit 12h30 et 21h00 avec des vidéos courtes originales (10h30 et 22h30 restent vides). Le bilan du lundi propose la suite (par ex. des vidéos originales à la place des clips).
 
 ## Légende type (référencement : voir STRATEGIE.md)
 ```
