@@ -1,0 +1,84 @@
+{
+ "niche": "💰 Salaires et contrats",
+ "date_label": "Saison 2026-27",
+ "sources": [
+  "ESPN (24/07/2026, « LeBron James signs with the 76ers: Grade, reaction, winners ») : contrat de 2 ans, 8 M$ au total, minimum vétéran de 3,9 M$ en 2026-27, option joueur la 2e année ; 52,6 M$ avec les Lakers en 2025-26 ; 41 ans",
+  "ABC7 / ESPN (Dave McMenamin, 24/07/2026) : 2 ans, 8 M$, « a record-breaking 24th season »",
+  "Fortune (24/07/2026) : baisse d'environ 48 M$, plus de 90 % ; Front Office Sports (26/07/2026) : contrat signé le 26/07/2026",
+  "Calcul : 52,6 - 3,9 = 48,7 M$ de moins, soit -92,6 % (« -92 % » à l'écran, comme la presse)",
+  "NBA.com (11/08/2026, « NBA on Christmas Day schedule 2026-27 ») : 76ers - Lakers le 25/12 à 17h00 ET (23h00 à Paris), « James returns to L.A. to play his former team »",
+  "Vérifié le 10/12/2026. Pas de Wemby, Tatum, Curry, Flagg ni Diabaté (déjà dans les vidéos du jour)."
+ ],
+ "games": [],
+ "shorts": {
+  "special": {
+   "header": "💰 SALAIRES NBA",
+   "date_label": "Saison 2026-27",
+   "hook": {
+    "title": "LeBron James",
+    "big": "-92 %",
+    "count": false,
+    "small": "de salaire en signant aux 76ers 😳",
+    "twist": "…il touche le minimum 🤯"
+   },
+   "outro": "Tu aurais accepté ? 👇",
+   "emotion_choisie": "choc 🤯 + admiration (le roi au salaire minimum), puis revanche (Noël contre les Lakers)",
+   "scenes": [
+    {
+     "type": "fact",
+     "label": "💰 2025-26 · LAKERS",
+     "big": "52,6 M$",
+     "count": false,
+     "small": "Son salaire la saison dernière",
+     "small2": "avec les Lakers de Los Angeles"
+    },
+    {
+     "type": "fact",
+     "label": "😳 2026-27 · 76ERS",
+     "big": "3,9 M$",
+     "count": false,
+     "small": "Le salaire minimum d'un vétéran",
+     "small2": "Contrat de 2 ans : 8 M$ au total"
+    },
+    {
+     "type": "fact",
+     "label": "🤯 LA DIFFÉRENCE",
+     "big": "48,7 M$",
+     "count": false,
+     "small": "de moins que la saison dernière",
+     "small2": "À 41 ans, 24e saison : un record 👑"
+    },
+    {
+     "type": "fact",
+     "label": "🎄 À NOËL",
+     "big": "LAKERS",
+     "count": false,
+     "small": "Il retrouve son ancienne équipe",
+     "small2": "À L.A., 23h00 (heure française) 🔥"
+    }
+   ],
+   "voix": {
+    "intro": "LeBron James : 92 % de salaire en moins en signant aux Sixers ! Il touche le minimum.",
+    "fact0": "La saison dernière, avec les Lakers, il gagnait 52,6 millions de dollars.",
+    "fact1": "Cette saison, à Philadelphie : 3,9 millions. Le minimum pour un vétéran !",
+    "fact2": "Ça fait 48,7 millions de moins. À 41 ans, pour sa 24e saison, un record !",
+    "fact3": "Et à Noël, il retrouve les Lakers, à Los Angeles. À 23h00, heure française !",
+    "outro": "Tu aurais accepté ? Dis-le en commentaire !"
+   },
+   "voix_rapport": {
+    "voix_ok": true,
+    "asr": {
+     "intro": 1.0,
+     "fact0": 1.0,
+     "fact1": 1.0,
+     "fact2": 1.0,
+     "fact3": 1.0,
+     "outro": 1.0
+    },
+    "essais": "intro : 4 essais ; fact0 à outro : 1 essai (après la correction de voix.py : nombres à virgule « 52 ,6 » entendus = « cinquante-deux virgule six »)",
+    "duree_s": 27.0,
+    "controles": "1080x1920, 30 i/s, -14,4 LUFS, crête -1,5 dBFS, pas d'image noire ni figée ; sous-titres sur toutes les scènes sauf l'accroche ; images 0 s, 2,5 s, 7 s, 12 s, 17,5 s, 22,5 s, 25,8 s regardées"
+   }
+  }
+ }
+}

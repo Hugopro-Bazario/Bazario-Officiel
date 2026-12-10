@@ -205,6 +205,10 @@ def norm(s):
     """Mots en clair, nombres en mots, comme on les dit (« 2h » entendu = « deux heures » prévu)."""
     from num2words import num2words
     out = []
+    # nombre à virgule : la réécoute écrit « 52 ,6 » pour « cinquante-deux virgule six » (10/12/2026) -> « 52,6 »
+    # (une liste « 40, 38 » garde son espace après la virgule : pas touchée)
+    s = re.sub(r"(\d) ?,(\d)", r"\1,\2", s)
+    s = re.sub(r"(^|\s),(\d)", r"\1virgule \2", s)   # mot entendu seul « ,6 » (réécoute mot par mot)
     for w in s.replace("%", " pour cent ").split():
         core = w.strip(".,;:!?…«»\"'()[]")
         if re.search(r"\d", core):
