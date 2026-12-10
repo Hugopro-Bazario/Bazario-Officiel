@@ -5,6 +5,7 @@
 - **16h00** et **18h30** : les **2 niches NBA du jour en format long** (`special` + `"long": true`, section « Niches longues », tâche « Sujets NBA TikTok » à 11h20 ; le dimanche à 16h00 : carrousel photo).
 - Ce sont les **3 vidéos payables** : section « Vidéos payables » juste en dessous. Les **4 clips** (10h30, 12h30, 21h00, 22h30) sont dans README.md.
 - **Plan B** (tâche « Vidéos courtes NBA TikTok », 10h40) : s'il n'y a **pas de clip** à 12h30 ou 21h00 (campagne finie, clip raté), une vidéo courte originale prend la place (12h30 `francais` ou `joueur`, 21h00 `cesoir`) ; sinon elle ne fait rien.
+- **Réserve de secours** (choix de Hugo du 10/12) : **2 vidéos originales de plus d'1 min toujours prêtes** ; n'importe quel créneau qui resterait vide en prend une (section « Réserve de secours »).
 - (Du 10/12 : 2 clips, 2 vidéos courtes à 12h30 et 21h00, niches de 12 à 45 s.)
 Style de Hugo sur toutes : fond bleu nuit, jaune, titres Anton, signature « 🏀 @cosmozoom.tv » en bas (et en grand à la fin), ajoutée automatiquement par `recap.js`.
 **Depuis le 10/12/2026 : voix off naturelle + sous-titres mot par mot sur toutes les vidéos originales** (section « Voix off » ; la signature ne reste alors que pendant l'accroche, les sous-titres prennent sa place).
@@ -193,6 +194,15 @@ Pour toucher plus de monde **sans quitter la NBA**, on couvre **toutes les niche
 - **Voix** : 1 ou 2 phrases courtes par scène (10 à 14 mots) ; `intro` = l'accroche dite ; `outro` = la question ou « Abonne-toi ».
 - **Légende** : 1re ligne = noms complets + sujet (ce que les gens cherchent), puis 1 ou 2 phrases, une question, 3 à 5 hashtags.
 - Contrôles : ceux de « Vidéos payables » (plus de 60 s, 65 s visé) + ceux du format court (accroche lisible à 0 s, sous-titres, rien ne se chevauche).
+
+## Réserve de secours (choix de Hugo, 10/12/2026) : jamais de créneau vide
+Hugo : « il faut toujours avoir un plan de secours ». On garde **2 vidéos originales de plus d'1 min toujours prêtes** (fichier sur GitHub + légende écrite), sur des sujets **qui ne vieillissent pas**.
+- **Registre** : `tools/nba/reserve.json` → `"videos": [{"fichier": "videos/reserve/reserve-AAAA-MM-JJ-<sujet>.mp4", "data": "tools/originaux/reserve-AAAA-MM-JJ-<sujet>.json", "titre", "legende", "niche", "duree_s", "faite_le", "utilisee": null}]`. Quand elle part : `"utilisee": {"date", "heure", "tache"}`.
+- **Sujets** : seulement ce qui ne vieillit pas : 🐐 Légendes, 📖 Histoire d'un joueur (avec les dates), 🏆 Records historiques, 💡 Le saviez-vous ? **Jamais** « cette nuit », « ce soir », « cette saison », « actuellement », un classement ou des chiffres de la saison en cours. Chaque fait est **daté** (« en 1962 », « le 22 janvier 2006 ») et vérifié (NBA.com, ESPN, AP, Basketball-Reference). Pas un sujet ni un joueur déjà publié dans les 30 derniers jours, ni déjà en réserve.
+- **Format** : `special` + `"long": true` (65 à 90 s), voix, contrôles de « Vidéos payables » ; signature @cosmozoom.tv ; légende complète prête dans reserve.json (1re ligne = noms complets + sujet, une question, 3 à 5 hashtags, **sans #ad ni Prime Video**).
+- **Qui la remplit** : la tâche « Vidéos courtes NBA TikTok (plan B) » (10h40), **après** ses créneaux du jour : s'il reste moins de 2 vidéos non utilisées, elle en fabrique (2 au plus par jour).
+- **Qui s'en sert** (toutes les tâches) : un créneau qui resterait **vide** (pas de clip, campagne finie, vidéo ratée ou pas prête 30 min avant, rien de vrai à dire) → prendre la vidéo **la plus ancienne non utilisée**, écrire `utilisee` dans reserve.json, **commit + push AVANT de programmer** (si le push est refusé : `git pull --rebase`, relire reserve.json et prendre une autre vidéo), vérifier que l'adresse raw répond 200, puis la programmer avec Buffer (Metricool si Buffer refuse) comme une vidéo originale (`isAiGenerated` false, légende de reserve.json). Le dire dans le rapport (« 🛟 réserve : <titre> »).
+- 12h30 et 21h00 sans clip : le plan B fait d'abord une vidéo courte **fraîche** (Les Français / Ce soir) ; la réserve seulement si elle ne peut pas être prête.
 
 ## Carrousel du dimanche 16h00 (test choisi par Hugo le 09/12/2026)
 Idée reprise du fichier « CLAUDE v3 » : des **photos qu'on fait glisser**, parfaites pour un classement. Chaque dimanche, la niche de 16h00 « 📈 Classement des équipes » est un **carrousel photo au lieu d'une vidéo** (1er le 13/12/2026). Le bilan du lundi le compare aux vidéos niches (vues, engagement) et propose à Hugo de le garder, de l'étendre ou d'arrêter : on ne change pas le nombre de carrousels sans lui.
