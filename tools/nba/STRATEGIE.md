@@ -11,10 +11,11 @@ Auto-amélioration : toutes les tâches lisent aussi **LECONS.md** (leçons des 
 - Objectif : **100 000 abonnés**. Étape 1 : 10 000 abonnés et 100 000 vues sur 30 jours → Programme de récompenses TikTok (seulement les vidéos originales de plus d'une minute).
 
 ## Ce qui marche (mis à jour chaque matin)
-- **09/12/2026 : Pas encore assez de stats : on garde la stratégie actuelle.**
-- Metricool n'a qu'**1 jour** de stats (08/12) et **une seule vidéo NBA** : le clip « Le regard de Wemby » (08/12) : 192 vues, 7 likes, 0 commentaire, 0 partage. Les 3 vidéos originales et les 2 autres clips d'hier ne sont pas encore remontés.
-- Durée regardée, taux de fin et abonnés gagnés par vidéo : pas encore donnés par Metricool. Compte : 60 abonnés (07/12).
-- Vidéos du jour : rien ne change, on applique « Rétention », « Envies à toucher » et « Émotions ». Premier classement dès 3 jours de stats.
+- **10/12/2026 (7h30) : Pas encore assez de stats : on garde la stratégie actuelle.** Buffer a mesuré les vidéos le 09/12 à 10h39 et 17h16 : les vidéos **v3** (publiées dès 16h32) n'ont **pas encore de chiffres** ; voix off : 1re vidéo ce matin. Détail : `tools/nba/stats.json`.
+- **Durée regardée avant la v3** (vidéos originales de plus de 24 h) : **2,1 à 3,9 s** (« La nuit NBA » 3,0 s sur 67 s = 4,5 % ; « Le joueur de la nuit » 2,1 s sur 22 s = 9,6 % ; « Ce soir » 3,9 s sur 13 s = 30 % ; 13 à 124 vues). « La nuit NBA » du 09/12 : 5,4 s sur 62 s (9 %, 73 vues, mesuré 2 h après). **Clips** : 5,8 s sur 16 s (36 %, 302 vues) ; « Wemby 🆚 Flagg » 5,5 s sur 20 s (27 %, 552 vues, mesuré 1 h après).
+- **Engagement** (dès 100 vues) : clips 0,0 % et 0,2 % ; « Le joueur de la nuit » 0,0 % ; anciens extraits Legend 0,0 à 0,8 %. Abonnés : 60 (Metricool, chiffre du 07/12, pas mis à jour depuis).
+- **Les 2 meilleures (NBA)** : 1) clip « Le regard de Wemby » (36 % regardé) : vraies images, Wemby, réaction en gros plan ; 2) « Ce soir en NBA » du 08/12 (30 %, mais 14 vues seulement) : 13 s, Wemby et l'enjeu (demi-finale) tout de suite. Piste à confirmer : court + Wemby + enjeu dès la 1re image.
+- **Consignes du jour** (on ne teste rien de plus que la v3 et la voix) : 1) dès 0 s, le nom ou la phrase choc + le chiffre en énorme, la relance avant 1,5 s ; 2) Wemby et l'enjeu (la finale de la NBA Cup) en premier ; 3) voix : 1re phrase = l'accroche, courte, sans intro.
 
 ## Qui mettre en avant (ordre de priorité)
 1. **Wembanyama** (Spurs) : contres, dunks, tirs, gestes et regards en gros plan.
