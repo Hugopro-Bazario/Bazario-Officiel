@@ -1,0 +1,99 @@
+{
+ "niche": "🔁 Transferts",
+ "date_label": "Été 2026",
+ "sources": [
+  "NBA.com, « 2026 offseason trade tracker » (échanges officiels) : 6 juillet 2026, Giannis Antetokounmpo et Bobby Portis au Heat ; 6 juillet 2026, Jaylen Brown aux 76ers contre Paul George + choix de draft ; 14 septembre 2026, Kawhi Leonard aux Raptors",
+  "ESPN (Shams Charania, 22/06/2026) : accord Bucks-Heat, exécuté le 6 juillet ; Giannis, 13 saisons à Milwaukee, titre 2021 et MVP des Finales 2021",
+  "Communiqué des Celtics sur NBA.com (06/07/2026) : « Brown, a 2024 NBA Champion and Finals MVP, played 10 seasons with Boston »",
+  "NBA.com (« Raptors acquire Kawhi Leonard from the LA Clippers », 14/09/2026) : titre 2019 et MVP des Finales 2019 avec Toronto ; NBA.com (aperçu de saison, 22/09/2026) : « Seven years after he led the Raptors to their only NBA championship, Kawhi Leonard is back »",
+  "Autres MVP des Finales en activité non échangés en 2026 : LeBron James (agent libre, pas échangé), Curry, Durant (Houston, page NBA.com du 10/12/2026), Jokic, Gilgeous-Alexander",
+  "Règle du 15 décembre : ESPN (Bobby Marks) « The majority of players who signed a contract in the offseason have a Dec. 15 trade restriction » ; Hoops Rumors (04/08/2026) : 3 mois ou le 15 décembre, la date la plus tardive",
+  "NBA.com « 2026-27 NBA key dates » (mis à jour le 10/12/2026) : date limite des transferts le 11 février 2027",
+  "Vérifié le 10/12/2026. Pas de Wemby, Tatum, Curry, Flagg ni Diabaté (déjà dans les vidéos du jour) ; pas de LeBron (vidéo de 16h00)."
+ ],
+ "games": [],
+ "shorts": {
+  "special": {
+   "header": "🔁 TRANSFERTS NBA",
+   "date_label": "Été 2026",
+   "hook": {
+    "title": "3 MVP\ndes Finales",
+    "big": "ÉCHANGÉS",
+    "count": false,
+    "small": "en un seul été 😳",
+    "twist": "…dont un retour 7 ans après 🦖"
+   },
+   "outro": "Le meilleur coup de l'été ? 👇",
+   "emotion_choisie": "choc 😳 + débat (le meilleur coup de l'été), avec la nostalgie du retour de Kawhi",
+   "scenes": [
+    {
+     "type": "fact",
+     "label": "🔁 6 JUILLET 2026",
+     "big": "GIANNIS",
+     "count": false,
+     "small": "De Milwaukee à Miami, après 13 saisons",
+     "small2": "Champion et MVP des Finales 2021 🏆"
+    },
+    {
+     "type": "fact",
+     "label": "🔁 6 JUILLET 2026",
+     "big": "JAYLEN BROWN",
+     "count": false,
+     "small": "De Boston à Philadelphie, après 10 saisons",
+     "small2": "Champion et MVP des Finales 2024 🏆"
+    },
+    {
+     "type": "fact",
+     "label": "🦖 14 SEPTEMBRE 2026",
+     "big": "KAWHI",
+     "count": false,
+     "small": "Le retour à Toronto, 7 ans après",
+     "small2": "Champion et MVP des Finales 2019 🏆"
+    },
+    {
+     "type": "fact",
+     "label": "⏰ LA SUITE",
+     "big": "15 DÉC.",
+     "count": false,
+     "small": "La plupart des recrues de l'été",
+     "small2": "deviennent échangeables 🔁"
+    },
+    {
+     "type": "fact",
+     "label": "⏰ DATE LIMITE",
+     "big": "11 FÉV.",
+     "count": false,
+     "small": "Dernier jour pour les transferts",
+     "small2": "Qui sera le prochain ? 👀"
+    }
+   ],
+   "voix": {
+    "intro": "3 MVP des Finales échangés en un seul été ! Dont un retour, 7 ans après.",
+    "fact0": "Le 6 juillet, Giannis passe de Milwaukee à Miami, après 13 saisons. Champion en 2021 !",
+    "fact1": "Le même jour, Jaylen Brown passe de Boston à Philadelphie. Champion en 2024 !",
+    "fact2": "Le 14 septembre, Kawhi Leonard revient à Toronto, 7 ans après le titre de 2019.",
+    "fact3": "Le 15 décembre, la plupart des recrues de l'été deviennent échangeables.",
+    "fact4": "Et la date limite des transferts, c'est le 11 février. Qui sera le prochain ?",
+    "outro": "Le meilleur coup de l'été ? Dis-le en commentaire !",
+    "_prononcer": {
+     "Giannis": "Yannis"
+    }
+   },
+   "voix_rapport": {
+    "voix_ok": true,
+    "asr": {
+     "intro": 1.0,
+     "fact0": 0.93,
+     "fact1": 1.0,
+     "fact2": 1.0,
+     "fact3": 1.0,
+     "fact4": 1.0,
+     "outro": 1.0
+    },
+    "essais": "2 fabrications : la 1re avait « quitte » douteux (« Jaylen Brown quitte Boston » entendu « kick Boston ») → refaite avec « passe de … à … » ; fact0 : seul « en » douteux (mot sans importance)",
+    "duree_s": 28.7,
+    "controles": "1080x1920, 30 i/s, -14,5 LUFS, crête -1,5 dBFS, pas d'image noire ni figée ; sous-titres sur toutes les scènes sauf l'accroche ; 10 images regardées (0 s à 27,5 s)"
+   }
+  }
+ }
+}
