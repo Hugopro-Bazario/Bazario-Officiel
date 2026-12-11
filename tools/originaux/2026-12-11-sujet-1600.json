@@ -3,7 +3,7 @@
  "date_label": "Course au MVP",
  "sources": [
   "NBA.com, Kia MVP Ladder de Shaun Powell (https://www.nba.com/news/kia-mvp-ladder-dec-4-2026, mis à jour le 5 déc. 2026, le dernier paru au 11/12 à 12h) : 1. Victor Wembanyama (Spurs), 2. Luka Dončić (Lakers), 3. Giannis Antetokounmpo (Heat), 4. Alperen Şengün (Rockets), 5. Nikola Jokić (Nuggets) ; « The next 5 » : 11. Cade Cunningham, 12. Shai Gilgeous-Alexander ; Wembanyama « leapfrogged Luka Dončić by winning head-to-head », « the current favorite for the award » ; « No American-born player since James Harden in 2017-18 has won the award ».",
-  "API ESPN (site.web.api.espn.com : statistics byathlete + gamelog de chaque joueur ; standings), lue le 11/12/2026 vers 11h30 (Paris), moyennes recalculées avec les matchs de la nuit du 10 au 11 : Dončić 35,86 pts (21 matchs, n°1 des marqueurs qualifiés), 6,76 rbds, 7,86 pds, 0,57 ctr, 8 matchs à 40 pts ou plus (52, 41, 45, 42, 40, 53, 43, 45) ; Wembanyama 31,57 pts, 12,26 rbds, 3,04 pds, 3,70 ctr (23 matchs, n°1 aux contres) ; Antetokounmpo 28,10 pts, 12,43 rbds, 5,14 pds (21 matchs) ; Şengün 22,59 pts, 9,09 rbds, 7,36 pds (22 matchs) ; Jokić 24,05 pts, 10,91 rbds, 8,86 pds, 6 triples-doubles (n°1 ; Şengün 4) ; Gilgeous-Alexander 31,30 pts (23 matchs). Classement : Spurs 20-5 (1ers de l'Ouest), Rockets 19-5 (7 victoires de suite), Lakers 18-6, Heat 15-8, Nuggets 12-10, Thunder 12-12.",
+  "API ESPN (site.web.api.espn.com : statistics byathlete + gamelog de chaque joueur ; standings), lue le 11/12/2026 vers 11h30 (Paris), moyennes recalculées avec les matchs de la nuit du 10 au 11 : Dončić 35,86 pts (21 matchs, n°1 des marqueurs qualifiés), 6,76 rbds, 7,86 pds, 0,57 ctr, 8 matchs à 40 pts ou plus (52, 41, 45, 42, 40, 53, 43, 45) ; Wembanyama 31,57 pts, 12,26 rbds, 3,04 pds, 3,70 ctr (23 matchs, n°1 aux contres) ; Antetokounmpo 28,10 pts, 12,43 rbds, 5,14 pds (21 matchs) ; Şengün 22,59 pts, 9,09 rbds, 7,36 pds (22 matchs) ; Jokić 24,05 pts (529 en 22 matchs = 24,045 → 24,0 ; 24,1 écrit puis corrigé à 12h20), 10,91 rbds, 8,86 pds, 6 triples-doubles (n°1 ; Şengün 4) ; Gilgeous-Alexander 31,30 pts (23 matchs). Classement : Spurs 20-5 (1ers de l'Ouest), Rockets 19-5 (7 victoires de suite), Lakers 18-6, Heat 15-8, Nuggets 12-10, Thunder 12-12.",
   "NBA Communications (https://pr.nba.com/shai-gilgeous-alexander-2025-26-kia-nba-most-valuable-player/, 17 mai 2026) : Shai Gilgeous-Alexander MVP 2025-26, « for the second consecutive season ». Liste NBA.com des MVP (https://www.nba.com/news/history-mvp-award-winners) : 2018-19 et 2019-20 Antetokounmpo, 2020-21, 2021-22 et 2023-24 Jokić, 2022-23 Embiid, 2024-25 et 2025-26 Gilgeous-Alexander = 8 MVP de suite nés hors des États-Unis (Grèce, Serbie, Cameroun, Canada). Top 5 du classement : France, Slovénie, Grèce, Turquie, Serbie.",
   "theScore / AP (https://www.thescore.com/nba/news/3670748) : 29 nov. 2026, Heat 124-119 à Cleveland, Antetokounmpo remplaçant (1re fois en 11 ans), 36 pts ; message NBA : « NEW HEAT FRANCHISE RECORD FOR POINTS OFF THE BENCH WITH 36 ».",
   "NBA.com / AP (https://www.nba.com/news/spurs-victor-wembanyama-52-points-mavericks, 5 nov. 2026) : Spurs 112-111 Mavericks, Wembanyama 52 pts, 24 rbds, 8 contres ; « FIRST PLAYER WITH 50+ PTS, 20+ REB, 5+ BLK SINCE BOB MCADOO IN 1974 ».",
@@ -33,7 +33,7 @@
      "label": "🏅 N°5 · NUGGETS",
      "big": "JOKIĆ",
      "count": false,
-     "small": "24,1 pts · 10,9 rbds · 8,9 pds",
+     "small": "24,0 pts · 10,9 rbds · 8,9 pds",
      "small2": "6 triples-doubles : n°1 NBA 🤯"
     },
     {
@@ -170,7 +170,8 @@
     "voix_ok": true,
     "duree_s": 68.1,
     "asr": "toutes les scènes à 1.0 sauf intro 0.92, fact3 0.90, fact7 0.93 (noms bien entendus : « Dončić », « Shai », « NBA » ; écart dû à l'écriture phonétique de _prononcer)",
-    "lufs": -14.1
+    "lufs": -14.1,
+    "correction": "12h20 : « 24,1 pts » de Jokić corrigé en « 24,0 » (529 pts en 22 matchs = 24,045) ; image refaite, même voix (mix.wav et subs.ass réutilisés), -14,1 LUFS"
    },
    "legende": "Course au MVP NBA : Victor Wembanyama n°1 devant Luka Dončić 🏆\nClassement NBA.com du 4 déc. : Luka à 35,9 pts par match, le double MVP Shai Gilgeous-Alexander 12e 😳\nLuka ou Wemby : qui sera MVP ? 👇\n#NBA #MVP #Wembanyama #LukaDoncic #NBAFrance"
   }
