@@ -300,5 +300,41 @@
   "mode": "metricool",
   "note": "Demi-finale du mardi 8/12 à la State Farm Arena (bandeau « SEMIFINALS »). Fin du 2e quart-temps, 3,2 s à jouer, 59-45 : Tatum (n°0) tire de presque mi-terrain (commentateur : « depuis le milieu du terrain ou un peu moins » ; AP : « from near midcourt ») et marque au buzzer : 62-45 à la mi-temps (AP). Puis ralenti de la télé (caméra derrière : tir en bas, panier en haut), puis fête des Celtics (Tatum, Scheierman n°55). Sous-titre : « Et il va déclencher… » (au moment du tir dans le ralenti). Stats AP : Tatum 33 pts dont 7 paniers à 3 pts (record de sa saison), 10 rebonds ; Celtics 111-97. title_s 3,1 s ; keys pour garder le tireur dans le cadre jusqu'au tir puis suivre le ballon vers le panier. HORS CADRE à 265,8-267,2 s : faux ballon (le vrai est déjà passé dans le panier vers 265,3 s).",
   "emotion": "adrénaline + rivalité (Tatum face à Wemby en finale)"
+ },
+ {
+  "n": 12,
+  "date": "2026-12-11",
+  "heure": "10:30",
+  "match": "Detroit Pistons vs. Toronto Raptors (NBA Cup, phase de groupes, Est groupe A, 102-105)",
+  "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/f2116184-2fa2-4b9b-b4d0-3b105a5bf763.mp4",
+  "segments": [
+   [
+    517.9,
+    523.4
+   ],
+   [
+    525.55,
+    530.65
+   ],
+   [
+    537.4,
+    540.9
+   ],
+   [
+    555.6,
+    560.3
+   ],
+   [
+    589.3,
+    591.5
+   ]
+  ],
+  "titre": "Cade Cunningham : 20 s de folie 😱",
+  "fichier": "videos/nba/nba-12-cade-barnes-20-secondes.mp4",
+  "metricool_id": null,
+  "tiktok": null,
+  "mode": "metricool",
+  "note": "Match du jeudi 20/11 (NBA Cup, Est groupe A, à Detroit ; ESPN : Toronto 105-102). 4e quart-temps : à 23,8 s, 101-99 Toronto ; tir à 3 pts de Cade Cunningham (n°2) par-dessus Scottie Barnes (n°4, « BARNES » sur le maillot dans le ralenti) : 102-101 Detroit à 19,8 s ; gros plan de Cade ; ralenti de la télé (filet vu de près) ; Barnes répond dans la foulée (commentateur, faster-whisper medium : « qui vient de prendre un énorme tir sur la tête et qui va répondre dans la foulée ») : 103-102 à 14,3 s ; ralenti vu du dessus ; fin : 105-102 à 2,2 s (lancers de Cade), visage d'une fan de Detroit. Sous-titre : « Le tir monstrueux de Cade Cunningham ». title_s 2,2 s (panier à 2,6 s). HORS CADRE à 521,6 s : ballon sous le panier après le tir (le panier est dans le cadre au moment où il est marqué, planche regardée). Versions TV et verticale de même durée (599,2 s) : pas de voff.",
+  "emotion": "suspense + rivalité (duel Cade Cunningham 🆚 Scottie Barnes)"
  }
 ]
