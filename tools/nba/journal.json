@@ -399,10 +399,38 @@
   ],
   "titre": "Jayson Tatum : en feu à 3 pts 🔥",
   "fichier": "videos/nba/nba-14-tatum-en-feu-hawks.mp4",
-  "metricool_id": null,
+  "metricool_id": 463551082,
   "tiktok": null,
   "mode": "metricool",
   "note": "Autre action du même match que le clip 11 (segments différents). 2e quart-temps, 6:27, 41-33 : tir à 3 pts (commentateur, faster-whisper medium : « Jayson Tatum. Oh il est dur ce tir. Oh, Jayson Tatum sur la tête ») ; gros plan de Tatum (n°0, 44-33 à l'écran) ; 3e quart-temps, 37 s, 86-80 : nouveau tir à 3 pts (« Jayson Tatum à trois points », « Il shoote dans une piscine ce soir » : small « shoot », medium « chute », le sens est « shooter dans une piscine ») ; gros plan de Tatum (89-80) ; banc de Boston à 4 s de la fin (111-97) ; Tatum à la fin (FINAL 111-97). Stats ESPN (feuille de match) : Tatum 33 pts, 7/11 à 3 pts, 10 rebonds ; Boston 111-97. Finale ce soir 20h00 ET = samedi 2h00 à Paris contre les Spurs. title_s 2,4 s. HORS CADRE à 427,6 s : après le panier (remise en jeu), pas le moment du tir (planche regardée). 1re version écartée : le tir du début du 3e quart-temps (283-287 s), tireur trop petit dans le plan large.",
   "emotion": "admiration + rivalité (Tatum face à Wemby cette nuit)"
+ },
+ {
+  "n": 15,
+  "date": "2026-12-11",
+  "heure": "22:30",
+  "match": "San Antonio Spurs vs. Los Angeles Lakers (NBA Cup, phase de groupes, Ouest groupe C, 99-96)",
+  "source": "https://editorsprodeus2.prod-cdn.clipro.tv/editor/fa687120-378c-44fa-93c8-640e611e843c.mp4",
+  "segments": [
+   [
+    50.0,
+    56.97
+   ],
+   [
+    57.03,
+    58.63
+   ],
+   [
+    58.7,
+    63.13
+   ]
+  ],
+  "titre": "Wembanyama : le mur 🧱",
+  "fichier": "videos/nba/nba-15-wemby-le-mur-lakers.mp4",
+  "metricool_id": null,
+  "tiktok": null,
+  "mode": "metricool",
+  "note": "Autre action du même match que le clip 2 (segments différents). 1er quart-temps, 9:48, Spurs 6-2 : Jake LaRavia (Lakers, n°12 sur le maillot = n°12 du boxscore ESPN) attaque le panier, contre de Wemby ; gros plan de Wemby ; ralenti vu du plafond (le ballon part après le contre, le cercle en bas de l'image) ; Mitch Johnson, l'entraîneur des Spurs (graphique TV). Mots du commentateur (faster-whisper medium) : « Il s'est offert tout simplement au meilleur contreur de la ligue », « Le contre de Victor ». Match du jeudi 27/11 (ESPN : 28/11 2h30 UTC), Spurs 99-96 ; Wemby 25 pts, 16 rebonds, 2 contres, 4 interceptions (boxscore ESPN). Segment 0 allongé jusqu'à la coupe de la télé (57,0 s, ffmpeg scene) pour garder la phrase du commentateur entière. title_s 1,9 s (contre à 2,3 s). HORS CADRE : 51,3 s (faux ballon au bord du terrain) et 60,7-61,1 s (le ballon qui s'envole après le contre, le contre lui-même est dans le cadre). Son : loudnorm en 2 passes après le rendu (-15,3 → -14,1 LUFS).",
+  "emotion": "adrénaline + fierté 🇫🇷 (3h30 avant la finale)"
  }
 ]
