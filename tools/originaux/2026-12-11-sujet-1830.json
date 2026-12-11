@@ -1,0 +1,202 @@
+{
+ "niche": "🆚 Débat",
+ "date_label": "Le débat",
+ "sources": [
+  "NBA Communications, « Kobe Bryant by the numbers » (https://pr.nba.com/kobe-bryant-career-numbers, 14 avril 2016) : 5 titres ; MVP des Finales 2009 et 2010 ; MVP 2007-08 ; 18 sélections au All-Star Game ; 81 pts contre Toronto le 22 janv. 2006 (122-104) ; 20 saisons avec les Lakers ; 60 pts pour son dernier match, le 13 avril 2016 contre Utah (101-96).",
+  "ESPN / AP, 24 févr. 2020 (https://www.espn.com/espn/wire/_/section/nba/id/28775643) : Kobe « won five rings and reached seven NBA Finals with the Lakers ».",
+  "NBA.com, Spurs, Tim Duncan au Hall of Fame (https://www.nba.com/spurs/duncanhof) : 1er choix de la draft 1997, rookie de l'année 1998 ; 5 titres (1999, 2003, 2005, 2007, 2014) ; MVP des Finales 1999, 2003, 2005 ; MVP 2002 et 2003 ; 15 fois All-Star ; 19 saisons avec les Spurs (1997-2016) ; « the only player to reach 1,000 wins with one team ».",
+  "NBA.com (https://www.nba.com/hall-of-fame-class-of-2020-revealed) : « Kobe Bryant, Tim Duncan, Kevin Garnett headline nine-member 2020 Hall of Fame Class » (cérémonie le 15 mai 2021).",
+  "Titres 1999-2010 : Spurs 1999, 2003, 2005, 2007 (Duncan) + Lakers 2000, 2001, 2002, 2009, 2010 (Kobe) = 9 titres sur 12 (années des sources NBA ci-dessus).",
+  "ESPN (Baxter Holmes, 20 févr. 2016, https://www.espn.ph/nba/story/_/id/14811234/nba-kobe-bryant-last-battle-spurs) : Kobe avant son dernier match contre Duncan : « The four times we beat them in the playoffs. Does that count? » ; Basketball-Reference : demi-finale de l'Ouest 2004, Lakers 4-2 Spurs.",
+  "API ESPN (statistiques de carrière, saison régulière, lues le 11/12/2026) : Kobe 1 346 matchs, 25,0 pts, 5,2 rbds, 4,7 pds, 0,5 contre ; Duncan 1 392 matchs, 19,0 pts, 10,8 rbds, 3,0 pds, 2,2 contres.",
+  "Duncan + Tony Parker : 4 titres ensemble (2003, 2005, 2007, 2014), sources de la vidéo du 09/12 (NBA.com).",
+  "Choix du 11/12 : Jordan 🆚 Kobe écarté (Michael Jordan est dans le titre d'une vidéo de la réserve, Hakeem Olajuwon) ; aucun joueur ni chiffre des autres vidéos du jour."
+ ],
+ "games": [],
+ "shorts": {
+  "special": {
+   "long": true,
+   "header": "LE DÉBAT 🆚",
+   "date_label": "Lakers 🆚 Spurs",
+   "emotion_choisie": "rivalité / débat (team Kobe ou team Duncan) + admiration ; fierté 🇫🇷 (Tony Parker) ; fin : émotion (Hall of Fame ensemble)",
+   "hook": {
+    "title": "Kobe 🆚 Duncan",
+    "big": "5 = 5",
+    "count": false,
+    "small": "titres NBA chacun 🏆",
+    "twist": "…alors, qui est le plus grand ? 🐐"
+   },
+   "outro": "Team Kobe ou team Duncan ? 👇",
+   "scenes": [
+    {
+     "type": "fact",
+     "label": "🐍 KOBE · LES TITRES",
+     "big": "5 SUR 7",
+     "count": false,
+     "small": "Lakers : 5 titres en 7 finales",
+     "small2": "Et 2 fois MVP des Finales 🏆"
+    },
+    {
+     "type": "fact",
+     "label": "🛡️ DUNCAN · LES TITRES",
+     "big": "1999-2014",
+     "count": false,
+     "small": "5 titres avec les Spurs",
+     "small2": "Et 3 fois MVP des Finales 🏆"
+    },
+    {
+     "type": "duel",
+     "label": "🏆 LES TROPHÉES",
+     "a": {
+      "name": "Kobe",
+      "abbr": "LAL"
+     },
+     "b": {
+      "name": "Duncan",
+      "abbr": "SAS"
+     },
+     "rows": [
+      [
+       "TITRES",
+       "5",
+       "5"
+      ],
+      [
+       "MVP",
+       "1",
+       "2"
+      ],
+      [
+       "MVP DES FINALES",
+       "2",
+       "3"
+      ],
+      [
+       "ALL-STAR",
+       "18",
+       "15"
+      ]
+     ]
+    },
+    {
+     "type": "fact",
+     "label": "🔥 KOBE · 2006",
+     "big": "81 PTS",
+     "count": false,
+     "small": "en un seul match, contre Toronto",
+     "small2": "Le soir où Kobe a tout cassé 🤯"
+    },
+    {
+     "type": "fact",
+     "label": "🧱 DUNCAN · UNIQUE",
+     "big": "1 000",
+     "count": false,
+     "small": "victoires avec la même équipe",
+     "small2": "Le seul joueur de l'histoire 🤯"
+    },
+    {
+     "type": "fact",
+     "label": "😳 LA RIVALITÉ",
+     "big": "9 SUR 12",
+     "count": false,
+     "small": "titres NBA : Lakers ou Spurs",
+     "small2": "entre 1999 et 2010 🔥"
+    },
+    {
+     "type": "fact",
+     "label": "😏 KOBE, EN 2016",
+     "big": "4 FOIS",
+     "count": false,
+     "small": "« Les 4 fois où on les a battus",
+     "small2": "en playoffs, ça compte ? »"
+    },
+    {
+     "type": "duel",
+     "label": "📊 EN CARRIÈRE",
+     "a": {
+      "name": "Kobe",
+      "abbr": "LAL"
+     },
+     "b": {
+      "name": "Duncan",
+      "abbr": "SAS"
+     },
+     "rows": [
+      [
+       "POINTS",
+       "25,0",
+       "19,0"
+      ],
+      [
+       "REBONDS",
+       "5,2",
+       "10,8"
+      ],
+      [
+       "PASSES",
+       "4,7",
+       "3,0"
+      ],
+      [
+       "CONTRES",
+       "0,5",
+       "2,2"
+      ]
+     ]
+    },
+    {
+     "type": "fact",
+     "label": "🇫🇷 DUNCAN + PARKER",
+     "big": "4 TITRES",
+     "count": false,
+     "small": "ensemble : 2003, 2005, 2007, 2014",
+     "small2": "avec notre Tony Parker 🇫🇷"
+    },
+    {
+     "type": "fact",
+     "label": "🐍 KOBE · LA FIN",
+     "big": "60 PTS",
+     "count": false,
+     "small": "pour son dernier match, en 2016",
+     "small2": "Duncan s'arrête la même année 🥲"
+    },
+    {
+     "type": "fact",
+     "label": "🏛️ HALL OF FAME",
+     "big": "2020",
+     "count": false,
+     "small": "Kobe, Duncan et Garnett",
+     "small2": "y entrent ensemble ❤️"
+    }
+   ],
+   "voix": {
+    "intro": "Kobe et Duncan : 5 titres chacun. Alors, qui est le plus grand ?",
+    "fact0": "Kobe Bryant : 5 titres en 7 finales avec les Lakers, et 2 fois MVP des Finales.",
+    "fact1": "Tim Duncan : 5 titres avec San Antonio, de 1999 à 2014, et 3 fois MVP des Finales !",
+    "duel0": "Les trophées : Duncan a plus de MVP. Mais Kobe, c'est 18 All-Star, contre 15.",
+    "fact2": "Kobe, c'est aussi 81 points en un seul match, contre Toronto, en 2006 !",
+    "fact3": "Duncan, lui, a gagné 1000 matchs avec la même équipe. Le seul de l'histoire !",
+    "fact4": "Le plus fou : de 1999 à 2010, les Lakers ou les Spurs gagnent 9 titres sur 12 !",
+    "fact5": "Kobe, en 2016 : les 4 fois où on les a battus en playoffs, ça compte ?",
+    "duel1": "En carrière, Kobe marque plus. Mais Duncan prend plus de rebonds : 10,8 par match. Et 2,2 contres !",
+    "fact6": "Et Duncan a gagné 4 titres avec notre Tony Parker : 2003, 2005, 2007 et 2014 !",
+    "fact7": "En 2016, Kobe finit avec 60 points. Et Duncan s'arrête la même année.",
+    "fact8": "En 2020, Kobe, Duncan et Garnett entrent ensemble au Hall of Fame.",
+    "outro": "Team Kobe ou team Duncan ? Dis-le en commentaire !",
+    "_prononcer": {
+     "Kobe": "Kobi",
+     "Bryant": "Braïante",
+     "Duncan": "Deunkeune"
+    }
+   },
+   "voix_rapport": {
+    "voix_ok": true,
+    "duree_s": 67.3,
+    "asr": "toutes les scènes à 1.0 (2e fabrication : « rebonds » et « les Spurs » reformulés ; 1re fabrication 66,4 s gardée en secours, douteux « rebonds »)",
+    "lufs": -13.7,
+    "voix_py": "correction du 11/12 : noms _prononcer comparés aussi à leur vraie écriture"
+   },
+   "legende": "Kobe Bryant 🆚 Tim Duncan : 5 titres chacun, qui est le plus grand ? 🐐\nLakers ou Spurs : 9 titres sur 12 entre 1999 et 2010… et la même promo du Hall of Fame (2020) ❤️\nTeam Kobe ou team Duncan ? 👇\n#NBA #KobeBryant #TimDuncan #Lakers #Spurs"
+  }
+ }
+}

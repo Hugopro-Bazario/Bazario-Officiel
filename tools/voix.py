@@ -266,23 +266,37 @@ def align(toks, ws, total):
     """Calage des mots prévus sur les mots entendus -> ([(t0, t1)], score, [mots douteux]).
     Comparaison sur les sons. Seuils : nombre 100 % (« trente-huit » entendu « rentre huit » = refusé) ;
     nom propre 60 % ; autre mot 80 % (« prennent » entendu « craignent » = refusé)."""
-    ours, own, size = [], [], []
-    for i, (_, s) in enumerate(toks):
-        n = sons(s); ours += n; own += [i] * len(n); size.append(len(n))
     heard, ct, half = [], [], []
     for w, t0, t1 in ws:
         n = sons(w)
         for k in range(len(n)):
             heard.append(n[k]); d = (t1 - t0) / len(n)
             ct.append(t0 + d * (k + 0.5)); half.append(d / 2)
-    sm = difflib.SequenceMatcher(None, ours, heard, autojunk=False)
-    hit = [[] for _ in toks]
-    for a, b, size_ in sm.get_matching_blocks():
-        if size_ < 2 and not (size_ == 1 and size[own[a]] == 1):
-            continue   # un son isolé qui « colle » par hasard ne compte pas (sauf mot d'un seul son : « un »)
-        for k in range(size_):
-            hit[own[a + k]].append(b + k)
-    cover = [len(h) / max(1, n) for h, n in zip(hit, size)]
+
+    def hits(seqs):
+        ours, own, size = [], [], []
+        for i, n in enumerate(seqs):
+            ours += n; own += [i] * len(n); size.append(len(n))
+        sm = difflib.SequenceMatcher(None, ours, heard, autojunk=False)
+        hit = [[] for _ in seqs]
+        for a, b, size_ in sm.get_matching_blocks():
+            if size_ < 2 and not (size_ == 1 and size[own[a]] == 1):
+                continue   # un son isolé qui « colle » par hasard ne compte pas (sauf mot d'un seul son : « un »)
+            for k in range(size_):
+                hit[own[a + k]].append(b + k)
+        return hit, [len(h) / max(1, n) for h, n in zip(hit, size)]
+
+    spoken = [sons(s) for _, s in toks]
+    hit, cover = hits(spoken)
+    # 11/12/2026 : nom propre avec "_prononcer" (« Duncan » dit « Deunkeune ») ou sigle (« NBA ») : la réécoute
+    # l'écrit sous son vrai nom (noms du prompt) -> on le compare aussi au vrai nom et on garde le meilleur
+    alt = [i for i, (d, _) in enumerate(toks) if re.search(r"[A-Z]", d) and not re.search(r"\d", d) and sons(d) != spoken[i]]
+    if alt:
+        hit2, cover2 = hits([sons(toks[i][0]) if i in alt else spoken[i] for i in range(len(toks))])
+        for i in alt:
+            if cover2[i] > cover[i]:
+                cover[i] = cover2[i]
+                hit[i] = hit[i] or hit2[i]
     need = lambda d: 1.0 if re.search(r"\d", d) else (0.6 if re.search(r"[A-Z]", d) else 0.8)
     bad = [d for (d, _), c in zip(toks, cover) if c < need(d)]
     score = 1 - len(bad) / max(1, len(toks))
