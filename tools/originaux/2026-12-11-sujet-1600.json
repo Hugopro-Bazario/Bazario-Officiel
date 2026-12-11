@@ -1,0 +1,178 @@
+{
+ "niche": "🏅 Course au MVP et aux trophées",
+ "date_label": "Course au MVP",
+ "sources": [
+  "NBA.com, Kia MVP Ladder de Shaun Powell (https://www.nba.com/news/kia-mvp-ladder-dec-4-2026, mis à jour le 5 déc. 2026, le dernier paru au 11/12 à 12h) : 1. Victor Wembanyama (Spurs), 2. Luka Dončić (Lakers), 3. Giannis Antetokounmpo (Heat), 4. Alperen Şengün (Rockets), 5. Nikola Jokić (Nuggets) ; « The next 5 » : 11. Cade Cunningham, 12. Shai Gilgeous-Alexander ; Wembanyama « leapfrogged Luka Dončić by winning head-to-head », « the current favorite for the award » ; « No American-born player since James Harden in 2017-18 has won the award ».",
+  "API ESPN (site.web.api.espn.com : statistics byathlete + gamelog de chaque joueur ; standings), lue le 11/12/2026 vers 11h30 (Paris), moyennes recalculées avec les matchs de la nuit du 10 au 11 : Dončić 35,86 pts (21 matchs, n°1 des marqueurs qualifiés), 6,76 rbds, 7,86 pds, 0,57 ctr, 8 matchs à 40 pts ou plus (52, 41, 45, 42, 40, 53, 43, 45) ; Wembanyama 31,57 pts, 12,26 rbds, 3,04 pds, 3,70 ctr (23 matchs, n°1 aux contres) ; Antetokounmpo 28,10 pts, 12,43 rbds, 5,14 pds (21 matchs) ; Şengün 22,59 pts, 9,09 rbds, 7,36 pds (22 matchs) ; Jokić 24,05 pts, 10,91 rbds, 8,86 pds, 6 triples-doubles (n°1 ; Şengün 4) ; Gilgeous-Alexander 31,30 pts (23 matchs). Classement : Spurs 20-5 (1ers de l'Ouest), Rockets 19-5 (7 victoires de suite), Lakers 18-6, Heat 15-8, Nuggets 12-10, Thunder 12-12.",
+  "NBA Communications (https://pr.nba.com/shai-gilgeous-alexander-2025-26-kia-nba-most-valuable-player/, 17 mai 2026) : Shai Gilgeous-Alexander MVP 2025-26, « for the second consecutive season ». Liste NBA.com des MVP (https://www.nba.com/news/history-mvp-award-winners) : 2018-19 et 2019-20 Antetokounmpo, 2020-21, 2021-22 et 2023-24 Jokić, 2022-23 Embiid, 2024-25 et 2025-26 Gilgeous-Alexander = 8 MVP de suite nés hors des États-Unis (Grèce, Serbie, Cameroun, Canada). Top 5 du classement : France, Slovénie, Grèce, Turquie, Serbie.",
+  "theScore / AP (https://www.thescore.com/nba/news/3670748) : 29 nov. 2026, Heat 124-119 à Cleveland, Antetokounmpo remplaçant (1re fois en 11 ans), 36 pts ; message NBA : « NEW HEAT FRANCHISE RECORD FOR POINTS OFF THE BENCH WITH 36 ».",
+  "NBA.com / AP (https://www.nba.com/news/spurs-victor-wembanyama-52-points-mavericks, 5 nov. 2026) : Spurs 112-111 Mavericks, Wembanyama 52 pts, 24 rbds, 8 contres ; « FIRST PLAYER WITH 50+ PTS, 20+ REB, 5+ BLK SINCE BOB MCADOO IN 1974 ».",
+  "Bleacher Report (Doric Sam, 30 nov. 2026) + gamelog ESPN : dimanche 29 nov. 2026, Spurs 126-105 Celtics, Wembanyama 40 pts, 10 rbds, 7 contres.",
+  "ESPN (résumé du match 401937115, Jazz 120-119 Lakers, 10 déc. 2026, AP) : « Luka Doncic did not play because of a right calf contusion » ; rapport de blessures ESPN : « Day-To-Day ».",
+  "Finale NBA Cup : scoreboard ESPN du 11/12/2026 : San Antonio Spurs at Boston Celtics, « NBA Cup Championship », 8:00 PM EST = samedi 12 déc. 2h00 (Paris), Hinkle Fieldhouse.",
+  "Écarté : « jamais un Français MVP » (Joel Embiid, MVP 2023, a la nationalité française). Chiffres de la vidéo de 8h30 et des clips du jour (35 pts en demie, 25-16 contre les Lakers, 21-10-11 de Şengün) non repris."
+ ],
+ "games": [],
+ "shorts": {
+  "special": {
+   "long": true,
+   "header": "COURSE AU MVP 🏅",
+   "date_label": "NBA.com · 4 déc.",
+   "emotion_choisie": "suspense (qui est n°1 ?) + fierté 🇫🇷 (Wemby n°1) ; choc en relance (le double MVP en titre 12e, 0 Américain dans le top 5)",
+   "hook": {
+    "title": "Luka Dončić",
+    "big": "35,9 PTS",
+    "count": false,
+    "small": "par match : meilleur marqueur NBA 🔥",
+    "twist": "…et pourtant pas n°1 du MVP 😤"
+   },
+   "outro": "Luka ou Wemby : qui sera MVP ? 👇",
+   "scenes": [
+    {
+     "type": "fact",
+     "label": "🏅 N°5 · NUGGETS",
+     "big": "JOKIĆ",
+     "count": false,
+     "small": "24,1 pts · 10,9 rbds · 8,9 pds",
+     "small2": "6 triples-doubles : n°1 NBA 🤯"
+    },
+    {
+     "type": "fact",
+     "label": "🏅 N°4 · ROCKETS",
+     "big": "ŞENGÜN",
+     "count": false,
+     "small": "22,6 pts · 9,1 rbds · 7,4 pds",
+     "small2": "Houston : 7 victoires de suite 🔥"
+    },
+    {
+     "type": "fact",
+     "label": "🏅 N°3 · HEAT",
+     "big": "GIANNIS",
+     "count": false,
+     "small": "28,1 pts · 12,4 rbds · 5,1 pds",
+     "small2": "36 pts en sortie de banc 😳"
+    },
+    {
+     "type": "fact",
+     "label": "😳 ET LE MVP EN TITRE ?",
+     "big": "12E",
+     "count": false,
+     "small": "Shai Gilgeous-Alexander",
+     "small2": "OKC : 12 victoires, 12 défaites"
+    },
+    {
+     "type": "fact",
+     "label": "🌍 LE CHIFFRE FOU",
+     "big": "8",
+     "count": false,
+     "small": "MVP de suite nés hors des USA",
+     "small2": "Et ce top 5 : 0 Américain 😳"
+    },
+    {
+     "type": "fact",
+     "label": "🏅 N°2 · LAKERS",
+     "big": "LUKA",
+     "count": false,
+     "small": "35,9 pts : n°1 des marqueurs",
+     "small2": "8 matchs à 40 pts ou plus 🔥"
+    },
+    {
+     "type": "fact",
+     "label": "😤 POURQUOI N°2 ?",
+     "big": "DÉTRÔNÉ",
+     "count": false,
+     "small": "Wemby l'a battu en face-à-face",
+     "small2": "Et Luka est touché au mollet 😬"
+    },
+    {
+     "type": "duel",
+     "label": "🆚 LE DUEL · CETTE SAISON",
+     "a": {
+      "name": "Luka",
+      "abbr": "LAL"
+     },
+     "b": {
+      "name": "Wemby",
+      "abbr": "SAS"
+     },
+     "rows": [
+      [
+       "POINTS",
+       "35,9",
+       "31,6"
+      ],
+      [
+       "REBONDS",
+       "6,8",
+       "12,3"
+      ],
+      [
+       "PASSES",
+       "7,9",
+       "3,0"
+      ],
+      [
+       "CONTRES",
+       "0,6",
+       "3,7"
+      ]
+     ]
+    },
+    {
+     "type": "fact",
+     "label": "🏅 N°1 · SPURS",
+     "big": "WEMBY",
+     "count": false,
+     "small": "31,6 pts · 12,3 rbds · 3,7 contres",
+     "small2": "Le favori selon NBA.com 🇫🇷"
+    },
+    {
+     "type": "fact",
+     "label": "🤯 CONTRE DALLAS",
+     "big": "52-24-8",
+     "count": false,
+     "small": "points · rebonds · contres",
+     "small2": "Du jamais vu depuis 1974 😳"
+    },
+    {
+     "type": "fact",
+     "label": "⏰ CETTE NUIT · 2H00",
+     "big": "FINALE",
+     "count": false,
+     "small": "Wemby 🆚 Boston, en NBA Cup 🏆",
+     "small2": "Fin novembre : 40 pts, 7 contres 👀"
+    }
+   ],
+   "voix": {
+    "intro": "Luka Dončić, 35,9 points par match ! Et pourtant, il n'est pas numéro un.",
+    "fact0": "Le classement MVP du site de la NBA. Numéro cinq : Nikola Jokić, et ses 6 triples-doubles !",
+    "fact1": "Numéro quatre : Alperen Şengün. Et Houston a gagné ses 7 derniers matchs !",
+    "fact2": "Numéro trois : Giannis, à Miami. Un soir, il sort du banc et marque 36 points !",
+    "fact3": "Et le double MVP en titre, Shai Gilgeous-Alexander ? Seulement douzième !",
+    "fact4": "Le plus fou : 8 MVP de suite nés hors des États-Unis. Et dans ce top 5, aucun Américain !",
+    "fact5": "Numéro deux : Luka. Déjà 8 matchs à 40 points ou plus cette saison !",
+    "fact6": "Pourquoi deuxième ? Wemby l'a battu en face-à-face. Et Luka est touché au mollet.",
+    "duel0": "Luka marque plus : 35,9 contre 31,6. Mais Wemby, c'est 12,3 rebonds et 3,7 contres !",
+    "fact7": "Numéro un : Victor Wembanyama ! Le favori pour le MVP, selon le site de la NBA.",
+    "fact8": "52 points, 24 rebonds, 8 contres contre Dallas. Personne n'avait fait ça depuis 1974 !",
+    "fact9": "Et cette nuit à 2h00, il joue la finale de la NBA Cup contre Boston !",
+    "outro": "Luka ou Wemby : qui sera MVP ? Dis-le en commentaire !",
+    "_prononcer": {
+     "Dončić": "Dontchitch",
+     "Jokić": "Jokitch",
+     "Şengün": "Chenguenne",
+     "Gilgeous-Alexander": "Guildjeusse Alexandre",
+     "Shai": "Chaï",
+     "Giannis": "Yannis"
+    }
+   },
+   "voix_rapport": {
+    "voix_ok": true,
+    "duree_s": 68.1,
+    "asr": "toutes les scènes à 1.0 sauf intro 0.92, fact3 0.90, fact7 0.93 (noms bien entendus : « Dončić », « Shai », « NBA » ; écart dû à l'écriture phonétique de _prononcer)",
+    "lufs": -14.1
+   },
+   "legende": "Course au MVP NBA : Victor Wembanyama n°1 devant Luka Dončić 🏆\nClassement NBA.com du 4 déc. : Luka à 35,9 pts par match, le double MVP Shai Gilgeous-Alexander 12e 😳\nLuka ou Wemby : qui sera MVP ? 👇\n#NBA #MVP #Wembanyama #LukaDoncic #NBAFrance"
+  }
+ }
+}
