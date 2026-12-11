@@ -1,0 +1,318 @@
+{
+ "date_label": "Nuit du 10 au 11 déc.",
+ "hook": {
+  "title": "Les Lakers",
+  "big": "+14",
+  "count": false,
+  "small": "à 12 minutes de la fin… 😳",
+  "twist": "…et battus d'1 point 😱"
+ },
+ "emotion": "34 points… mais battu d'1 point 😤",
+ "games": [
+  {
+   "away": {
+    "abbr": "UTA",
+    "score": 120
+   },
+   "home": {
+    "abbr": "LAL",
+    "score": 119
+   },
+   "star": {
+    "name": "Austin Reaves",
+    "line": "34 pts · 3 rbds · 7 pds",
+    "extra": "14 tirs réussis sur 26"
+   },
+   "note": "Victoire d'1 point 😱",
+   "note2": "Le Jazz : 33-18 au 4e quart-temps 🔥"
+  },
+  {
+   "away": {
+    "abbr": "IND",
+    "score": 105
+   },
+   "home": {
+    "abbr": "WAS",
+    "score": 106
+   },
+   "star": {
+    "name": "Trae Young",
+    "line": "26 pts · 5 rbds · 12 pds",
+    "extra": "8 tirs réussis sur 15"
+   },
+   "note": "Victoire d'1 point 😱",
+   "note2": "Alex Sarr 🇫🇷 : 4 contres 🚫"
+  },
+  {
+   "away": {
+    "abbr": "NYK",
+    "score": 114
+   },
+   "home": {
+    "abbr": "CHA",
+    "score": 103
+   },
+   "star": {
+    "name": "Karl-Anthony Towns",
+    "line": "33 pts · 10 rbds · 6 pds",
+    "extra": "8 tirs réussis sur 16"
+   },
+   "note": "Knicks : 36-17 au 4e quart-temps 🔥",
+   "note2": "Diabaté 🇫🇷 : 6 tirs sur 6 🎯"
+  },
+  {
+   "away": {
+    "abbr": "MIN",
+    "score": 106
+   },
+   "home": {
+    "abbr": "SAC",
+    "score": 109
+   },
+   "star": {
+    "name": "Darius Acuff Jr.",
+    "line": "29 pts · 8 rbds · 7 pds",
+    "extra": "4 paniers à 3 pts"
+   },
+   "note": "Victoire de 3 points 😱",
+   "note2": "Raynaud 🇫🇷 bat Gobert 🇫🇷"
+  },
+  {
+   "away": {
+    "abbr": "NOP",
+    "score": 116
+   },
+   "home": {
+    "abbr": "BKN",
+    "score": 121
+   },
+   "star": {
+    "name": "Julius Randle",
+    "line": "32 pts · 6 rbds · 4 pds",
+    "extra": "13 tirs réussis sur 24"
+   },
+   "note": "Après prolongation 😱",
+   "note2": "Zion : 31 pts dans la défaite"
+  },
+  {
+   "away": {
+    "abbr": "CLE",
+    "score": 89
+   },
+   "home": {
+    "abbr": "MIA",
+    "score": 139
+   },
+   "star": {
+    "name": "Giannis Antetokounmpo",
+    "line": "21 pts · 4 rbds · 7 pds",
+    "extra": "8 tirs réussis sur 13"
+   },
+   "note": "Le Heat gagne de 50 points 🤯",
+   "note2": "Bam Adebayo : 20 pts · 11 rbds"
+  },
+  {
+   "away": {
+    "abbr": "HOU",
+    "score": 127
+   },
+   "home": {
+    "abbr": "LAC",
+    "score": 113
+   },
+   "star": {
+    "name": "Kevin Durant",
+    "line": "33 pts · 3 rbds · 8 pds",
+    "extra": "11 tirs réussis sur 20"
+   },
+   "note": "Triple-double pour Şengün 🔥",
+   "note2": "Şengün : 21 pts · 10 rbds · 11 pds"
+  },
+  {
+   "away": {
+    "abbr": "DEN",
+    "score": 117
+   },
+   "home": {
+    "abbr": "GSW",
+    "score": 142
+   },
+   "star": {
+    "name": "Yaxel Lendeborg",
+    "line": "25 pts · 9 rbds · 8 pds",
+    "extra": "11 tirs réussis sur 13"
+   },
+   "note": "Les Warriors gagnent de 25 points",
+   "note2": "Curry : 6 paniers à 3 pts 🔥"
+  }
+ ],
+ "top": [
+  {
+   "name": "Austin Reaves",
+   "abbr": "LAL",
+   "pts": 34
+  },
+  {
+   "name": "Karl-Anthony Towns",
+   "abbr": "NYK",
+   "pts": 33
+  },
+  {
+   "name": "Kevin Durant",
+   "abbr": "HOU",
+   "pts": 33
+  },
+  {
+   "name": "Dillon Brooks",
+   "abbr": "PHX",
+   "pts": 33
+  }
+ ],
+ "french": [
+  {
+   "name": "Moussa Diabaté",
+   "abbr": "CHA",
+   "line": "15 pts · 9 rbds"
+  },
+  {
+   "name": "Sidy Cissoko",
+   "abbr": "POR",
+   "line": "14 pts · 3 pds"
+  },
+  {
+   "name": "Rudy Gobert",
+   "abbr": "MIN",
+   "line": "11 pts · 13 rbds"
+  },
+  {
+   "name": "Maxime Raynaud",
+   "abbr": "SAC",
+   "line": "11 pts · 3 rbds"
+  },
+  {
+   "name": "Noa Essengue",
+   "abbr": "CHI",
+   "line": "9 pts · 2 rbds"
+  },
+  {
+   "name": "Alex Sarr",
+   "abbr": "WAS",
+   "line": "6 pts · 4 contres"
+  },
+  {
+   "name": "Bilal Coulibaly",
+   "abbr": "WAS",
+   "line": "5 pts · 2 contres"
+  },
+  {
+   "name": "Ousmane Dieng",
+   "abbr": "MIL",
+   "line": "4 pts · 1 rbd"
+  },
+  {
+   "name": "Zaccharie Risacher",
+   "abbr": "DAL",
+   "line": "3 pts · 3 int"
+  },
+  {
+   "name": "Mohamed Diawara",
+   "abbr": "NYK",
+   "line": "3 pts · 4 rbds"
+  },
+  {
+   "name": "Pacôme Dadiet",
+   "abbr": "NYK",
+   "line": "0 pt · 4 min"
+  }
+ ],
+ "french_info": "11 Français ont joué dans la nuit du 10 au 11 déc. (feuilles de match ESPN). N'ont pas joué : Tidjane Salaün (Hornets, choix de l'entraîneur), Joan Beringer (Timberwolves, genou gauche). Victoires : Raynaud (Kings), Essengue (Bulls), Sarr et Coulibaly (Wizards), Risacher (Mavericks), Diawara et Dadiet (Knicks). Défaites : Diabaté (Hornets), Cissoko (Trail Blazers), Gobert (Timberwolves, 11 pts 13 rbds), Dieng (Bucks).",
+ "tonight": {
+  "title": "Finale NBA Cup · nuit de vendredi à samedi",
+  "games": [
+   {
+    "time": "2h00",
+    "away": "SAS",
+    "home": "BOS",
+    "fav": "Wemby 🆚 Tatum 🔥"
+   }
+  ],
+  "info": "Vendredi 11 déc. (heure US) : un seul match, la finale de la NBA Cup Spurs-Celtics à 20h00 ET = samedi 12 déc. 2h00 (Paris), Hinkle Fieldhouse, Indianapolis, terrain neutre (ESPN scoreboard du 11/12 ; Bleacher Report ; Tixel). Pas de probabilité de victoire : pas de « Favori »."
+ },
+ "outro": "On se retrouve demain à 8h30 ☕🏀",
+ "nuit": {
+  "french": [
+   {
+    "name": "Moussa Diabaté",
+    "abbr": "CHA",
+    "line": "15 pts · 9 rbds"
+   },
+   {
+    "name": "Sidy Cissoko",
+    "abbr": "POR",
+    "line": "14 pts · 3 pds"
+   },
+   {
+    "name": "Rudy Gobert",
+    "abbr": "MIN",
+    "line": "11 pts · 13 rbds"
+   }
+  ],
+  "french_note": "11 Français ont joué cette nuit 🇫🇷",
+  "tonight": {
+   "label": "🏆 LA FINALE",
+   "title": "NBA Cup · nuit de vendredi à samedi",
+   "games": [
+    {
+     "time": "2h00",
+     "away": "SAS",
+     "home": "BOS",
+     "fav": "à Indianapolis"
+    }
+   ],
+   "notes": [
+    "Team Wemby ou team Tatum ? 👇",
+    "Enregistre pour ne rien rater ⏰"
+   ]
+  },
+  "durations": {
+   "intro": 4.0,
+   "star": 5.0,
+   "fact": 4.0,
+   "game": 6.5,
+   "top": 6.0,
+   "french": 5.0,
+   "tonight": 7.0,
+   "outro": 3.0
+  },
+  "emotion_choisie": "adrénaline (2 victoires d'1 point, les Lakers battus après +14 à 12 min de la fin) + suspense (la finale Wemby 🆚 Tatum, samedi 2h00)",
+  "voix": {
+   "intro": "Les Lakers menaient de 14 points à 12 minutes de la fin… et ils ont perdu !",
+   "star": "Austin Reaves a mis 34 points. Mais ça n'a pas suffi !",
+   "game0": "Le Jazz gagne 120 à 119, avec un dernier quart-temps à 33 contre 18 !",
+   "game1": "Encore un point d'écart : Washington bat Indiana 106 à 105. Et Alex Sarr : 4 contres !",
+   "game2": "Les Knicks renversent Charlotte, 114 à 103. Karl-Anthony Towns : 33 points et 10 rebonds !",
+   "game3": "Sacramento bat Minnesota 109 à 106. Darius Acuff : 29 points. Et Raynaud bat Gobert !",
+   "game4": "Brooklyn bat les Pelicans après prolongation, 121 à 116. Julius Randle : 32 points !",
+   "game5": "Miami écrase Cleveland, 139 à 89. 50 points d'écart !",
+   "game6": "Houston gagne chez les Clippers. Kevin Durant : 33 points !",
+   "game7": "Golden State écrase Denver, 142 à 117. Stephen Curry : 6 paniers à 3 points !",
+   "top": "Le top de la nuit : Austin Reaves, 34 points. Puis Towns, Durant et Dillon Brooks, 33 chacun !",
+   "french": "11 Français ont joué cette nuit ! Moussa Diabaté : 15 points, à 6 sur 6. Sidy Cissoko : 14. Rudy Gobert : 13 rebonds !",
+   "tonight": "Et samedi à 2h00, la finale de la NBA Cup : Wemby contre Tatum ! Team Wemby ou team Tatum ?",
+   "outro": "On se retrouve demain à 8h30 !",
+   "_prononcer": {
+    "Knicks": "Nix"
+   }
+  },
+  "voix_rapport": {
+   "voix_ok": true,
+   "essais": "1 fabrication : toutes les scènes à 1.0 (« top » refaite 4 fois, « game4 » 2 fois par le contrôle)",
+   "duree_s": 84.4
+  }
+ },
+ "sources": [
+  "Scores et feuilles de match du jeudi 10 déc. 2026 (heure US) : API ESPN (site.api.espn.com scoreboard + summary) lue via Firecrawl Alexandria (espn-com sports-data/scoreboard et boxscore), le 11/12 à 7h25 ; 13 matchs, tous « Final ». fetch_sports_data absent ; landofbasketball (robots) et cbssports (permission) refusés ; ESPN/SI en cache trop ancien.",
+  "Jazz 120-119 Lakers (UTA 35-29-23-33, LAL 39-23-39-18 : Lakers +14 après 3 quart-temps) ; Wizards 106-105 Pacers ; Knicks 114-103 Hornets (NYK 36-17 au 4e) ; Kings 109-106 Timberwolves ; Nets 121-116 Pelicans (prolongation) ; Heat 139-89 Cavaliers ; Rockets 127-113 Clippers ; Warriors 142-117 Nuggets ; Mavericks 129-95 Trail Blazers ; Thunder 123-104 Suns ; Raptors 130-119 Bucks ; Pistons 110-93 76ers ; Bulls 106-101 Magic.",
+  "Finale NBA Cup : ESPN scoreboard du 11/12 (Spurs vs Celtics, 8:00 PM EST, Hinkle Fieldhouse, Indianapolis, terrain neutre) ; https://bleacherreport.com/articles/25543224-updated-nba-cup-bracket-championship-game-after-semifinal-results ; https://tixel.com/us/news/2026/12/09/celtics-and-spurs-set-to-clash-in"
+ ]
+}
