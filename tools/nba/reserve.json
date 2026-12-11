@@ -1,4 +1,17 @@
 {
  "regle": "Réserve de secours (choix de Hugo, 10/12/2026) : 2 vidéos originales de plus d'1 min toujours prêtes, sur des sujets qui ne vieillissent pas. Voir ORIGINAUX.md « Réserve de secours ».",
- "videos": []
+ "videos": [
+  {
+   "fichier": "videos/reserve/reserve-2026-12-11-match-19-18.mp4",
+   "data": "tools/originaux/reserve-2026-12-11-match-19-18.json",
+   "titre": "Le saviez-vous ? Un match NBA fini 19-18 😳",
+   "legende": "Fort Wayne Pistons 19-18 Minneapolis Lakers : le match NBA avec le moins de points de l'histoire 😳\n22 novembre 1950… et 4 ans après, les 24 secondes ⏱️\nTu aurais tenu jusqu'au bout ? 👇\n#NBA #basket #HistoireNBA #LeSaviezVous #Lakers",
+   "niche": "💡 Le saviez-vous ?",
+   "emotion": "choc 😳 + fun",
+   "voix": true,
+   "duree_s": 85.7,
+   "faite_le": "2026-12-11",
+   "utilisee": null
+  }
+ ]
 }

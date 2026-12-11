@@ -186,6 +186,10 @@ def asr_words(x, sr, prompt=None):
                 continue
             if out and (t[0] in "'’-" or out[-1][0][-1] in "'’"):   # « C » + « 'est », « Abonne » + « -toi » : un seul mot
                 p = out[-1]; out[-1] = (p[0] + t, p[1], w.end)
+            elif out and re.fullmatch(r"\d{1,3}", out[-1][0]) and re.fullmatch(r"\d{3}[.,;:!?…]*", t):
+                # 11/12/2026 : la réécoute écrit « 2 880 » en 2 mots (« deux » + « huit cent quatre-vingts » : le
+                # « mille » manquait, nombre refusé 4 fois) -> un seul nombre, 2880
+                p = out[-1]; out[-1] = (p[0] + t, p[1], w.end)
             else:
                 out.append((t, w.start, w.end))
     return out
@@ -209,6 +213,7 @@ def norm(s):
     # (une liste « 40, 38 » garde son espace après la virgule : pas touchée)
     s = re.sub(r"(\d) ?,(\d)", r"\1,\2", s)
     s = re.sub(r"(^|\s),(\d)", r"\1virgule \2", s)   # mot entendu seul « ,6 » (réécoute mot par mot)
+    s = re.sub(r"(?<!\d)(\d{1,3})[   ](\d{3})(?!\d)", r"\1\2", s)   # « 2 880 » (espace des milliers) = 2880
     for w in s.replace("%", " pour cent ").split():
         core = w.strip(".,;:!?…«»\"'()[]")
         if re.search(r"\d", core):

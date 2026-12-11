@@ -1,0 +1,194 @@
+{
+ "niche": "💡 Le saviez-vous ?",
+ "reserve": true,
+ "date_label": "Histoire de la NBA",
+ "sources": [
+  "ESPN Classic (Larry Schwartz, « Lowest scoring game », espn.com/classic/s/moment001122stall.html) : 22 nov. 1950 à Minneapolis, Fort Wayne Pistons 19-18 Minneapolis Lakers, « the lowest scoring game in NBA history » ; Lakers champions en titre, 29 victoires de suite à domicile ; l'entraîneur Murray Mendenhall ordonne de garder le ballon (« stall »), passes en 2e mi-temps ; 8-7 Pistons après le 1er quart-temps ; 17-14 Lakers après 3 quart-temps ; 1 seul point des Lakers au dernier quart-temps ; à 6 secondes de la fin, le rookie Larry Foust marque au-dessus des bras de George Mikan ; Mikan 15 des 18 points des Lakers ; 7 021 spectateurs ; John Kundla : « Play like that will kill professional basketball » ; horloge des 24 secondes 4 ans plus tard",
+  "Basketball-Reference (boxscores/195011220MNL) : Minneapolis Auditorium ; 4 paniers réussis pour chaque équipe ; Mikan 4/11 aux tirs, 7/11 aux lancers francs, 15 points ; Pistons 11/15, Lakers 10/17 aux lancers francs",
+  "NBA.com (Season Review 1954-55) : Danny Biasone, propriétaire de Syracuse, et son directeur général Leo Ferris ont eu l'idée de l'horloge des tirs, adoptée pour 1954-55 ; « Scoring shot up immediately, from 79.5 ppg to 93.1 » ; finale 1955 : Syracuse bat Fort Wayne 4-3, match 7 gagné 92-91",
+  "NBA.com (76ers, histoire du titre de 1955) : « Ferris figured that a high-scoring game usually had around 120 total shots, and a 48-minute game equated to 2880 seconds. So, he took 2880 seconds and divided it by 120 shots to arrive at the 24-second shooting limit » ; 1re saison avec l'horloge de 24 secondes",
+  "NBA.com (Pistons, « Behind the Name », 2006) : « In 1957, Zollner moved the team to Detroit »",
+  "NBA.com (« Most points scored by a team in an NBA game », 2024 ; « This week in history », 2019) et ESPN (« What are the highest-scoring NBA games of all time? », 23/12/2025) : 13 déc. 1983 à Denver, Pistons 186-184 Nuggets après 3 prolongations, 370 points, le match le plus prolifique de l'histoire, 186 points = record d'une équipe",
+  "Vérifié le 11/12/2026. Sujet et joueurs jamais publiés sur le compte (Mikan, Foust, Pistons de Fort Wayne). Rien de la saison en cours."
+ ],
+ "games": [],
+ "shorts": {
+  "special": {
+   "long": true,
+   "header": "💡 LE SAVIEZ-VOUS ?",
+   "date_label": "Histoire de la NBA",
+   "emotion_choisie": "choc 😳 (un score impossible) + fun (le match le plus ennuyeux de l'histoire), puis admiration pour la solution",
+   "hook": {
+    "title": "Score final",
+    "big": "19-18",
+    "count": false,
+    "small": "Un vrai match NBA, en 1950 😳",
+    "twist": "…puis la NBA a tout changé ⏱️"
+   },
+   "outro": "19-18 ou 186-184 : tu regardes lequel ? 👇",
+   "scenes": [
+    {
+     "type": "fact",
+     "label": "📜 22 NOVEMBRE 1950",
+     "big": "MINNEAPOLIS",
+     "count": false,
+     "small": "Fort Wayne Pistons 🆚 Lakers",
+     "small2": "Les Lakers sont champions en titre 🏆"
+    },
+    {
+     "type": "fact",
+     "label": "😤 LE PROBLÈME",
+     "big": "29",
+     "small": "victoires de suite à domicile",
+     "small2": "pour les Lakers de George Mikan"
+    },
+    {
+     "type": "fact",
+     "label": "🧊 LE PLAN DE FORT WAYNE",
+     "big": "STOP",
+     "count": false,
+     "small": "Garder le ballon le plus possible",
+     "small2": "Des passes… encore des passes 😶"
+    },
+    {
+     "type": "fact",
+     "label": "😴 APRÈS 3 QUART-TEMPS",
+     "big": "17-14",
+     "count": false,
+     "small": "Les Lakers mènent 17 à 14",
+     "small2": "devant 7 021 spectateurs 🥱"
+    },
+    {
+     "type": "fact",
+     "label": "🥶 DERNIER QUART-TEMPS",
+     "big": "1 POINT",
+     "count": false,
+     "small": "pour les Lakers, en un quart-temps !",
+     "small2": "Et Fort Wayne revient… 👀"
+    },
+    {
+     "type": "fact",
+     "label": "😱 6 SECONDES À JOUER",
+     "big": "19-18",
+     "count": false,
+     "small": "Larry Foust, un rookie, marque",
+     "small2": "au-dessus des bras de Mikan 🤯"
+    },
+    {
+     "type": "fact",
+     "label": "🤯 LE CHIFFRE FOU",
+     "big": "4",
+     "count": false,
+     "small": "paniers pour chaque équipe",
+     "small2": "sur tout le match 😳"
+    },
+    {
+     "type": "fact",
+     "label": "👑 GEORGE MIKAN",
+     "big": "15",
+     "count": false,
+     "small": "des 18 points des Lakers",
+     "small2": "à lui tout seul 💪"
+    },
+    {
+     "type": "fact",
+     "label": "💬 LE COACH DES LAKERS",
+     "big": "DANGER",
+     "count": false,
+     "small": "« Jouer comme ça va tuer",
+     "small2": "le basket professionnel »"
+    },
+    {
+     "type": "fact",
+     "label": "⏱️ 1954 : LA SOLUTION",
+     "big": "24 SECONDES",
+     "count": false,
+     "small": "pour tirer, pas une de plus",
+     "small2": "Une idée née à Syracuse 💡"
+    },
+    {
+     "type": "fact",
+     "label": "🧮 POURQUOI 24 ?",
+     "big": "2 880 ÷ 120",
+     "count": false,
+     "small": "48 minutes = 2 880 secondes",
+     "small2": "÷ 120 tirs = 24 secondes ✅"
+    },
+    {
+     "type": "fact",
+     "label": "🚀 SAISON 1954-55",
+     "big": "93,1",
+     "count": false,
+     "small": "points par équipe et par match",
+     "small2": "contre 79,5 la saison d'avant 📈"
+    },
+    {
+     "type": "fact",
+     "label": "😏 FINALE 1955",
+     "big": "92-91",
+     "count": false,
+     "small": "Syracuse, l'équipe des 24 secondes,",
+     "small2": "bat… Fort Wayne au match 7 🏆"
+    },
+    {
+     "type": "fact",
+     "label": "🔥 13 DÉCEMBRE 1983",
+     "big": "186-184",
+     "count": false,
+     "small": "Les Pistons, à Detroit depuis 1957,",
+     "small2": "battent Denver. Record : 370 points 🤯"
+    }
+   ],
+   "voix": {
+    "intro": "19 à 18 ! Le score final d'un vrai match NBA, en 1950.",
+    "fact0": "Le 22 novembre 1950, Fort Wayne joue chez les Lakers de Minneapolis, les champions en titre.",
+    "fact1": "Le problème : les Lakers de George Mikan ont gagné leurs 29 derniers matchs à domicile.",
+    "fact2": "Alors l'entraîneur de Fort Wayne choisit de garder le ballon. Des passes, encore des passes.",
+    "fact3": "Après trois quart-temps, les Lakers mènent 17 à 14, devant 7021 spectateurs.",
+    "fact4": "Dans le dernier quart-temps, les Lakers ne marquent qu'un seul point !",
+    "fact5": "À 6 secondes de la fin, le rookie Larry Foust marque au-dessus de Mikan !",
+    "fact6": "Le plus fou ? Seulement 4 paniers pour chaque équipe, sur tout le match !",
+    "fact7": "Et George Mikan marque 15 des 18 points des Lakers, à lui tout seul.",
+    "fact8": "L'entraîneur des Lakers, John Kundla, prévient : jouer comme ça va tuer le basket professionnel.",
+    "fact9": "En 1954, la NBA adopte une nouvelle règle : 24 secondes pour tirer, pas une de plus.",
+    "fact10": "Pourquoi 24 ? À Syracuse, Léo Ferris divise les 2880 secondes d'un match par 120 tirs.",
+    "fact11": "Résultat immédiat : de 79,5 à 93,1 points par équipe et par match !",
+    "fact12": "Le clin d'œil ? En finale 1955, Syracuse bat Fort Wayne, 92 à 91, au match 7 !",
+    "fact13": "Et en 1983, les Pistons, partis à Detroit, battent Denver 186 à 184 : 370 points, un record !",
+    "outro": "19 à 18, ou 186 à 184 : tu regardes lequel ? Dis-le en commentaire !"
+   },
+   "voix_rapport": {
+    "voix_ok": true,
+    "asr": {
+     "intro": 1.0,
+     "fact0": 1.0,
+     "fact1": 1.0,
+     "fact2": 1.0,
+     "fact3": 1.0,
+     "fact4": 1.0,
+     "fact5": 1.0,
+     "fact6": 1.0,
+     "fact7": 0.93,
+     "fact8": 1.0,
+     "fact9": 1.0,
+     "fact10": 1.0,
+     "fact11": 1.0,
+     "fact12": 0.94,
+     "fact13": 1.0,
+     "outro": 1.0
+    },
+    "douteux": {
+     "fact7": [
+      "des"
+     ],
+     "fact12": [
+      "clin"
+     ]
+    },
+    "essais": "2 fabrications : la 1re arrêtée (« 2880 » refusé 4 fois : la réécoute écrit « 2 880 » en 2 mots → correction de voix.py, les milliers fusionnés) ; « NBA » en fin de phrase douteux → phrase finie autrement",
+    "duree_s": 85.7,
+    "controles": "1080x1920, 30 i/s, -14,3 LUFS, crête -1,1 dBFS, pas d'image noire ni figée ; sous-titres sur toutes les scènes sauf l'accroche ; 17 images d'aperçu + 7 images de la vidéo finale regardées (0 s à 84 s)"
+   }
+  }
+ }
+}
