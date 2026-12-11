@@ -427,7 +427,7 @@
   ],
   "titre": "Wembanyama : le mur 🧱",
   "fichier": "videos/nba/nba-15-wemby-le-mur-lakers.mp4",
-  "metricool_id": null,
+  "metricool_id": 463565615,
   "tiktok": null,
   "mode": "metricool",
   "note": "Autre action du même match que le clip 2 (segments différents). 1er quart-temps, 9:48, Spurs 6-2 : Jake LaRavia (Lakers, n°12 sur le maillot = n°12 du boxscore ESPN) attaque le panier, contre de Wemby ; gros plan de Wemby ; ralenti vu du plafond (le ballon part après le contre, le cercle en bas de l'image) ; Mitch Johnson, l'entraîneur des Spurs (graphique TV). Mots du commentateur (faster-whisper medium) : « Il s'est offert tout simplement au meilleur contreur de la ligue », « Le contre de Victor ». Match du jeudi 27/11 (ESPN : 28/11 2h30 UTC), Spurs 99-96 ; Wemby 25 pts, 16 rebonds, 2 contres, 4 interceptions (boxscore ESPN). Segment 0 allongé jusqu'à la coupe de la télé (57,0 s, ffmpeg scene) pour garder la phrase du commentateur entière. title_s 1,9 s (contre à 2,3 s). HORS CADRE : 51,3 s (faux ballon au bord du terrain) et 60,7-61,1 s (le ballon qui s'envole après le contre, le contre lui-même est dans le cadre). Son : loudnorm en 2 passes après le rendu (-15,3 → -14,1 LUFS).",
